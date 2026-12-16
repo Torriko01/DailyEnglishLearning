@@ -1,0 +1,51 @@
+{
+  "learner_name": "Mason",
+  "current_level": {
+    "cefr_estimate": "B1+ to Low B2",
+    "ielts_speaking_estimate": "5.5 - 6.0",
+    "self_assessment": "Between 'can read/understand but hesitates when speaking' and 'can hold daily conversation but lacks idiomatic naturalness'. No severe single weakness; needs balanced improvement across listening (real-world speed & connected speech), lexical depth (native chunks & nuance), and logical articulation (coherent storytelling & structured opinions)."
+  },
+  "ultimate_goal": "Speak fluently, naturally, and barrier-free with native and global English speakers; eventually travel the world, make friends from diverse cultures, and deeply experience different humanistic environments.",
+  "daily_schedule": {
+    "delivery_time": "20:00",
+    "timezone": "Asia/Shanghai",
+    "total_study_minutes": 60,
+    "interactive_lesson_minutes": 40,
+    "consolidation_review_minutes": 20
+  },
+  "accent_preference": {
+    "primary": "General American (en-US)",
+    "exposure_mix": [
+      "en-US",
+      "en-GB"
+    ],
+    "notes": "Prioritize General American for active shadowing/production, while mixing British English in listening/dialogue variations to adapt to real-world global communication."
+  },
+  "background_and_interests": {
+    "profession": "Embedded software engineer in the rail transit industry (safety-critical systems, firmware/RTOS, hardware-software integration, engineering trade-offs)",
+    "hobbies": [
+      "Photography",
+      "Travel",
+      "Movies & Cinema",
+      "Cycling",
+      "Hiking & Trekking"
+    ],
+    "aspirations": [
+      "Traveling around the world",
+      "Making friends with locals and fellow travelers globally",
+      "Experiencing diverse cultures, histories, and everyday local life"
+    ]
+  },
+  "deliverable_preferences": {
+    "filename_format": "YYYY-MM-DD_English-Topic-Title.html",
+    "lessons_dir": "lessons",
+    "threejs_policy": "Selective and topic-driven. Only include Three.js when 3D genuinely enhances spatial context, conceptual mapping, or memory anchoring (e.g., spatial travel scenes, photography framing/lighting, embedded/rail system architecture, 3D intonation or collocation space). Never add 3D for mere decoration.",
+    "interaction_principle": "Every interactive element must directly boost learning efficiency (active recall, pronunciation feedback, progressive scaffolding, timed output, or review consolidation). Zero gimmicks or meaningless animations."
+  },
+  "pedagogical_focus_weights": {
+    "fluency_and_anti_hesitation": 0.25,
+    "idiomatic_chunks_and_pragmatics": 0.25,
+    "connected_speech_and_listening": 0.25,
+    "logical_structuring_and_storytelling": 0.25
+  }
+}
