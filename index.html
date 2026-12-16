@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oral English Studio — Mason's Daily Fluency & SRS Hub</title>
+  <style>
+    :root {
+      --bg: #0f141b;
+      --surface: #171e28;
+      --surface-2: #1f2836;
+      --border: #2c384a;
+      --text: #e6edf5;
+      --muted: #93a4b8;
+      --accent: #5cb8ff;
+      --accent-soft: rgba(92, 184, 255, 0.14);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.14);
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: #d8e1ec;
+      --text: #16202c;
+      --muted: #5a6b80;
+      --accent: #1d6fd6;
+      --accent-soft: rgba(29, 111, 214, 0.1);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.1);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.1);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.1);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.1);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 28px 20px 64px;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 { font-size: 1.72rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { color: var(--muted); margin-top: 4px; font-size: 0.93rem; }
+
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    button, select, input, textarea { font: inherit; color: inherit; }
+
+    .btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.87rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover { border-color: var(--accent); background: var(--surface-2); }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #08111c; font-weight: 650; }
+    [data-theme="light"] .btn.primary { color: #ffffff; }
+    .btn.primary:hover { filter: brightness(1.06); background: var(--accent); }
+    .btn.good { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 600; }
+    .btn.warn { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); font-weight: 600; }
+    .btn.danger { background: var(--red-soft); border-color: var(--red); color: var(--red); font-weight: 600; }
+    .btn.small { padding: 5px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+
+    .stat-card.clickable { cursor: pointer; }
+    .stat-card.clickable:hover { border-color: var(--accent); }
+    .stat-card.alert-border { border-color: var(--amber); }
+
+    .stat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-value { font-size: 1.52rem; font-weight: 700; margin-top: 5px; display: flex; align-items: baseline; gap: 8px; }
+    .stat-sub { font-size: 0.81rem; color: var(--muted); margin-top: 3px; }
+
+    /* Main Tabs */
+    .main-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .badge-count {
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-count.clear { background: var(--green-soft); color: var(--green); }
+    .badge-count.muted { background: var(--surface-2); color: var(--muted); }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* SRS Alert Banner on Lessons Tab */
+    .srs-banner {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .srs-banner.clear { border-color: var(--green); }
+    .srs-banner h3 { font-size: 1rem; margin-bottom: 3px; }
+    .srs-banner p { font-size: 0.86rem; color: var(--muted); }
+    .srs-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Catchup Strip */
+    .catchup-strip {
+      background: var(--accent-soft);
+      border: 1px solid rgba(92, 184, 255, 0.35);
+      border-radius: 12px;
+      padding: 11px 15px;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 650;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .search-input, .filter-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.89rem;
+    }
+    .search-input { flex: 1 1 240px; }
+    .search-input:focus, .filter-select:focus { outline: none; border-color: var(--accent); }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lesson-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .lesson-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .pill.done { background: var(--green-soft); color: var(--green); }
+    .pill.three { background: var(--amber-soft); color: var(--amber); }
+    .pill.warn { background: var(--amber-soft); color: var(--amber); }
+    .pill.danger { background: var(--red-soft); color: var(--red); }
+    .pill.purple { background: var(--purple-soft); color: var(--purple); }
+    .pill.muted { background: var(--surface-2); color: var(--muted); }
+
+    .lesson-title { font-size: 1.06rem; font-weight: 650; line-height: 1.35; }
+    .lesson-summary { font-size: 0.87rem; color: var(--muted); flex-grow: 1; }
+    .chunk-preview { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chunk-tag {
+      font-size: 0.75rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .open-link { text-decoration: none; color: var(--accent); font-weight: 600; font-size: 0.89rem; }
+    .open-link:hover { text-decoration: underline; }
+
+    /* Global SRS Hub */
+    .srs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .queue-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .queue-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .queue-pill:hover { border-color: var(--accent); color: var(--text); }
+    .queue-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .srs-card-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .srs-progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .fc-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .fc-prompt-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 22px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .fc-prompt-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .fc-zh {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .fc-speak-cue {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .fc-hint-box {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--amber-soft);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      color: var(--amber);
+      display: inline-block;
+      text-align: left;
+    }
+
+    .fc-answer-box {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      margin-top: 16px;
+    }
+
+    .fc-phrase-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .fc-phrase {
+      font-size: 1.52rem;
+      font-weight: 750;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .fc-contrast {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .fc-contrast del { color: var(--red); opacity: 0.85; }
+
+    .fc-nuance {
+      font-size: 0.9rem;
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 14px;
+    }
+
+    .fc-examples { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .fc-example-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+    }
+    .fc-example-row.playing { border-color: var(--green); background: var(--green-soft); }
+
+    .fc-rating-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .fc-rating-grid { grid-template-columns: 1fr; }
+    }
+
+    .rate-btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .rate-btn:hover { transform: translateY(-1px); }
+    .rate-btn strong { display: block; font-size: 0.94rem; }
+    .rate-btn span { display: block; font-size: 0.77rem; opacity: 0.85; margin-top: 2px; }
+    .rate-btn.forgot { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+    .rate-btn.shaky { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+    .rate-btn.got { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+
+    .shortcut-bar {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--text);
+    }
+
+    /* Chunk Bank Browser Table */
+    .bank-list { display: flex; flex-direction: column; gap: 8px; }
+    .bank-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      display: grid;
+      grid-template-columns: minmax(210px, 1.4fr) minmax(180px, 1.2fr) auto auto;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .bank-row { grid-template-columns: 1fr; gap: 8px; }
+    }
+    .bank-phrase { font-weight: 650; color: var(--text); font-size: 0.94rem; }
+    .bank-zh { font-size: 0.84rem; color: var(--muted); }
+
+    /* Coach Sync Panel */
+    .sync-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 820px) {
+      .sync-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .panel-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .panel-card p.sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+
+    .stage-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      margin: 12px 0 10px;
+      gap: 2px;
+    }
+    .stage-seg { height: 100%; transition: width 0.25s ease; }
+    .stage-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); }
+    .legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+
+    .weak-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+    .debrief-preview {
+      width: 100%;
+      min-height: 170px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--text);
+      resize: vertical;
+      margin-top: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--surface);
+      border: 1px solid var(--green);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      font-size: 0.86rem;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 32px 22px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .empty-state h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .empty-state p { color: var(--muted); font-size: 0.9rem; max-width: 540px; margin: 0 auto 14px; }
+
+    .rotation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .day-card.priority { border-color: var(--accent); }
+    .day-card strong { display: block; font-size: 0.82rem; color: var(--accent); margin-bottom: 4px; }
+    .day-card span { font-size: 0.81rem; color: var(--muted); display: block; line-height: 1.4; }
+
+    .routine-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 680px) { .routine-bar { grid-template-columns: 1fr; } }
+    .routine-block h4 { font-size: 0.89rem; margin-bottom: 4px; }
+    .routine-block p { font-size: 0.83rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Oral English Studio</h1>
+        <p>Mason's Daily Fluency &amp; Global SRS Hub &middot; 20:00 Beijing Time &middot; 40m Practice + 20m Review</p>
+      </div>
+      <div class="header-actions">
+        <button id="syncLessonsBtn" class="btn" type="button" title="Import ratings &amp; bookmarks from individual lesson pages">Sync Lesson Ratings</button>
+        <button id="themeToggle" class="btn" type="button">Light Mode</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Study Overview">
+      <div class="stat-card clickable" id="kpiDueCard" title="Jump to Global SRS Review Hub">
+        <div class="stat-label">SRS Due Today</div>
+        <div class="stat-value"><span id="statDue">0</span><span class="pill warn" id="statDuePill" style="font-size:0.74rem;">Review</span></div>
+        <div class="stat-sub" id="statDueSub">Across all delivered lessons</div>
+      </div>
+      <div class="stat-card clickable" id="kpiWeakCard" title="Inspect Weak Spots &amp; Coach Sync">
+        <div class="stat-label">Chunk Mastery</div>
+        <div class="stat-value"><span id="statMastered">0/0</span></div>
+        <div class="stat-sub" id="statWeakSub">Stage 3+ solid &middot; 0 weak spots</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Lessons Completed</div>
+        <div class="stat-value"><span id="statCompleted">0</span><span style="font-size:0.95rem; color:var(--muted); font-weight:500;">/ <span id="statTotal">0</span></span></div>
+        <div class="stat-sub" id="statLessonsSub">Auto-synced + manual toggle</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Current Phase</div>
+        <div class="stat-value" style="font-size:1.0rem; margin-top:9px;" id="statPhase">Phase 1 &middot; B1+ &rarr; B2</div>
+        <div class="stat-sub" id="statPhaseSub">Fluency Ignition &amp; Anti-Hesitation</div>
+      </div>
+    </section>
+
+    <nav class="main-tabs" role="tablist" aria-label="Studio Sections">
+      <button class="tab-btn active" id="tabLessons" data-tab="lessons" type="button" role="tab" aria-selected="true">
+        Daily Lessons
+        <span class="badge-count muted" id="tabLessonsCount">0</span>
+      </button>
+      <button class="tab-btn" id="tabSrs" data-tab="srs" type="button" role="tab" aria-selected="false">
+        Global SRS Review Hub
+        <span class="badge-count" id="tabSrsBadge">0 Due</span>
+      </button>
+      <button class="tab-btn" id="tabSync" data-tab="sync" type="button" role="tab" aria-selected="false">
+        Coach Feedback &amp; Weak Spots
+        <span class="badge-count muted" id="tabWeakBadge">0 Weak</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: DAILY LESSONS -->
+    <section id="viewLessons" class="view-panel active">
+      <div id="srsBannerMount"></div>
+      <div id="catchupStripMount"></div>
+
+      <section class="routine-bar" aria-label="Daily 60-Minute Protocol">
+        <div class="routine-block">
+          <h4>40 min &middot; Active Interactive Session (20:00&ndash;20:40)</h4>
+          <p>SRS Warm-up (5m) &rarr; Blind Listening &amp; Context (7m) &rarr; Native Chunk Lab (8m) &rarr; Shadowing &amp; Mic Compare (7m) &rarr; Tiered Role-Play (7m) &rarr; IELTS Structured Output (6m)</p>
+        </div>
+        <div class="routine-block">
+          <h4>20 min &middot; Consolidation &amp; Global SRS (20:40&ndash;21:00)</h4>
+          <p>Clear Today's Global SRS Queue (8m) &rarr; 3 Personal Output Sentences (7m) &rarr; Export Study Note / Coach Sync (5m)</p>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <span>Delivered Lessons</span>
+        <span style="font-size:0.84rem; color:var(--muted); font-weight:400;" id="resultCount"></span>
+      </div>
+
+      <div class="controls">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search by topic, chunk, or date (e.g., 2026-12-17, hiking, rail)..." />
+        <select id="trackFilter" class="filter-select" aria-label="Filter by topic track">
+          <option value="all">All Theme Tracks</option>
+          <option value="Global Living">Mon &middot; Global Living</option>
+          <option value="Tech & Engineering">Tue &middot; Tech &amp; Engineering</option>
+          <option value="Social Connection">Wed &middot; Social Connection</option>
+          <option value="Outdoors & Travel">Thu &middot; Outdoors &amp; Travel</option>
+          <option value="Cinema & Culture">Fri &middot; Cinema &amp; Culture</option>
+          <option value="Deep Thinking">Sat &middot; Deep Thinking</option>
+          <option value="Weekly Synthesis">Sun &middot; Weekly Synthesis</option>
+        </select>
+      </div>
+
+      <div id="lessonsContainer"></div>
+
+      <div class="section-title">
+        <span>7-Day Topic Rotation</span>
+      </div>
+      <section class="rotation-grid" aria-label="Weekly Rotation">
+        <div class="day-card priority"><strong>Monday &middot; Priority Catch-Up</strong><span>Global Living &amp; Everyday Encounters</span></div>
+        <div class="day-card"><strong>Tuesday</strong><span>Tech, Engineering &amp; Clear Explaining</span></div>
+        <div class="day-card"><strong>Wednesday</strong><span>Social Connection &amp; Cross-Cultural Chat</span></div>
+        <div class="day-card"><strong>Thursday</strong><span>Outdoors, Travel &amp; Visual Storytelling</span></div>
+        <div class="day-card"><strong>Friday</strong><span>Cinema, Culture &amp; Humanistic Worlds</span></div>
+        <div class="day-card"><strong>Saturday</strong><span>Deep Thinking &amp; Structured Expression</span></div>
+        <div class="day-card"><strong>Sunday</strong><span>Weekly Synthesis &amp; Boss Challenge</span></div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: GLOBAL SRS REVIEW HUB -->
+    <section id="viewSrs" class="view-panel">
+      <div class="srs-toolbar">
+        <div class="queue-pills" role="group" aria-label="SRS Queue Mode">
+          <button class="queue-pill active" data-qmode="due" type="button" id="qBtnDue">Due Today (0)</button>
+          <button class="queue-pill" data-qmode="upcoming" type="button" id="qBtnUpcoming">Upcoming +48h (0)</button>
+          <button class="queue-pill" data-qmode="sprint10" type="button" id="qBtnSprint">Quick Sprint (10)</button>
+          <button class="queue-pill" data-qmode="weak" type="button" id="qBtnWeak">Weak &amp; Starred (0)</button>
+          <button class="queue-pill" data-qmode="all" type="button" id="qBtnAll">All Bank (0)</button>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <label style="font-size:0.82rem; color:var(--muted);">Audio Speed
+            <select id="srsSpeedSelect" class="filter-select" style="padding:5px 9px; margin-left:4px; font-size:0.82rem;">
+              <option value="0.85">0.85x</option>
+              <option value="1.0" selected>1.0x</option>
+              <option value="1.15">1.15x</option>
+            </select>
+          </label>
+          <button id="toggleBankBrowserBtn" class="btn small" type="button">Browse All Chunks</button>
+        </div>
+      </div>
+
+      <div id="srsFlashcardStage"></div>
+
+      <div id="srsBankBrowser" style="display:none; margin-top:20px;">
+        <div class="section-title">
+          <span>Full SRS Chunk Bank</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="bankSearchInput" class="search-input" style="padding:6px 11px; flex:1 1 200px;" type="search" placeholder="Filter chunks, Chinese meaning, or track..." />
+            <select id="bankStatusFilter" class="filter-select" style="padding:6px 10px; font-size:0.83rem;">
+              <option value="all">All Statuses</option>
+              <option value="due">Due Now</option>
+              <option value="weak">Forgot / Shaky / Starred</option>
+              <option value="solid">Stage 3+ Solid</option>
+            </select>
+          </div>
+        </div>
+        <div id="bankListMount" class="bank-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: COACH FEEDBACK & WEAK SPOTS -->
+    <section id="viewSync" class="view-panel">
+      <div class="sync-grid">
+        <div class="panel-card">
+          <h3>Coach Feedback Closed Loop</h3>
+          <p class="sub">Export your real SRS stages, weak chunks, and lesson progress so your coach can tune tomorrow's warm-ups and role-plays instead of guessing.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="copyDebriefBtn" class="btn primary" type="button">Copy Debrief for Chat</button>
+            <button id="downloadJsonBtn" class="btn" type="button">Download learner-feedback.json</button>
+            <label class="btn" style="cursor:pointer;">
+              Import JSON Backup
+              <input id="importJsonInput" type="file" accept="application/json,.json" style="display:none;" />
+            </label>
+          </div>
+          <div id="lastSyncInfo" style="margin-top:10px; font-size:0.8rem; color:var(--muted);"></div>
+          <textarea id="debriefPreview" class="debrief-preview" readonly aria-label="Coach Debrief Preview"></textarea>
+        </div>
+
+        <div class="panel-card">
+          <h3>Mastery Distribution</h3>
+          <p class="sub">Live stage breakdown across all <span id="syncTotalChunks">0</span> chunks (Intervals: +1d &rarr; +3d &rarr; +7d &rarr; +14d &rarr; +30d).</p>
+          <div class="stage-bar" id="stageBar"></div>
+          <div class="stage-legend" id="stageLegend"></div>
+
+          <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+            <div class="section-title" style="margin-bottom:10px; font-size:0.96rem;">
+              <span>Priority Weak Spots</span>
+              <button id="drillWeakNowBtn" class="btn small warn" type="button">Drill Weak Spots</button>
+            </div>
+            <div id="weakSpotsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="plan/dashboard-data.js"></script>
+  <script src="assets/audio-engine.js"></script>
+  <script>
+    (function () {
+      const DATA = window.ORAL_STUDIO_DATA || {
+        currentPhase: "Phase 1 · B1+ → B2",
+        totalLessons: 0,
+        totalChunks: 0,
+        pendingCatchupTracks: [],
+        learnerTelemetry: {},
+        lessons: [],
+        srsBank: []
+      };
+
+      const COMPLETED_KEY = "oral_english_dashboard_completed_v1";
+      const PROGRESS_KEY = "oral_english_lesson_progress_v1";
+      const THEME_KEY = "oral_english_theme_v1";
+      const LEGACY_THEME_KEYS = ["oral_english_dashboard_theme_v1", "oral_english_lesson_theme"];
+      const SRS_KEY = "oral_english_srs_v1";
+
+      // Stage -> interval in days when rated "Got it!"
+      const STAGE_INTERVALS = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
+
+      let currentTab = "lessons";
+      let queueMode = "due"; // due | sprint10 | weak | all
+      let activeQueue = [];
+      let queueCursor = 0;
+      let sessionCleared = 0;
+      let sessionInitialTotal = 0;
+      let cardFlipped = false;
+      let hintShown = false;
+      let activeAudio = null;
+      let showBankBrowser = false;
+
+      function getTodayYmd() {
+        try {
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Shanghai",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).format(new Date());
+        } catch {
+          const d = new Date();
+          return d.toISOString().slice(0, 10);
+        }
+      }
+
+      function addDaysYmd(ymd, days) {
+        const [y, m, d] = ymd.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d + days));
+        return dt.toISOString().slice(0, 10);
+      }
+
+      function diffDaysYmd(fromYmd, toYmd) {
+        const a = Date.parse(fromYmd + "T00:00:00Z");
+        const b = Date.parse(toYmd + "T00:00:00Z");
+        return Math.round((b - a) / 86400000);
+      }
+
+      function escHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveJson(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {}
+      }
+
+      function loadSrsStore() {
+        const stored = loadJson(SRS_KEY, null);
+        if (stored && typeof stored === "object" && stored.chunks) return stored;
+        return {
+          version: 1,
+          chunks: {},
+          reviewSessions: 0,
+          lastSessionDate: null,
+          streakDays: 0,
+          importedLessonSignals: {}
+        };
+      }
+
+      function saveSrsStore(store) {
+        saveJson(SRS_KEY, store);
+      }
+
+      // Merge server/generated plan/dashboard-data.js defaults with localStorage SRS state
+      // Newer lastReviewed timestamp wins so regenerating dashboard-data.js never erases browser reviews.
+      function reconcileSrsWithBank() {
+        const store = loadSrsStore();
+        let changed = false;
+        DATA.srsBank.forEach(item => {
+          const cur = store.chunks[item.id];
+          if (!cur) {
+            store.chunks[item.id] = {
+              chunk: item.chunk,
+              lessonDate: item.lessonDate,
+              lessonChunkId: item.lessonChunkId,
+              stage: item.stage || 1,
+              nextReview: item.nextReview || item.introduced,
+              lastRating: item.lastRating || null,
+              lastReviewed: item.lastReviewed || null,
+              lapses: item.lapses || 0,
+              reviews: item.reviews || 0,
+              bookmarked: Boolean(item.bookmarked)
+            };
+            changed = true;
+          } else {
+            // If coach-synced dashboard-data.js has a newer review timestamp, adopt it
+            const bankTs = item.lastReviewed ? Date.parse(item.lastReviewed) : 0;
+            const localTs = cur.lastReviewed ? Date.parse(cur.lastReviewed) : 0;
+            if (bankTs > localTs) {
+              cur.stage = item.stage || cur.stage;
+              cur.nextReview = item.nextReview || cur.nextReview;
+              cur.lastRating = item.lastRating || cur.lastRating;
+              cur.lastReviewed = item.lastReviewed;
+              cur.lapses = Math.max(cur.lapses || 0, item.lapses || 0);
+              cur.reviews = Math.max(cur.reviews || 0, item.reviews || 0);
+              cur.bookmarked = Boolean(item.bookmarked || cur.bookmarked);
+              changed = true;
+            }
+          }
+        });
+        if (changed) saveSrsStore(store);
+        return store;
+      }
+
+      // Auto-sync bookmarks, flashcard "again" flags, and doneModules from individual lesson pages
+      function syncFromLessonStorage(silent) {
+        const store = reconcileSrsWithBank();
+        const completed = loadJson(COMPLETED_KEY, {});
+        const today = getTodayYmd();
+        let signalsImported = 0;
+        let lessonsAutoMarked = 0;
+
+        DATA.lessons.forEach(lesson => {
+          const lessonState = loadJson("oral_english_" + lesson.date, null);
+          if (!lessonState || typeof lessonState !== "object") return;
+
+          // Check module completion (>= 5 modules done auto-marks completed unless explicitly toggled off)
+          const doneMods = lessonState.doneModules && typeof lessonState.doneModules === "object"
+            ? Object.values(lessonState.doneModules).filter(Boolean).length
+            : 0;
+          if (doneMods >= 5 && completed[lesson.date] === undefined) {
+            completed[lesson.date] = true;
+            lessonsAutoMarked++;
+          }
+
+          const fcStatus = lessonState.fcStatus || {};
+          const bookmarks = lessonState.bookmarks || {};
+
+          DATA.srsBank
+            .filter(c => c.lessonDate === lesson.date)
+            .forEach(item => {
+              const cid = item.lessonChunkId;
+              const rec = store.chunks[item.id];
+              if (!rec) return;
+
+              if (bookmarks[cid] && !rec.bookmarked) {
+                rec.bookmarked = true;
+                signalsImported++;
+              }
+
+              const sigKey = lesson.date + "::" + cid + "::" + (fcStatus[cid] || "");
+              if (fcStatus[cid] === "again" && !store.importedLessonSignals[sigKey]) {
+                store.importedLessonSignals[sigKey] = true;
+                if (!rec.lastReviewed) {
+                  rec.lastRating = "shaky";
+                  rec.nextReview = today;
+                  rec.stage = 1;
+                }
+                signalsImported++;
+              }
+            });
+        });
+
+        saveSrsStore(store);
+        saveJson(COMPLETED_KEY, completed);
+
+        if (!silent) {
+          if (signalsImported > 0 || lessonsAutoMarked > 0) {
+            showToast(`Synced ${signalsImported} chunk signal(s) & ${lessonsAutoMarked} lesson status update(s).`);
+          } else {
+            showToast("All local lesson ratings & bookmarks are already up to date.");
+          }
+        }
+        return { signalsImported, lessonsAutoMarked };
+      }
+
+      function getLessonProgressInfo(lessonDate) {
+        const progMap = loadJson(PROGRESS_KEY, {});
+        const pRec = progMap[lessonDate];
+        const ls = loadJson("oral_english_" + lessonDate, null);
+        const doneMods = pRec && typeof pRec.doneCount === "number"
+          ? pRec.doneCount
+          : (ls && ls.doneModules && typeof ls.doneModules === "object"
+              ? Object.values(ls.doneModules).filter(Boolean).length
+              : 0);
+        const totalMods = (pRec && pRec.totalModules) || (lessonDate === "2026-12-17" ? 6 : 7);
+        const j = (ls && ls.journal) || {};
+        const sentences = [j.j1, j.j2, j.j3].filter(s => typeof s === "string" && s.trim().length > 0);
+        return { doneMods, totalMods, sentences };
+      }
+
+      function getEnrichedBank() {
+        const store = reconcileSrsWithBank();
+        const today = getTodayYmd();
+        const soonLimit = addDaysYmd(today, 2);
+        return DATA.srsBank.map(item => {
+          const st = store.chunks[item.id] || {};
+          const nextReview = st.nextReview || item.nextReview || item.introduced;
+          const stage = Number(st.stage || item.stage || 1);
+          const overdueDays = diffDaysYmd(nextReview, today);
+          const isDue = nextReview <= today;
+          const isUpcoming = !isDue && nextReview <= soonLimit;
+          const isWeak = st.lastRating === "forgot" || st.lastRating === "shaky" || (st.lapses || 0) > 0 || Boolean(st.bookmarked);
+          return Object.assign({}, item, {
+            stage,
+            nextReview,
+            lastRating: st.lastRating || null,
+            lastReviewed: st.lastReviewed || null,
+            lapses: Number(st.lapses || 0),
+            reviews: Number(st.reviews || 0),
+            bookmarked: Boolean(st.bookmarked),
+            overdueDays,
+            isDue,
+            isUpcoming,
+            isWeak
+          });
+        });
+      }
+
+      function sortByUrgency(list) {
+        return [...list].sort((a, b) => {
+          const score = x =>
+            (x.lastRating === "forgot" ? 500 : x.lastRating === "shaky" ? 300 : 0) +
+            (x.isDue ? 150 + Math.min(x.overdueDays, 30) * 5 : 0) +
+            (x.bookmarked ? 60 : 0) +
+            x.lapses * 25 -
+            x.stage * 15;
+          const diff = score(b) - score(a);
+          if (diff !== 0) return diff;
+          return a.nextReview.localeCompare(b.nextReview);
+        });
+      }
+
+      function buildQueue(mode) {
+        const bank = getEnrichedBank();
+        let items;
+        if (mode === "due") {
+          items = sortByUrgency(bank.filter(x => x.isDue));
+        } else if (mode === "upcoming") {
+          items = sortByUrgency(bank.filter(x => x.isDue || x.isUpcoming));
+        } else if (mode === "sprint10") {
+          items = sortByUrgency(bank.filter(x => x.isDue)).slice(0, 10);
+          if (items.length === 0) items = sortByUrgency(bank.filter(x => x.isUpcoming || x.isWeak)).slice(0, 10);
+          if (items.length === 0) items = sortByUrgency(bank).slice(0, 10);
+        } else if (mode === "weak") {
+          items = sortByUrgency(bank.filter(x => x.isWeak));
+        } else {
+          items = sortByUrgency(bank);
+        }
+        activeQueue = items.map(x => x.id);
+        queueCursor = 0;
+        sessionCleared = 0;
+        sessionInitialTotal = activeQueue.length;
+        cardFlipped = false;
+        hintShown = false;
+      }
+
+      function stopAudio() {
+        if (activeAudio) {
+          try { activeAudio.pause(); activeAudio.currentTime = 0; } catch {}
+          activeAudio = null;
+        }
+        if (window.OralAudio && typeof window.OralAudio.stop === "function") {
+          window.OralAudio.stop();
+        }
+        document.querySelectorAll(".fc-example-row.playing").forEach(el => el.classList.remove("playing"));
+      }
+
+      function playExampleAudio(audioPath, fallbackText, rowEl) {
+        stopAudio();
+        const speedEl = document.getElementById("srsSpeedSelect");
+        const rate = parseFloat((speedEl && speedEl.value) || "1.0") || 1.0;
+
+        if (rowEl) rowEl.classList.add("playing");
+        const clearHighlight = () => { if (rowEl) rowEl.classList.remove("playing"); };
+
+        if (audioPath) {
+          const audio = new Audio(audioPath);
+          audio.preservesPitch = true;
+          audio.mozPreservesPitch = true;
+          audio.webkitPreservesPitch = true;
+          audio.playbackRate = rate;
+          activeAudio = audio;
+          audio.addEventListener("ended", clearHighlight, { once: true });
+          audio.addEventListener("error", () => {
+            clearHighlight();
+            if (window.OralAudio) window.OralAudio.speak({ text: fallbackText, lang: "en-US", rate });
+          }, { once: true });
+          const p = audio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              clearHighlight();
+              if (window.OralAudio) window.OralAudio.speak({ text: fallbackText, lang: "en-US", rate });
+            });
+          }
+          return;
+        }
+
+        if (window.OralAudio) {
+          window.OralAudio.speak({ text: fallbackText, lang: "en-US", rate, onEnd: clearHighlight });
+        } else {
+          clearHighlight();
+        }
+      }
+
+      function makeFirstLetterMask(phrase) {
+        return phrase.split(/(\s+|\/)/).map(tok => {
+          if (/^\s+$|^\/$/.test(tok)) return tok;
+          const clean = tok.replace(/[^a-zA-Z]/g, "");
+          if (clean.length <= 2) return tok;
+          return tok[0] + tok.slice(1).replace(/[a-zA-Z]/g, "_");
+        }).join("");
+      }
+
+      function computeNextReview(stage, rating) {
+        const today = getTodayYmd();
+        if (rating === "forgot") {
+          return { nextStage: 1, days: 1, nextDate: addDaysYmd(today, 1) };
+        }
+        if (rating === "shaky") {
+          const capped = Math.max(1, Math.min(stage, 2));
+          const days = capped === 1 ? 1 : 2;
+          return { nextStage: capped, days, nextDate: addDaysYmd(today, days) };
+        }
+        // rating === "got"
+        const nextStage = Math.min(5, stage + 1);
+        const days = STAGE_INTERVALS[nextStage] || 30;
+        return { nextStage, days, nextDate: addDaysYmd(today, days) };
+      }
+
+      function rateCurrentCard(rating) {
+        if (queueCursor >= activeQueue.length) return;
+        const cardId = activeQueue[queueCursor];
+        const store = reconcileSrsWithBank();
+        const rec = store.chunks[cardId];
+        if (!rec) return;
+
+        const today = getTodayYmd();
+        const { nextStage, nextDate } = computeNextReview(rec.stage || 1, rating);
+
+        rec.stage = nextStage;
+        rec.nextReview = nextDate;
+        rec.lastRating = rating;
+        rec.lastReviewed = new Date().toISOString();
+        rec.reviews = (rec.reviews || 0) + 1;
+        if (rating === "forgot") {
+          rec.lapses = (rec.lapses || 0) + 1;
+        }
+
+        // Track daily streak & sessions
+        if (store.lastSessionDate !== today) {
+          if (store.lastSessionDate && diffDaysYmd(store.lastSessionDate, today) === 1) {
+            store.streakDays = (store.streakDays || 0) + 1;
+          } else {
+            store.streakDays = Math.max(1, store.streakDays || 0);
+          }
+          store.lastSessionDate = today;
+          store.reviewSessions = (store.reviewSessions || 0) + 1;
+        }
+
+        saveSrsStore(store);
+        stopAudio();
+
+        if (rating === "forgot") {
+          // Re-queue at end of active session so learner actually locks it in today
+          activeQueue.push(cardId);
+          showToast("Re-queued at end of session · Scheduled +1d");
+        } else {
+          sessionCleared++;
+        }
+
+        queueCursor++;
+        cardFlipped = false;
+        hintShown = false;
+        renderAll();
+      }
+
+      function toggleBookmark(cardId) {
+        const store = reconcileSrsWithBank();
+        const rec = store.chunks[cardId];
+        if (!rec) return;
+        rec.bookmarked = !rec.bookmarked;
+        saveSrsStore(store);
+        renderAll();
+      }
+
+      // Theme (unified with assets/lesson-core.js)
+      function readSavedTheme() {
+        try {
+          const t = localStorage.getItem(THEME_KEY);
+          if (t) return t;
+          for (const k of LEGACY_THEME_KEYS) {
+            const v = localStorage.getItem(k);
+            if (v) return v;
+          }
+        } catch {}
+        return "dark";
+      }
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        document.getElementById("themeToggle").textContent = theme === "light" ? "Dark Mode" : "Light Mode";
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+          LEGACY_THEME_KEYS.forEach(k => localStorage.setItem(k, theme));
+        } catch {}
+      }
+      applyTheme(readSavedTheme());
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
+      });
+
+      function switchTab(tabName) {
+        stopAudio();
+        currentTab = tabName;
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          const active = btn.dataset.tab === tabName;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        document.getElementById("viewLessons").classList.toggle("active", tabName === "lessons");
+        document.getElementById("viewSrs").classList.toggle("active", tabName === "srs");
+        document.getElementById("viewSync").classList.toggle("active", tabName === "sync");
+        if (tabName === "srs" && activeQueue.length === 0) {
+          const bank = getEnrichedBank();
+          if (queueMode === "due" && bank.every(x => !x.isDue) && bank.some(x => x.isUpcoming)) {
+            queueMode = "upcoming";
+          }
+          buildQueue(queueMode);
+        }
+        renderAll();
+      }
+
+      function launchSrsMode(mode) {
+        queueMode = mode;
+        buildQueue(mode);
+        switchTab("srs");
+      }
+
+      function renderStatsAndChrome() {
+        const bank = getEnrichedBank();
+        const dueList = bank.filter(x => x.isDue);
+        const upcomingList = bank.filter(x => x.isDue || x.isUpcoming);
+        const tomorrowOnly = bank.filter(x => x.isUpcoming);
+        const weakList = bank.filter(x => x.isWeak);
+        const solidList = bank.filter(x => x.stage >= 3);
+        const completed = loadJson(COMPLETED_KEY, {});
+        const completedCount = DATA.lessons.filter(l => completed[l.date]).length;
+
+        document.getElementById("statDue").textContent = dueList.length;
+        const dueCard = document.getElementById("kpiDueCard");
+        const duePill = document.getElementById("statDuePill");
+        dueCard.classList.toggle("alert-border", dueList.length > 0);
+        if (dueList.length > 0) {
+          duePill.textContent = "Review Now";
+          duePill.className = "pill warn";
+          document.getElementById("statDueSub").textContent = `~${Math.max(2, Math.ceil(dueList.length * 0.4))} min to clear backlog`;
+        } else if (tomorrowOnly.length > 0) {
+          duePill.textContent = `${tomorrowOnly.length} Next 48h`;
+          duePill.className = "pill";
+          document.getElementById("statDueSub").textContent = `0 overdue · click to study ahead`;
+        } else {
+          duePill.textContent = "All Clear";
+          duePill.className = "pill done";
+          document.getElementById("statDueSub").textContent = "Zero overdue chunks today";
+        }
+
+        document.getElementById("statMastered").textContent = `${solidList.length}/${bank.length}`;
+        document.getElementById("statWeakSub").textContent = `Stage 3+ solid · ${weakList.length} weak/starred`;
+        document.getElementById("statTotal").textContent = DATA.lessons.length;
+        document.getElementById("statCompleted").textContent = completedCount;
+        document.getElementById("statPhase").textContent = DATA.currentPhase.replace(/:.*$/, "") + " · B1+ → B2";
+
+        const catchups = DATA.pendingCatchupTracks || [];
+        document.getElementById("statPhaseSub").textContent = catchups.length
+          ? `Next catch-up: ${catchups[0].track}`
+          : "Fluency Ignition & Anti-Hesitation";
+
+        document.getElementById("tabLessonsCount").textContent = DATA.lessons.length;
+        const srsBadge = document.getElementById("tabSrsBadge");
+        if (dueList.length > 0) {
+          srsBadge.textContent = `${dueList.length} Due`;
+          srsBadge.className = "badge-count";
+        } else if (tomorrowOnly.length > 0) {
+          srsBadge.textContent = `${tomorrowOnly.length} Next 48h`;
+          srsBadge.className = "badge-count muted";
+        } else {
+          srsBadge.textContent = "All Clear";
+          srsBadge.className = "badge-count clear";
+        }
+
+        const weakBadge = document.getElementById("tabWeakBadge");
+        weakBadge.textContent = `${weakList.length} Weak`;
+        weakBadge.className = "badge-count" + (weakList.length > 0 ? "" : " muted");
+
+        document.getElementById("qBtnDue").textContent = `Due Today (${dueList.length})`;
+        document.getElementById("qBtnUpcoming").textContent = `Upcoming +48h (${upcomingList.length})`;
+        document.getElementById("qBtnSprint").textContent = `Quick Sprint (${Math.min(10, dueList.length || upcomingList.length || weakList.length || bank.length)})`;
+        document.getElementById("qBtnWeak").textContent = `Weak & Starred (${weakList.length})`;
+        document.getElementById("qBtnAll").textContent = `All Bank (${bank.length})`;
+
+        document.querySelectorAll(".queue-pill").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.qmode === queueMode);
+        });
+      }
+
+      function renderLessonsView() {
+        const bank = getEnrichedBank();
+        const dueList = bank.filter(x => x.isDue);
+        const upcomingList = bank.filter(x => x.isUpcoming);
+        const overdueCount = dueList.filter(x => x.overdueDays > 0).length;
+
+        const bannerMount = document.getElementById("srsBannerMount");
+        if (dueList.length > 0) {
+          bannerMount.innerHTML = `
+            <div class="srs-banner">
+              <div>
+                <h3>${dueList.length} chunks due for active recall${overdueCount > 0 ? ` (${overdueCount} overdue)` : ""}</h3>
+                <p>Single-lesson warm-ups only sample 4 chunks. Clear the rest here with studio audio in ~${Math.max(2, Math.ceil(Math.min(dueList.length, 10) * 0.45))} min.</p>
+              </div>
+              <div class="srs-banner-actions">
+                <button class="btn primary" id="bannerSprintBtn" type="button">Start 10-Card Sprint</button>
+                <button class="btn" id="bannerAllDueBtn" type="button">Open All ${dueList.length} Due</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("bannerSprintBtn").addEventListener("click", () => launchSrsMode("sprint10"));
+          document.getElementById("bannerAllDueBtn").addEventListener("click", () => launchSrsMode("due"));
+        } else if (upcomingList.length > 0) {
+          bannerMount.innerHTML = `
+            <div class="srs-banner" style="border-color:var(--accent);">
+              <div>
+                <h3>0 overdue today &middot; ${upcomingList.length} chunks coming due within 48 hours</h3>
+                <p>Stay ahead of the backlog! Preview tomorrow's due chunks with Studio Neural audio or jump into tonight's lesson below.</p>
+              </div>
+              <div class="srs-banner-actions">
+                <button class="btn primary" id="bannerAheadSprintBtn" type="button">Study Ahead (10 Cards)</button>
+                <button class="btn" id="bannerAheadAllBtn" type="button">Open All ${upcomingList.length} Upcoming</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("bannerAheadSprintBtn").addEventListener("click", () => launchSrsMode("sprint10"));
+          document.getElementById("bannerAheadAllBtn").addEventListener("click", () => launchSrsMode("upcoming"));
+        } else {
+          bannerMount.innerHTML = `
+            <div class="srs-banner clear">
+              <div>
+                <h3>Today's Global SRS Queue is clear!</h3>
+                <p>All ${bank.length} chunks are on schedule. Export a quick feedback snapshot anytime so tomorrow's lesson adapts to your real recall.</p>
+              </div>
+              <div class="srs-banner-actions">
+                <button class="btn good" id="bannerSyncBtn" type="button">Export Coach Feedback</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("bannerSyncBtn").addEventListener("click", () => switchTab("sync"));
+        }
+
+        const catchups = DATA.pendingCatchupTracks || [];
+        const catchupMount = document.getElementById("catchupStripMount");
+        if (catchups.length > 0) {
+          const c = catchups[0];
+          catchupMount.innerHTML = `
+            <div class="catchup-strip">
+              <span><strong>Schedule Note:</strong> <strong>${escHtml(c.track)}</strong> (missed ${escHtml(c.missed_date)}) is queued as the priority catch-up for your next new daily lesson.</span>
+              <span class="pill">Daily 20:00 BJT Active</span>
+            </div>
+          `;
+        } else {
+          catchupMount.innerHTML = "";
+        }
+
+        const completed = loadJson(COMPLETED_KEY, {});
+        const query = document.getElementById("searchInput").value.trim().toLowerCase();
+        const track = document.getElementById("trackFilter").value;
+        const allLessons = [...DATA.lessons].sort((a, b) => b.date.localeCompare(a.date));
+
+        const filtered = allLessons.filter(lesson => {
+          if (track !== "all" && lesson.track !== track) return false;
+          if (!query) return true;
+          const hay = [lesson.date, lesson.title, lesson.track, lesson.summary, ...(lesson.chunks || [])].join(" ").toLowerCase();
+          return hay.includes(query);
+        });
+
+        document.getElementById("resultCount").textContent = `Showing ${filtered.length} of ${allLessons.length}`;
+        const container = document.getElementById("lessonsContainer");
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>No matching lessons</h3>
+              <p>Try clearing your search keyword or switching the theme track filter.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "lessons-grid";
+
+        filtered.forEach(lesson => {
+          const isDone = Boolean(completed[lesson.date]);
+          const prog = getLessonProgressInfo(lesson.date);
+          const dueInLesson = bank.filter(c => c.lessonDate === lesson.date && c.isDue).length;
+
+          const card = document.createElement("article");
+          card.className = "lesson-card";
+          card.innerHTML = `
+            <div class="lesson-meta">
+              <span>${escHtml(lesson.date)} &middot; ${escHtml(lesson.weekday)}</span>
+              <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+                <span class="pill">${escHtml(lesson.track)}</span>
+                ${lesson.usesThreeJs ? '<span class="pill three">3D</span>' : ''}
+                ${isDone ? '<span class="pill done">Completed</span>' : (prog.doneMods > 0 ? `<span class="pill purple">${prog.doneMods}/${prog.totalMods} Mods</span>` : '')}
+              </div>
+            </div>
+            <h3 class="lesson-title">${escHtml(lesson.title)}</h3>
+            <p class="lesson-summary">${escHtml(lesson.summary)}</p>
+            ${(!isDone && prog.doneMods > 0) ? `<div class="progress-track" style="height:5px; margin:2px 0 4px;"><div class="progress-fill" style="width:${Math.min(100, Math.round((prog.doneMods / prog.totalMods) * 100))}%;"></div></div>` : ''}
+            <div class="chunk-preview">
+              ${(lesson.chunks || []).slice(0, 4).map(c => `<span class="chunk-tag">${escHtml(c)}</span>`).join("")}
+              ${dueInLesson > 0 ? `<span class="pill warn" style="font-size:0.72rem;">${dueInLesson} SRS due</span>` : ''}
+            </div>
+            <div class="lesson-footer">
+              <a class="open-link" href="${escHtml(lesson.file)}">Open Lesson &rarr;</a>
+              <button class="btn small" type="button" data-toggle-date="${escHtml(lesson.date)}">
+                ${isDone ? "Mark Unread" : "Mark Done"}
+              </button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        container.innerHTML = "";
+        container.appendChild(grid);
+
+        container.querySelectorAll("[data-toggle-date]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const d = btn.getAttribute("data-toggle-date");
+            const map = loadJson(COMPLETED_KEY, {});
+            const next = !map[d];
+            map[d] = next;
+            saveJson(COMPLETED_KEY, map);
+            // Mirror manual override back into lesson state so LessonCore respects it bidirectionally
+            const lKey = "oral_english_" + d;
+            const ls = loadJson(lKey, null);
+            if (ls && typeof ls === "object") {
+              ls.manualCompleted = next;
+              saveJson(lKey, ls);
+            }
+            renderAll();
+          });
+        });
+      }
+
+      function renderSrsView() {
+        const bank = getEnrichedBank();
+        const byId = Object.fromEntries(bank.map(x => [x.id, x]));
+        const stageMount = document.getElementById("srsFlashcardStage");
+
+        if (activeQueue.length === 0 || queueCursor >= activeQueue.length) {
+          const remainingDue = bank.filter(x => x.isDue).length;
+          stageMount.innerHTML = `
+            <div class="empty-state">
+              <h3>${sessionCleared > 0 ? `Session Complete! (${sessionCleared} chunks reviewed)` : (queueMode === "weak" ? "No weak or starred chunks right now" : "Queue Clear — Great work!")}</h3>
+              <p>${remainingDue > 0
+                ? `You still have ${remainingDue} more due chunk(s) waiting whenever you're ready for another quick sprint.`
+                : "Every single chunk in your bank is scheduled ahead. Copy or download your updated feedback to keep your coach in sync."
+              }</p>
+              <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                ${remainingDue > 0 ? `<button class="btn primary" id="srsContinueBtn" type="button">Next Sprint (${Math.min(10, remainingDue)} Due)</button>` : ""}
+                <button class="btn good" id="srsGoSyncBtn" type="button">Export Feedback to Coach</button>
+                <button class="btn" id="srsDrillAllBtn" type="button">Review Full Bank (${bank.length})</button>
+              </div>
+            </div>
+          `;
+          const cont = document.getElementById("srsContinueBtn");
+          if (cont) cont.addEventListener("click", () => launchSrsMode("sprint10"));
+          document.getElementById("srsGoSyncBtn").addEventListener("click", () => switchTab("sync"));
+          document.getElementById("srsDrillAllBtn").addEventListener("click", () => launchSrsMode("all"));
+        } else {
+          const item = byId[activeQueue[queueCursor]];
+          const pct = sessionInitialTotal > 0 ? Math.min(100, Math.round((sessionCleared / sessionInitialTotal) * 100)) : 0;
+          const nextForgot = computeNextReview(item.stage, "forgot");
+          const nextShaky = computeNextReview(item.stage, "shaky");
+          const nextGot = computeNextReview(item.stage, "got");
+
+          const statusPills = [
+            `<span class="pill">${escHtml(item.lessonDate)} &middot; ${escHtml(item.track)}</span>`,
+            `<span class="pill muted">Stage ${item.stage}</span>`
+          ];
+          if (item.overdueDays > 0) statusPills.push(`<span class="pill warn">Overdue ${item.overdueDays}d</span>`);
+          else if (item.isDue) statusPills.push(`<span class="pill warn">Due Today</span>`);
+          if (item.lastRating === "forgot") statusPills.push(`<span class="pill danger">Last: Forgot</span>`);
+          else if (item.lastRating === "shaky") statusPills.push(`<span class="pill warn">Last: Shaky</span>`);
+          if (item.lapses > 0) statusPills.push(`<span class="pill danger">Lapses: ${item.lapses}</span>`);
+
+          stageMount.innerHTML = `
+            <div class="srs-card-shell">
+              <div class="srs-progress-row">
+                <span>Card <strong>${queueCursor + 1}</strong> of <strong>${activeQueue.length}</strong> &middot; Cleared: <strong>${sessionCleared}</strong></span>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <button class="btn small ${item.bookmarked ? "warn" : ""}" id="fcStarBtn" type="button">${item.bookmarked ? "★ Starred" : "☆ Star"}</button>
+                  <a class="btn small" style="text-decoration:none;" href="${escHtml(item.lessonFile)}">Open Source Lesson &nearr;</a>
+                </div>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+
+              <div class="fc-meta-row">
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">${statusPills.join("")}</div>
+                <span style="font-size:0.8rem; color:var(--muted);">Next due: ${escHtml(item.nextReview)}</span>
+              </div>
+
+              <div class="fc-prompt-box">
+                <div class="fc-prompt-label">Active Oral Recall Prompt</div>
+                <div class="fc-zh">${escHtml(item.zh || item.chunk)}</div>
+                <div class="fc-speak-cue">Say the natural English expression + 1 quick personal sentence out loud before flipping.</div>
+                ${hintShown ? `
+                  <div class="fc-hint-box">
+                    ${item.textbook ? `<div><strong>Avoid Chinglish:</strong> ${escHtml(item.textbook)}</div>` : ""}
+                    <div><strong>First-letter cue:</strong> <code>${escHtml(makeFirstLetterMask(item.chunk))}</code></div>
+                  </div>
+                ` : `
+                  <div style="margin-top:12px;">
+                    <button class="btn small" id="fcHintBtn" type="button">Need a Hint? (Chinglish Trap + First Letters)</button>
+                  </div>
+                `}
+              </div>
+
+              ${!cardFlipped ? `
+                <div style="text-align:center;">
+                  <button class="btn primary" id="fcRevealBtn" type="button" style="padding:12px 28px; font-size:0.96rem;">Reveal Native Chunk &amp; Audio (Space)</button>
+                </div>
+              ` : `
+                <div class="fc-answer-box">
+                  <div class="fc-phrase-row">
+                    <div class="fc-phrase">${escHtml(item.chunk)}</div>
+                    <span class="pill purple">${escHtml(item.register)}</span>
+                  </div>
+                  ${item.textbook ? `<div class="fc-contrast">Instead of textbook/Chinglish: <del>${escHtml(item.textbook)}</del></div>` : ""}
+                  ${item.nuance ? `<div class="fc-nuance">${escHtml(item.nuance)}</div>` : ""}
+
+                  <div class="fc-examples">
+                    ${(item.examples || []).map((ex, i) => `
+                      <div class="fc-example-row" data-ex-idx="${i}">
+                        <span>${escHtml(ex.text)}</span>
+                        <button class="btn small good" type="button" data-play-ex="${i}" style="flex-shrink:0;">
+                          &#9654; Listen${i === 0 ? " (R)" : ""}
+                        </button>
+                      </div>
+                    `).join("")}
+                  </div>
+
+                  <div class="fc-rating-grid">
+                    <button class="rate-btn forgot" type="button" data-rate="forgot">
+                      <strong>1 &middot; Forgot (重来)</strong>
+                      <span>Re-queue now &middot; +${nextForgot.days}d (${nextForgot.nextDate.slice(5)})</span>
+                    </button>
+                    <button class="rate-btn shaky" type="button" data-rate="shaky">
+                      <strong>2 &middot; Shaky (卡顿)</strong>
+                      <span>Flag weak spot &middot; +${nextShaky.days}d (${nextShaky.nextDate.slice(5)})</span>
+                    </button>
+                    <button class="rate-btn got" type="button" data-rate="got">
+                      <strong>3 &middot; Got it! (脱口而出)</strong>
+                      <span>Stage ${nextGot.nextStage} &middot; +${nextGot.days}d (${nextGot.nextDate.slice(5)})</span>
+                    </button>
+                  </div>
+                </div>
+              `}
+
+              <div class="shortcut-bar">
+                <span><span class="kbd">Space</span> Flip</span>
+                <span><span class="kbd">1</span> Forgot</span>
+                <span><span class="kbd">2</span> Shaky</span>
+                <span><span class="kbd">3</span> Got it</span>
+                <span><span class="kbd">R</span> Listen</span>
+                <span><span class="kbd">B</span> Star</span>
+              </div>
+            </div>
+          `;
+
+          document.getElementById("fcStarBtn").addEventListener("click", () => toggleBookmark(item.id));
+          const hintBtn = document.getElementById("fcHintBtn");
+          if (hintBtn) hintBtn.addEventListener("click", () => { hintShown = true; renderSrsView(); });
+          const revealBtn = document.getElementById("fcRevealBtn");
+          if (revealBtn) revealBtn.addEventListener("click", () => { cardFlipped = true; renderSrsView(); });
+
+          stageMount.querySelectorAll("[data-play-ex]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const i = Number(btn.dataset.playEx);
+              const ex = (item.examples || [])[i];
+              if (ex) playExampleAudio(ex.audio, ex.text, btn.closest(".fc-example-row"));
+            });
+          });
+
+          stageMount.querySelectorAll("[data-rate]").forEach(btn => {
+            btn.addEventListener("click", () => rateCurrentCard(btn.dataset.rate));
+          });
+        }
+
+        // Bank browser
+        const browserEl = document.getElementById("srsBankBrowser");
+        browserEl.style.display = showBankBrowser ? "block" : "none";
+        document.getElementById("toggleBankBrowserBtn").textContent = showBankBrowser ? "Hide Full Bank" : "Browse All Chunks";
+        if (showBankBrowser) renderBankBrowser(bank);
+      }
+
+      function renderBankBrowser(bank) {
+        const q = (document.getElementById("bankSearchInput").value || "").trim().toLowerCase();
+        const stFilter = document.getElementById("bankStatusFilter").value;
+        const filtered = sortByUrgency(bank).filter(c => {
+          if (stFilter === "due" && !c.isDue) return false;
+          if (stFilter === "weak" && !c.isWeak) return false;
+          if (stFilter === "solid" && c.stage < 3) return false;
+          if (!q) return true;
+          return [c.chunk, c.zh, c.track, c.lessonDate].join(" ").toLowerCase().includes(q);
+        });
+
+        const mount = document.getElementById("bankListMount");
+        mount.innerHTML = filtered.map(c => `
+          <div class="bank-row">
+            <div>
+              <div class="bank-phrase">${c.bookmarked ? "★ " : ""}${escHtml(c.chunk)}</div>
+              <div style="font-size:0.76rem; color:var(--muted);">${escHtml(c.lessonDate)} &middot; ${escHtml(c.track)}</div>
+            </div>
+            <div class="bank-zh">${escHtml(c.zh)}</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="pill ${c.isDue ? "warn" : (c.stage >= 3 ? "done" : "muted")}">S${c.stage} &middot; ${escHtml(c.nextReview.slice(5))}</span>
+              ${c.lastRating === "forgot" ? '<span class="pill danger">Forgot</span>' : (c.lastRating === "shaky" ? '<span class="pill warn">Shaky</span>' : "")}
+            </div>
+            <div style="display:flex; gap:6px;">
+              ${(c.examples && c.examples[0]) ? `<button class="btn small" type="button" data-bank-play="${escHtml(c.id)}">&#9654;</button>` : ""}
+              <button class="btn small" type="button" data-bank-star="${escHtml(c.id)}">${c.bookmarked ? "★" : "☆"}</button>
+            </div>
+          </div>
+        `).join("") || `<div class="empty-state"><p>No chunks match this filter.</p></div>`;
+
+        const byId = Object.fromEntries(bank.map(x => [x.id, x]));
+        mount.querySelectorAll("[data-bank-play]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const c = byId[btn.dataset.bankPlay];
+            if (c && c.examples && c.examples[0]) playExampleAudio(c.examples[0].audio, c.examples[0].text, null);
+          });
+        });
+        mount.querySelectorAll("[data-bank-star]").forEach(btn => {
+          btn.addEventListener("click", () => toggleBookmark(btn.dataset.bankStar));
+        });
+      }
+
+      function buildFeedbackPayload() {
+        const store = reconcileSrsWithBank();
+        const bank = getEnrichedBank();
+        const completed = loadJson(COMPLETED_KEY, {});
+        const completedLessons = DATA.lessons.filter(l => completed[l.date]).map(l => l.date);
+
+        const recentPersonalSentences = [];
+        [...DATA.lessons].sort((a, b) => b.date.localeCompare(a.date)).forEach(l => {
+          const info = getLessonProgressInfo(l.date);
+          info.sentences.forEach(s => recentPersonalSentences.push({ date: l.date, text: s }));
+        });
+
+        const chunksMap = {};
+        bank.forEach(c => {
+          chunksMap[c.chunk] = {
+            id: c.id,
+            chunk: c.chunk,
+            lessonDate: c.lessonDate,
+            stage: c.stage,
+            nextReview: c.nextReview,
+            lastRating: c.lastRating,
+            lastReviewed: c.lastReviewed,
+            lapses: c.lapses,
+            reviews: c.reviews,
+            bookmarked: c.bookmarked
+          };
+        });
+
+        return {
+          schema: "oral_english_feedback_v1",
+          exportedAt: new Date().toISOString(),
+          todayBeijing: getTodayYmd(),
+          completedLessons,
+          reviewSessions: store.reviewSessions || 0,
+          streakDays: store.streakDays || 0,
+          summary: {
+            totalChunks: bank.length,
+            dueNow: bank.filter(x => x.isDue).length,
+            weakCount: bank.filter(x => x.isWeak).length,
+            stage3Plus: bank.filter(x => x.stage >= 3).length
+          },
+          weakChunks: sortByUrgency(bank.filter(x => x.isWeak)).slice(0, 12).map(x => ({
+            chunk: x.chunk,
+            lastRating: x.lastRating,
+            lapses: x.lapses,
+            bookmarked: x.bookmarked,
+            nextReview: x.nextReview
+          })),
+          recentPersonalSentences: recentPersonalSentences.slice(0, 9),
+          chunks: chunksMap
+        };
+      }
+
+      function buildCoachDebriefMarkdown(payload) {
+        const weakLines = payload.weakChunks.length
+          ? payload.weakChunks.map(w => `- **${w.chunk}** (${w.lastRating || "starred"}, lapses: ${w.lapses}, next: ${w.nextReview})`).join("\n")
+          : "- None flagged yet";
+        const sentLines = payload.recentPersonalSentences.length
+          ? payload.recentPersonalSentences.slice(0, 5).map(s => `- [${s.date}] ${s.text}`).join("\n")
+          : "- None saved yet";
+        // Compact changed chunks for chat sync
+        const reviewedChunks = Object.values(payload.chunks).filter(c => c.lastReviewed || c.bookmarked);
+        const compactSync = {
+          schema: payload.schema,
+          exportedAt: payload.exportedAt,
+          completedLessons: payload.completedLessons,
+          reviewSessions: payload.reviewSessions,
+          streakDays: payload.streakDays,
+          recentPersonalSentences: payload.recentPersonalSentences,
+          chunks: reviewedChunks
+        };
+        return [
+          `# Oral English Coach Sync (${payload.todayBeijing})`,
+          `- Completed Lessons: ${payload.completedLessons.length}/${DATA.lessons.length} (${payload.completedLessons.join(", ") || "none"})`,
+          `- SRS Bank: ${payload.summary.totalChunks} total | ${payload.summary.dueNow} due | ${payload.summary.stage3Plus} Stage 3+ | ${payload.summary.weakCount} weak/starred`,
+          `- Streak: ${payload.streakDays} day(s) | Review Sessions: ${payload.reviewSessions}`,
+          "",
+          "## Priority Weak Spots (inject into next lessons)",
+          weakLines,
+          "",
+          "## Recent Personal Output Sentences",
+          sentLines,
+          "",
+          "## Machine-Readable Sync Block (for `scripts/sync_srs_feedback.py`)",
+          "```json",
+          JSON.stringify(compactSync),
+          "```"
+        ].join("\n");
+      }
+
+      function renderSyncView() {
+        const bank = getEnrichedBank();
+        document.getElementById("syncTotalChunks").textContent = bank.length;
+
+        const counts = [0, 0, 0, 0, 0];
+        bank.forEach(c => { counts[Math.max(1, Math.min(5, c.stage)) - 1]++; });
+        const colors = ["var(--red)", "var(--amber)", "var(--accent)", "var(--purple)", "var(--green)"];
+        const labels = ["S1 (+1d)", "S2 (+3d)", "S3 (+7d)", "S4 (+14d)", "S5 (+30d)"];
+
+        document.getElementById("stageBar").innerHTML = counts.map((n, i) => {
+          const w = bank.length ? (n / bank.length) * 100 : 0;
+          return w > 0 ? `<div class="stage-seg" style="width:${w}%; background:${colors[i]};" title="${labels[i]}: ${n}"></div>` : "";
+        }).join("");
+
+        document.getElementById("stageLegend").innerHTML = counts.map((n, i) =>
+          `<span><span class="legend-dot" style="background:${colors[i]};"></span>${labels[i]}: <strong>${n}</strong></span>`
+        ).join("");
+
+        const weakList = sortByUrgency(bank.filter(x => x.isWeak));
+        const weakMount = document.getElementById("weakSpotsList");
+        document.getElementById("drillWeakNowBtn").disabled = weakList.length === 0;
+
+        if (weakList.length === 0) {
+          weakMount.innerHTML = `<p style="font-size:0.85rem; color:var(--muted);">No chunks flagged as Forgot, Shaky, or Starred yet. Rate honestly in the Global SRS Review Hub and your hardest expressions will surface right here.</p>`;
+        } else {
+          weakMount.innerHTML = weakList.slice(0, 8).map(c => `
+            <div class="weak-item">
+              <div>
+                <strong>${c.bookmarked ? "★ " : ""}${escHtml(c.chunk)}</strong>
+                <div style="font-size:0.76rem; color:var(--muted);">${escHtml(c.zh)}</div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
+                ${c.lastRating === "forgot" ? '<span class="pill danger">Forgot</span>' : (c.lastRating === "shaky" ? '<span class="pill warn">Shaky</span>' : '<span class="pill purple">Starred</span>')}
+                ${c.examples && c.examples[0] ? `<button class="btn small" type="button" data-weak-play="${escHtml(c.id)}">&#9654;</button>` : ""}
+              </div>
+            </div>
+          `).join("");
+
+          const byId = Object.fromEntries(bank.map(x => [x.id, x]));
+          weakMount.querySelectorAll("[data-weak-play]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const c = byId[btn.dataset.weakPlay];
+              if (c && c.examples && c.examples[0]) playExampleAudio(c.examples[0].audio, c.examples[0].text, null);
+            });
+          });
+        }
+
+        const tel = DATA.learnerTelemetry || {};
+        document.getElementById("lastSyncInfo").textContent = tel.last_synced
+          ? `Last synced into progress-log.json: ${tel.last_synced}`
+          : "Not synced to progress-log.json yet — copy debrief to chat or drop learner-feedback.json into plan/.";
+
+        const payload = buildFeedbackPayload();
+        document.getElementById("debriefPreview").value = buildCoachDebriefMarkdown(payload);
+      }
+
+      function renderAll() {
+        renderStatsAndChrome();
+        if (currentTab === "lessons") renderLessonsView();
+        else if (currentTab === "srs") renderSrsView();
+        else if (currentTab === "sync") renderSyncView();
+      }
+
+      // Event wiring
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById("kpiDueCard").addEventListener("click", () => {
+        const bank = getEnrichedBank();
+        launchSrsMode(bank.some(x => x.isDue) ? "due" : (bank.some(x => x.isUpcoming) ? "upcoming" : "all"));
+      });
+      document.getElementById("kpiWeakCard").addEventListener("click", () => switchTab("sync"));
+      document.getElementById("syncLessonsBtn").addEventListener("click", () => {
+        syncFromLessonStorage(false);
+        if (currentTab === "srs") buildQueue(queueMode);
+        renderAll();
+      });
+
+      document.querySelectorAll(".queue-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          queueMode = btn.dataset.qmode;
+          buildQueue(queueMode);
+          renderAll();
+        });
+      });
+
+      document.getElementById("toggleBankBrowserBtn").addEventListener("click", () => {
+        showBankBrowser = !showBankBrowser;
+        renderSrsView();
+      });
+      document.getElementById("bankSearchInput").addEventListener("input", () => renderSrsView());
+      document.getElementById("bankStatusFilter").addEventListener("change", () => renderSrsView());
+      document.getElementById("searchInput").addEventListener("input", renderLessonsView);
+      document.getElementById("trackFilter").addEventListener("change", renderLessonsView);
+      document.getElementById("drillWeakNowBtn").addEventListener("click", () => launchSrsMode("weak"));
+
+      document.getElementById("copyDebriefBtn").addEventListener("click", () => {
+        const md = buildCoachDebriefMarkdown(buildFeedbackPayload());
+        document.getElementById("debriefPreview").value = md;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(md).then(() => showToast("Coach Debrief copied — paste it directly in chat!")).catch(() => {
+            document.getElementById("debriefPreview").select();
+            document.execCommand("copy");
+            showToast("Coach Debrief copied!");
+          });
+        } else {
+          document.getElementById("debriefPreview").select();
+          document.execCommand("copy");
+          showToast("Coach Debrief copied!");
+        }
+      });
+
+      document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+        const payload = buildFeedbackPayload();
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "learner-feedback.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Downloaded learner-feedback.json (save into plan/ to sync).");
+      });
+
+      document.getElementById("importJsonInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            if (parsed.schema !== "oral_english_feedback_v1") {
+              showToast("Invalid file: expected oral_english_feedback_v1 JSON.");
+              return;
+            }
+            const store = reconcileSrsWithBank();
+            const incomingList = Array.isArray(parsed.chunks) ? parsed.chunks : Object.values(parsed.chunks || {});
+            let merged = 0;
+            incomingList.forEach(inc => {
+              const target = DATA.srsBank.find(b => b.id === inc.id || b.chunk.toLowerCase() === String(inc.chunk || "").toLowerCase());
+              if (!target) return;
+              store.chunks[target.id] = Object.assign({}, store.chunks[target.id], {
+                stage: inc.stage || 1,
+                nextReview: inc.nextReview || target.nextReview,
+                lastRating: inc.lastRating || null,
+                lastReviewed: inc.lastReviewed || null,
+                lapses: Number(inc.lapses || 0),
+                reviews: Number(inc.reviews || 0),
+                bookmarked: Boolean(inc.bookmarked)
+              });
+              merged++;
+            });
+            if (Array.isArray(parsed.completedLessons)) {
+              const completed = loadJson(COMPLETED_KEY, {});
+              parsed.completedLessons.forEach(d => { completed[d] = true; });
+              saveJson(COMPLETED_KEY, completed);
+            }
+            store.reviewSessions = Math.max(store.reviewSessions || 0, Number(parsed.reviewSessions || 0));
+            store.streakDays = Math.max(store.streakDays || 0, Number(parsed.streakDays || 0));
+            saveSrsStore(store);
+            buildQueue(queueMode);
+            renderAll();
+            showToast(`Imported ${merged} SRS chunk record(s) from backup.`);
+          } catch {
+            showToast("Failed to parse JSON file.");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      // Keyboard shortcuts for fast oral flashcard review
+      document.addEventListener("keydown", (e) => {
+        if (currentTab !== "srs") return;
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (queueCursor >= activeQueue.length) return;
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (!cardFlipped) { cardFlipped = true; renderSrsView(); }
+        } else if (e.key === "1" && cardFlipped) {
+          e.preventDefault();
+          rateCurrentCard("forgot");
+        } else if (e.key === "2" && cardFlipped) {
+          e.preventDefault();
+          rateCurrentCard("shaky");
+        } else if (e.key === "3" && cardFlipped) {
+          e.preventDefault();
+          rateCurrentCard("got");
+        } else if ((e.key === "r" || e.key === "R") && cardFlipped) {
+          e.preventDefault();
+          const btn = document.querySelector("[data-play-ex='0']");
+          if (btn) btn.click();
+        } else if (e.key === "b" || e.key === "B") {
+          e.preventDefault();
+          toggleBookmark(activeQueue[queueCursor]);
+        }
+      });
+
+      // Auto-refresh when returning from a lesson page or another tab updates localStorage
+      window.addEventListener("pageshow", () => {
+        applyTheme(readSavedTheme());
+        syncFromLessonStorage(true);
+        renderAll();
+      });
+      window.addEventListener("storage", (e) => {
+        if (!e.key) return;
+        if (e.key === THEME_KEY) applyTheme(readSavedTheme());
+        if (e.key.startsWith("oral_english_")) {
+          syncFromLessonStorage(true);
+          renderAll();
+        }
+      });
+
+      // Initialize
+      reconcileSrsWithBank();
+      syncFromLessonStorage(true);
+      buildQueue("due");
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
