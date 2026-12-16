@@ -1,0 +1,32 @@
+# macOS metadata
+.DS_Store
+**/.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Local caches (uv environment & Kokoro-82M ONNX model weights ~426 MB)
+.cache/
+
+# Generated binary audio clips (regenerable locally from lessons/audio/*/clips.json)
+lessons/audio/**/*.m4a
+lessons/audio/**/*.wav
+lessons/audio/**/*.mp3
+
+# Python & tooling artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+
+# Temporary files & personal learner exports
+*.tmp
+*.part
+*.swp
+*.swo
+*~
+plan/learner-feedback.json
+*_Oral-English-Study-Note.md
+*_Week-1-Summary-Note.md
+*_Expedition-Debrief.md

@@ -1,0 +1,7 @@
+# Normalize line endings across platforms
+* text=auto eol=lf
+
+# Keep vendored & auto-generated assets out of GitHub language bars & noisy diffs
+assets/three.min.js linguist-vendored
+plan/dashboard-data.js linguist-generated=true
+lessons/audio/*/manifest.js linguist-generated=true
