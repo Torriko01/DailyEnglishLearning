@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-15",
+  "clips": [
+    {
+      "id": "w_0",
+      "text": "Without giving too much away about the confidential specs, I write real-time safety software for trains.",
+      "voice": "us_male"
+    },
+    {
+      "id": "w_1",
+      "text": "That new feature started out strong, but it kinda lost steam once we hit hardware limits.",
+      "voice": "us_female"
+    },
+    {
+      "id": "w_2",
+      "text": "Speaking of which, have you ever wondered how two subway trains run two minutes apart without colliding?",
+      "voice": "us_male"
+    },
+    {
+      "id": "w_3",
+      "text": "Come to think of it, long-exposure photography and embedded software both come down to split-second timing.",
+      "voice": "us_female"
+    },
+    {
+      "id": "node_0",
+      "text": "Think of it like a tiny electronic mile-marker buried between the rails—every time the train rolls over it, it whispers the train's exact position.",
+      "voice": "us_male"
+    },
+    {
+      "id": "node_1",
+      "text": "In plain English, it's the air-traffic controller of the track. It calculates how much clear rail is ahead and grants each train a safe bubble to move into.",
+      "voice": "us_male"
+    },
+    {
+      "id": "node_2",
+      "text": "Under the hood, my code runs on a rugged onboard computer in real time—constantly checking speed against the safe limit thousands of times a minute.",
+      "voice": "us_male"
+    },
+    {
+      "id": "node_3",
+      "text": "The catch is zero margin for guesswork: if a sensor drops out or anything goes sideways, the system errs on the side of caution and brings the train to a smooth stop.",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_0",
+      "text": "Wait—you're an embedded software engineer for rail transit? In plain English, what does that actually mean? Do you design the screens inside the carriage?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_1",
+      "text": "Haha, everyone guesses the passenger screens! Actually, I work much deeper under the hood—on the control software that keeps trains at a safe distance from each other.",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_2",
+      "text": "Oh, whoa! Can you walk me through how that works without losing me in engineering jargon?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_3",
+      "text": "Sure! Think of it like an invisible safety bubble moving ahead of every train. Our onboard computer talks to trackside sensors in real time and calculates exact braking curves.",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_4",
+      "text": "That's wild. Is it basically like coding a phone app, just on a bigger machine?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_5",
+      "text": "The catch is, if a phone app freezes for two seconds, you just restart it. On a train moving at eighty miles an hour, you cannot afford a single glitch.",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_6",
+      "text": "Yikes—so what happens if a sensor dies or something goes sideways in bad weather?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_7",
+      "text": "It all boils down to fail-safe design. Whenever the system isn't a hundred percent sure, it errs on the side of caution and triggers a safe stop. Honestly, knowing that gives me huge peace of mind as a passenger too.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_0_0",
+      "text": "In plain English, my software acts like a guardian angel for the train's brakes.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_0_1",
+      "text": "To put it simply, the camera sensor just counts how many photons hit each pixel.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_1_0",
+      "text": "Think of it like cruise control that also talks to every other car on the highway.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_1_1",
+      "text": "Think of aperture like the pupil of your eye—wider lets more light in.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_2_0",
+      "text": "The user interface looks effortless, even though there's a ton happening under the hood.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_2_1",
+      "text": "Most passengers never see what's running under the hood to keep metro headways down to ninety seconds.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_3_0",
+      "text": "The catch is, embedded chips have tiny memory, so every byte has to earn its place.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_3_1",
+      "text": "That scenic mountain pass is stunning—the catch is, it's closed half the year for snow.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_4_0",
+      "text": "When storm clouds roll in above the treeline, I always err on the side of caution and turn back.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_4_1",
+      "text": "Rail signaling has to be fail-safe—power loss should lock brakes on, never off.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_5_0",
+      "text": "The controller processes wheel-speed and radar data in real time.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_5_1",
+      "text": "It's wild how fast live maps recalculate bike routes in real time now.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_6_0",
+      "text": "Good safety engineering really boils down to anticipating every failure mode upfront.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_6_1",
+      "text": "Great street photography boils down to patience and catching human moments.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_7_0",
+      "text": "We run thousands of fault simulations just to see what happens if two sensors go sideways at once.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_7_1",
+      "text": "Our bike chain snapped ten miles from town, and the afternoon went sideways fast.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_8_0",
+      "text": "Grab a coffee and I'll walk you through how we debugged that timing glitch.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_8_1",
+      "text": "Could you walk me through your manual lens settings for night shots?",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_9_0",
+      "text": "Redundant backups give both engineers and commuters genuine peace of mind.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_9_1",
+      "text": "Packing a light rain shell on long hikes is worth the extra grams just for peace of mind.",
+      "voice": "us_female"
+    },
+    {
+      "id": "sh_0",
+      "text": "Think of it like an invisible safety bubble moving ahead of every train in real time.",
+      "voice": "us_male"
+    },
+    {
+      "id": "sh_1",
+      "text": "The catch is, you can't just restart a train at eighty miles an hour if something goes sideways.",
+      "voice": "us_female"
+    },
+    {
+      "id": "sh_2",
+      "text": "In plain English, it all boils down to erring on the side of caution under the hood.",
+      "voice": "us_male"
+    },
+    {
+      "id": "sh_3",
+      "text": "Knowing there's a fail-safe backup gives everyday passengers huge peace of mind.",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_p_0",
+      "text": "So you told me earlier you're an embedded software engineer in rail transit—sounds super cool, though honestly I have no idea what that looks like day-to-day!",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_m_0",
+      "text": "Haha, totally fair! In plain English, I write the hidden software running under the hood of subway and rail systems—basically the brain that keeps trains spaced safely apart.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_1",
+      "text": "Ohhh, okay! How does a train even know where the train in front of it is? Can you give me a quick mental picture?",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_m_1",
+      "text": "Yeah, I can walk you through it in ten seconds. Think of it like an invisible safety bubble in front of each train—track sensors and onboard computers talk in real time to adjust braking distance.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_2",
+      "text": "Huh, that sounds pretty similar to writing regular web or mobile apps, right?",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_m_2",
+      "text": "The catch is, if a mobile app lags or crashes, you just swipe it closed. If embedded train firmware goes sideways at full speed, you don't get a casual reboot button.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_3",
+      "text": "Whoa, that sounds stressful! How do you sleep at night knowing thousands of commuters rely on your code?",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_m_3",
+      "text": "It really boils down to fail-safe architecture and endless testing. Whenever anything looks uncertain, the system errs on the side of caution and stops safely—which gives both engineers and riders genuine peace of mind.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ielts_q_0",
+      "text": "Should engineers be trained in plain-language communication, or is deep technical skill enough?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "ielts_q_1",
+      "text": "How much should we trust AI in safety-critical fields like rail transit or aviation?",
+      "voice": "us_male"
+    }
+  ]
+}

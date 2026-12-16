@@ -1,0 +1,265 @@
+{
+  "date": "2026-12-16",
+  "clips": [
+    {
+      "id": "w_0",
+      "text": "To put it simply, I'd love to spend a year biking across different cultures instead of rushing.",
+      "voice": "us_male"
+    },
+    {
+      "id": "w_1",
+      "text": "Think of it like pushing a half-open door—people can politely decline, or welcome you right in.",
+      "voice": "us_female"
+    },
+    {
+      "id": "w_2",
+      "text": "That street photographer seems quiet on the surface, but under the hood he knows every local rail line by heart.",
+      "voice": "us_male"
+    },
+    {
+      "id": "w_3",
+      "text": "The hostel lounge has an amazing vibe—the catch is, it stays lively past midnight, so pack earplugs.",
+      "voice": "us_female"
+    },
+    {
+      "id": "dlg_0",
+      "text": "Rough morning out there, huh? That sudden downpour caught half the cyclists off guard.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_1",
+      "text": "Right? Nothing breaks the ice quite like getting soaked together! I'm Marcus, by the way. What brought you to Ljubljana?",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_2",
+      "text": "I'm Elena! Honestly, I wanted a slower base where I could hike in the morning and edit photos in the afternoon—no rush.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_3",
+      "text": "Oh, I feel you on that completely. Once you get tired of rushing through big capitals, smaller cities feel like a breath of fresh air.",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_4",
+      "text": "Totally—looks like we're on the same wavelength! Hey, I'm actually thinking of grabbing a bite at the open-air market once the rain clears.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_5",
+      "text": "Ooh, mind if I tag along? I'd also love to pick your brain about good sunset viewpoints around the castle.",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_6",
+      "text": "Of course! Or if you've got other plans later, no pressure at all—we could always grab a coffee tomorrow morning instead.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_7",
+      "text": "No, today's wide open! Funny how easy it is to hit it off with people on the road—let's definitely keep in touch even after this week.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_0_0",
+      "text": "Complimenting someone's bike or camera is the easiest way to break the ice.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_0_1",
+      "text": "Sharing trail snacks really helped break the ice with the other hikers.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_1_0",
+      "text": "So what brought you to this tiny coastal town—work, or just wandering?",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_1_1",
+      "text": "What brought you into documentary photography in the first place?",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_2_0",
+      "text": "Oh, I feel you on that—packing up every single morning gets exhausting fast.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_2_1",
+      "text": "I hear you! Sometimes you just need a quiet day with zero itinerary.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_3_0",
+      "text": "Ten minutes into talking about slow travel, we realized we were totally on the same wavelength.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_3_1",
+      "text": "It's rare to meet a teammate who's on the exact same wavelength about code quality.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_4_0",
+      "text": "We met at a trailhead shelter during a storm and hit it off right away.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_4_1",
+      "text": "My cousin and my roommate hit it off immediately over old sci-fi movies.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_5_0",
+      "text": "A bunch of us are grabbing a bite at the night market later—wanna join?",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_5_1",
+      "text": "Let's grab a quick coffee before your afternoon train!",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_6_0",
+      "text": "If you're cycling out to the lake tomorrow morning, mind if I tag along?",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_6_1",
+      "text": "Feel free to tag along if you don't feel like eating dinner solo tonight.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_7_0",
+      "text": "Here's my WhatsApp if you want to hike Friday—no pressure at all if you're wiped out!",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_7_1",
+      "text": "Feel free to skip if you need an early night, no pressure at all.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_8_0",
+      "text": "Since you've lived here five years, I'd love to pick your brain about hidden cafés.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_8_1",
+      "text": "Can I pick your brain for five minutes about shooting street portraits in low light?",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_9_0",
+      "text": "Definitely keep in touch—let me know if you ever pass through my city!",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_9_1",
+      "text": "Keep me in the loop if you end up organizing that weekend gravel ride.",
+      "voice": "us_female"
+    },
+    {
+      "id": "sh_0",
+      "text": "I'm Marcus, by the way—what brought you out to this corner of the world?",
+      "voice": "us_male"
+    },
+    {
+      "id": "sh_1",
+      "text": "Oh, I feel you on that completely—rushing through five cities burns you out fast.",
+      "voice": "us_female"
+    },
+    {
+      "id": "sh_2",
+      "text": "Mind if I tag along? I'd love to pick your brain about the best sunset spots.",
+      "voice": "us_male"
+    },
+    {
+      "id": "sh_3",
+      "text": "No pressure at all—just let me know if you feel like grabbing a coffee tomorrow.",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_p_0",
+      "text": "Whoa, you made it up to the bakery before the morning fog cleared too! Is that a full-frame camera? You must've gotten some unreal shots up on the ridge.",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_m_0",
+      "text": "Ha, catching the mist before everyone wakes up is the best part! Thanks—yeah, morning light like this is hard to beat. I'm Mason, by the way. What brought you out to this trail so early?",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_1",
+      "text": "I'm Tessa! Honestly, I live about twenty minutes away, and whenever work gets chaotic, biking up here before nine keeps me sane.",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_m_1",
+      "text": "Oh, I feel you on that completely! As a software engineer, getting outside away from screens keeps me sane too—sounds like we're totally on the same wavelength.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_2",
+      "text": "Haha, totally! Are you just passing through for the weekend, or staying around here a few days?",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_m_2",
+      "text": "I'm actually staying until Friday so I don't rush. Since you're a local, could I pick your brain for a second? Are there any quiet cycling roads around here that are a bit off the beaten path?",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_3",
+      "text": "Oh, tons! In fact, I'm riding the old riverside loop tomorrow morning with two friends—super chill pace, coffee stop halfway.",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_m_3",
+      "text": "Whoa, that sounds incredible! If there's room for one more, mind if I tag along just to grab a coffee and check out the route? Totally no pressure at all if it's a closed crew though!",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_4",
+      "text": "Are you kidding? The more the merrier! Let's swap contacts so I can text you the meetup spot.",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_m_4",
+      "text": "Awesome, thank you! Funny how easy it is to hit it off with fellow riders over morning pastries—definitely keep me in the loop for tomorrow, and let's keep in touch!",
+      "voice": "us_male"
+    },
+    {
+      "id": "ielts_q_0",
+      "text": "Why do people sometimes find it easier to open up to strangers while traveling than to acquaintances back home?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "ielts_q_1",
+      "text": "How do cultural norms around small talk differ between countries, and how can travelers adapt respectfully?",
+      "voice": "us_male"
+    },
+    {
+      "id": "extra_0",
+      "text": "Nothing breaks the ice quite like getting caught in the same mountain fog!",
+      "voice": "us_male"
+    },
+    {
+      "id": "extra_1",
+      "text": "I'm Mason, by the way—what brought you out to this neighborhood?",
+      "voice": "us_male"
+    },
+    {
+      "id": "extra_2",
+      "text": "Oh, I feel you on that! Sounds like we're totally on the same wavelength.",
+      "voice": "us_male"
+    },
+    {
+      "id": "extra_3",
+      "text": "I'm grabbing a bite down the street later—feel free to tag along, no pressure at all!",
+      "voice": "us_male"
+    }
+  ]
+}

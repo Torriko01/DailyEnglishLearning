@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-11",
+  "clips": [
+    {
+      "id": "w_0",
+      "text": "It really stuck with me long after the credits rolled.",
+      "voice": "us_male"
+    },
+    {
+      "id": "w_1",
+      "text": "I went in completely blind, and I'm so glad I did.",
+      "voice": "us_female"
+    },
+    {
+      "id": "w_2",
+      "text": "Without giving too much away, the ending caught me completely off guard.",
+      "voice": "us_male"
+    },
+    {
+      "id": "w_3",
+      "text": "It started out strong, but it kinda lost steam in the second half.",
+      "voice": "us_female"
+    },
+    {
+      "id": "dlg_0",
+      "text": "Hey, didn't I see you at that tiny indie cinema down by the river earlier?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_1",
+      "text": "Oh, yeah! Small world. I actually went in completely blind—a guy at my hostel just told me to go.",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_2",
+      "text": "No way, that's the best way to watch it. What did you make of it?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_3",
+      "text": "Honestly, it's definitely a slow burn, so for the first twenty minutes I wasn't sure where it was going. But the cinematography was unreal.",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_4",
+      "text": "Right? The way they used natural evening light made every street corner look like a still photograph. That's right up my alley.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_5",
+      "text": "Exactly! And without giving too much away for anyone listening, that final train scene really hit close to home for me.",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_6",
+      "text": "Same here. Usually films with that much buzz turn out to be all hype, or they lose steam halfway through, but this one actually pulled off a quiet ending.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_7",
+      "text": "Totally lived up to the hype. I feel like it's gonna stick with me for the rest of my trip.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_0_0",
+      "text": "Don't watch the trailer—trust me, it's way better if you go in blind.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_0_1",
+      "text": "When I travel, I like going into a neighborhood blind and just following the light.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_1_0",
+      "text": "It's a bit of a slow burn, so give it half an hour to pull you in.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_1_1",
+      "text": "I actually prefer slow-burn thrillers over nonstop explosions.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_2_0",
+      "text": "That one shot of the empty platform really stuck with me.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_2_1",
+      "text": "Some conversations you have with strangers on trains stick with you for years.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_3_0",
+      "text": "The scenes about balancing engineering work and wanderlust really hit close to home.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_3_1",
+      "text": "That documentary about small towns changing fast hit pretty close to home.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_4_0",
+      "text": "Without giving too much away, the main character isn't who you think he is.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_4_1",
+      "text": "Without giving too much away, let's just say the third act flips everything upside down.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_5_0",
+      "text": "The premise was brilliant, but the plot kind of lost steam around the midpoint.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_5_1",
+      "text": "The debate started strong, then lost steam once everyone realized they agreed.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_6_0",
+      "text": "Even when nobody's talking, the visual storytelling does all the heavy lifting.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_6_1",
+      "text": "The cinematography alone makes it worth seeing on a big screen.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_7_0",
+      "text": "It's hard to make a silent five-minute scene tense, but they totally pulled it off.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_7_1",
+      "text": "Not many directors can pull off mixing dark humor with genuine heartbreak.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_8_0",
+      "text": "A quiet road-trip movie shot in Patagonia? That sounds right up my alley.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_8_1",
+      "text": "Long-distance gravel cycling routes are right up my alley.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_9_0",
+      "text": "I thought it might be all hype, honestly, but it completely lived up to the hype.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_9_1",
+      "text": "Some famous viewpoints are all hype, while random backroads blow you away.",
+      "voice": "us_female"
+    },
+    {
+      "id": "sh_0",
+      "text": "I actually went in completely blind—a guy at my hostel just told me to go.",
+      "voice": "us_male"
+    },
+    {
+      "id": "sh_1",
+      "text": "Honestly, it's definitely a slow burn, so for the first twenty minutes I wasn't sure where it was going.",
+      "voice": "us_female"
+    },
+    {
+      "id": "sh_2",
+      "text": "Without giving too much away, that final train scene really hit close to home for me.",
+      "voice": "us_male"
+    },
+    {
+      "id": "sh_3",
+      "text": "Usually films with that much buzz turn out to be all hype, but this one actually pulled it off.",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_p_0",
+      "text": "Hey! Nice camera—are you traveling solo? I just saw a film shot right around this neighborhood and it totally reminded me of those street photos.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_m_0",
+      "text": "Thanks! Yeah, I'm exploring on my own for a couple weeks. A film shot around here? That sounds right up my alley—what's it called? Don't tell me too much though, I like going in blind.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_1",
+      "text": "Ha, fair enough! I won't spoil it. What kind of movies do you usually gravitate toward?",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_m_1",
+      "text": "Honestly, I love a good slow burn—something where the cinematography and visual storytelling really let you soak in the atmosphere, rather than nonstop action.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_2",
+      "text": "Oh, totally get that. Have you watched anything recently that really left an impression on you?",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_m_2",
+      "text": "Actually, yeah—I watched a travel documentary last month that really stuck with me. Without giving too much away, it's about someone biking across remote mountain passes, and it hit pretty close to home.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_3",
+      "text": "Sounds awesome! Was it super hyped up before you saw it, or did you stumble on it randomly?",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_m_3",
+      "text": "A few friends kept raving about it, so I was half expecting it to be all hype. Surprisingly, it totally lived up to the hype—they really pulled off that raw, quiet feeling of being on the road.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_4",
+      "text": "Love when that happens. Wait—have you ever walked out on or been disappointed by a super famous movie?",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_m_4",
+      "text": "Oh, plenty of times! There was this huge sci-fi blockbuster last year—the visuals started out strong, but the story kinda lost steam in the second half, so I couldn't stay hooked.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ielts_q_0",
+      "text": "Why do slow-paced, atmospheric films resonate deeply with some people while others find them boring?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "ielts_q_1",
+      "text": "Do you think streaming algorithms broaden our taste in films, or trap us in a comfort zone?",
+      "voice": "us_male"
+    }
+  ]
+}

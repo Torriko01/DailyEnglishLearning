@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-11 · Talking About Films Beyond "It Was Good"</title>
+  <link rel="stylesheet" href="../assets/lesson-core.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="../index.html">&larr; Dashboard</a>
+        <span class="badge">Day 1 &middot; 2026-12-11</span>
+        <span class="badge amber">Fri &middot; Cinema & Culture</span>
+      </div>
+      <div class="topbar-controls">
+        <div class="session-timer" title="40 min Active Session + 20 min Consolidation">
+          <span id="sessionPhaseLabel">40m Active</span>
+          <strong id="sessionClock">40:00</strong>
+          <button class="btn" id="sessionToggleBtn" type="button" style="padding:3px 8px; font-size:0.78rem;">Start</button>
+        </div>
+        <select id="accentSelect" class="select" aria-label="Preferred Accent">
+          <option value="en-US">Accent: US (Primary)</option>
+          <option value="en-GB">Accent: UK (Mix)</option>
+        </select>
+        <select id="speedSelect" class="select" aria-label="Speech Speed">
+          <option value="0.82">Speed: 0.8x</option>
+          <option value="1.0" selected>Speed: 1.0x</option>
+          <option value="1.15">Speed: 1.15x</option>
+        </select>
+        <button id="themeBtn" class="btn" type="button">Light</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-meta">
+        <span>Target Level: B1+ &rarr; B2 Fluency</span>
+        <span>&middot;</span>
+        <span>Format: 40 min Active + 20 min Review</span>
+        <span>&middot;</span>
+        <span>3D Note: Pure 2D selected today (dialogue & prosody focus; zero decorative bloat)</span>
+      </div>
+      <h1>Talking About Films Beyond "It Was Good"</h1>
+      <p>Movies are one of the fastest cultural bridges when meeting locals and fellow travelers around the world. Today you will upgrade flat reactions into vivid, natural storytelling about pacing, atmosphere, and visual craft.</p>
+      <div class="goal-strip">
+        <div class="goal-item">
+          <strong>Listening Goal</strong>
+          Catch natural reductions (<em>kinda, went in, without giving</em>) across a US + UK traveler conversation.
+        </div>
+        <div class="goal-item">
+          <strong>Lexical Goal</strong>
+          Master 10 versatile spoken chunks that work for films, books, travel stories, and life experiences.
+        </div>
+        <div class="goal-item">
+          <strong>Logic Goal</strong>
+          Deliver a 2-minute spoiler-free film story using a 4-beat Storytelling Arc without freezing.
+        </div>
+      </div>
+    </section>
+
+    <nav class="module-nav" id="moduleNav" aria-label="Lesson Modules">
+      <button class="nav-tab active" data-tab="m1" type="button">
+        <span class="tab-num">1 &middot; 5 min</span>
+        <span class="tab-name">Baseline Warm-Up</span>
+      </button>
+      <button class="nav-tab" data-tab="m2" type="button">
+        <span class="tab-num">2 &middot; 7 min</span>
+        <span class="tab-name">Blind Listening</span>
+      </button>
+      <button class="nav-tab" data-tab="m3" type="button">
+        <span class="tab-num">3 &middot; 8 min</span>
+        <span class="tab-name">Native Chunk Lab</span>
+      </button>
+      <button class="nav-tab" data-tab="m4" type="button">
+        <span class="tab-num">4 &middot; 7 min</span>
+        <span class="tab-name">Shadowing Studio</span>
+      </button>
+      <button class="nav-tab" data-tab="m5" type="button">
+        <span class="tab-num">5 &middot; 7 min</span>
+        <span class="tab-name">Tiered Role-Play</span>
+      </button>
+      <button class="nav-tab" data-tab="m6" type="button">
+        <span class="tab-num">6 &middot; 6 min</span>
+        <span class="tab-name">IELTS Output Drill</span>
+      </button>
+      <button class="nav-tab" data-tab="m7" type="button">
+        <span class="tab-num">Part B &middot; 20 min</span>
+        <span class="tab-name">Review & Export</span>
+      </button>
+    </nav>
+
+    <!-- MODULE 1 -->
+    <section class="module-panel active" id="m1">
+      <div class="module-header">
+        <div>
+          <h2>Module 1: Baseline Warm-Up — Break the "It Was Good" Habit</h2>
+          <p>Say your own English version out loud <strong>before</strong> clicking Reveal. Rate honestly—items marked "Shaky" or "New" will automatically load first in your final 20-minute review.</p>
+        </div>
+        <span class="badge">5 minutes</span>
+      </div>
+      <div class="upgrade-grid" id="warmupContainer"></div>
+      <div class="module-footer">
+        <span class="muted">Tip: Always speak out loud, even quietly. Silent reading does not train oral muscle memory.</span>
+        <button class="btn primary" data-next="m2" type="button">Mark Done &rarr; Blind Listening</button>
+      </div>
+    </section>
+
+    <!-- MODULE 2 -->
+    <section class="module-panel" id="m2">
+      <div class="module-header">
+        <div>
+          <h2>Module 2: Blind Listening & Context Immersion</h2>
+          <p><strong>Scene:</strong> A guesthouse lounge in Kyoto after a late-night screening. Alex (US) and Maya (UK) trade impressions. Listen <strong>blind first</strong> before revealing the transcript.</p>
+        </div>
+        <span class="badge">7 minutes</span>
+      </div>
+
+      <div class="dialogue-controls">
+        <button class="btn primary" id="playDialogueBtn" type="button">&#9654; Play Full Dialogue (US + UK)</button>
+        <button class="btn" id="stopAudioBtn" type="button">&#9632; Stop Audio</button>
+        <button class="btn" id="toggleTranscriptBtn" type="button">Reveal Full Transcript</button>
+        <span class="muted" id="dialogueHint">Click any individual blurred line to peek at only what you missed.</span>
+      </div>
+
+      <div id="dialogueContainer"></div>
+
+      <div class="quiz-block">
+        <h3 style="font-size:1rem; margin-bottom:10px;">Listening Comprehension Check (Answer before peeking!)</h3>
+        <div id="quizContainer"></div>
+      </div>
+
+      <div class="module-footer">
+        <button class="btn" data-goto="m1" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m3" type="button">Mark Done &rarr; Native Chunk Lab</button>
+      </div>
+    </section>
+
+    <!-- MODULE 3 -->
+    <section class="module-panel" id="m3">
+      <div class="module-header">
+        <div>
+          <h2>Module 3: Native Chunk Lab (10 Core Expressions)</h2>
+          <p>Contrast textbook phrasing with how natives actually talk. Star the 3&ndash;5 expressions you want to force into your speech tonight.</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="btn" id="recallToggleBtn" type="button">Active Recall Mode: OFF</button>
+          <span class="badge">8 minutes</span>
+        </div>
+      </div>
+      <div class="chunk-grid" id="chunkGrid"></div>
+      <div class="module-footer">
+        <button class="btn" data-goto="m2" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m4" type="button">Mark Done &rarr; Shadowing Studio</button>
+      </div>
+    </section>
+
+    <!-- MODULE 4 -->
+    <section class="module-panel" id="m4">
+      <div class="module-header">
+        <div>
+          <h2>Module 4: Connected Speech & Shadowing Studio</h2>
+          <p>Real fluency lives in rhythm, linking (<code>‿</code>), reduced vowels, and stress. Listen &rarr; Shadow at 0.8x &rarr; Record yourself &rarr; Compare playback directly.</p>
+        </div>
+        <span class="badge">7 minutes</span>
+      </div>
+      <div id="micNotice" class="notice" style="display:none;"></div>
+      <div id="shadowingContainer"></div>
+      <div class="module-footer">
+        <button class="btn" data-goto="m3" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m5" type="button">Mark Done &rarr; Tiered Role-Play</button>
+      </div>
+    </section>
+
+    <!-- MODULE 5 -->
+    <section class="module-panel" id="m5">
+      <div class="module-header">
+        <div>
+          <h2>Module 5: 3-Tier Progressive Role-Play</h2>
+          <p><strong>Scenario:</strong> You're at a hostel café with your camera on the table. A traveler strikes up a chat about films and visual storytelling. Escalate from Tier 1 to Tier 3 to crush hesitation.</p>
+        </div>
+        <span class="badge">7 minutes</span>
+      </div>
+
+      <div class="tier-bar" role="group" aria-label="Role-Play Difficulty">
+        <button class="btn active" data-tier="1" type="button">Tier 1: Guided Model</button>
+        <button class="btn" data-tier="2" type="button">Tier 2: Chunk Cues Only</button>
+        <button class="btn" data-tier="3" type="button">Tier 3: 10s Blind Pressure</button>
+      </div>
+
+      <div class="rp-stage" id="roleplayStage"></div>
+
+      <div class="module-footer">
+        <button class="btn" data-goto="m4" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m6" type="button">Mark Done &rarr; IELTS Output Drill</button>
+      </div>
+    </section>
+
+    <!-- MODULE 6 -->
+    <section class="module-panel" id="m6">
+      <div class="module-header">
+        <div>
+          <h2>Module 6: IELTS Part 2 &amp; Part 3 Structured Output</h2>
+          <p>Train sustained logical articulation without stalling. Use the 1-minute prep scratchpad, then record your full 2-minute monologue and self-audit.</p>
+        </div>
+        <span class="badge">6 minutes</span>
+      </div>
+
+      <div class="cue-card">
+        <div class="card-row" style="margin-bottom:6px;">
+          <strong>Part 2 Cue Card</strong>
+          <span class="badge green">2-Min Monologue</span>
+        </div>
+        <p style="font-size:1rem; font-weight:600;">Describe a film or documentary that stayed with you long after you watched it.</p>
+        <ul>
+          <li>How you came across it (did you go in blind, or was it recommended?)</li>
+          <li>What it was about—<em>without giving too much away</em></li>
+          <li>What stood out in its atmosphere, pacing, or cinematography</li>
+          <li>Why it hit close to home or changed how you look at something</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-row">
+          <div>
+            <div class="muted" id="ieltsPhaseLabel">Ready &middot; Choose 1-Min Prep or 2-Min Speak</div>
+            <div class="big-timer" id="ieltsClock">01:00</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" id="startPrepBtn" type="button">Start 1-Min Prep</button>
+            <button class="btn primary" id="startSpeakBtn" type="button">Start 2-Min Speak + Record</button>
+            <button class="btn" id="stopIeltsBtn" type="button">Stop</button>
+          </div>
+        </div>
+
+        <div class="arc-grid" id="arcGrid">
+          <div class="arc-step" data-arc="0"><strong>0:00&ndash;0:20 &middot; Hook</strong><br />Name the film + immediate impression (<em>went in blind / stuck with me</em>).</div>
+          <div class="arc-step" data-arc="1"><strong>0:20&ndash;0:50 &middot; Premise</strong><br />Brief setup <em>without giving too much away</em>.</div>
+          <div class="arc-step" data-arc="2"><strong>0:50&ndash;1:35 &middot; Craft &amp; Feel</strong><br />Pacing (<em>slow burn</em>) &amp; visual craft / framing (<em>cinematography</em>).</div>
+          <div class="arc-step" data-arc="3"><strong>1:35&ndash;2:00 &middot; Reflection</strong><br />Why it <em>hit close to home</em> + who you'd recommend it to.</div>
+        </div>
+
+        <label class="muted" for="prepNotes" style="display:block; margin-bottom:6px;">1-Minute Prep Keywords (bullet words only, not full sentences!):</label>
+        <textarea id="prepNotes" class="textarea" placeholder="e.g. Secret Life of Walter Mitty / Iceland light / slow burn / hit close to home: escaping routine..."></textarea>
+
+        <div id="ieltsPlaybackWrap" style="margin-top:10px; display:none;">
+          <div class="muted" style="margin-bottom:4px;">Your Recorded Monologue (listen once critically for pauses &amp; stress):</div>
+          <audio id="ieltsAudio" controls></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem; margin-bottom:8px;">Part 3 Follow-Up Questions (60s each &middot; PREP Framework)</h3>
+        <div class="card" style="background:var(--surface); margin-bottom:10px;">
+          <p><strong>Q1:</strong> Why do slow-paced, atmospheric films resonate deeply with some people while others find them boring?</p>
+          <p class="muted" style="margin-top:4px;"><strong>PREP Cue:</strong> Point (<em>depends on what you want from cinema</em>) &rarr; Reason (<em>escapism vs. reflection</em>) &rarr; Example (<em>slow burn lets you breathe</em>) &rarr; Perspective (<em>mood matters too</em>).</p>
+          <button class="btn" style="margin-top:8px;" onclick="speakText('Why do slow-paced, atmospheric films resonate deeply with some people while others find them boring?')" type="button">&#128266; Listen to Examiner</button>
+        </div>
+        <div class="card" style="background:var(--surface); margin-bottom:0;">
+          <p><strong>Q2:</strong> Do you think streaming algorithms broaden our taste in films, or trap us in a comfort zone?</p>
+          <p class="muted" style="margin-top:4px;"><strong>PREP Cue:</strong> Point (<em>bit of both, though mostly a bubble</em>) &rarr; Reason (<em>optimizes for safe clicks</em>) &rarr; Example (<em>international indies rarely surface unless you hunt</em>) &rarr; Perspective (<em>human recommendations still win</em>).</p>
+          <button class="btn" style="margin-top:8px;" onclick="speakText('Do you think streaming algorithms broaden our taste in films, or trap us in a comfort zone?')" type="button">&#128266; Listen to Examiner</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem;">IELTS 4-Pillar Self-Audit</h3>
+        <div class="checklist" id="auditChecklist"></div>
+      </div>
+
+      <div class="module-footer">
+        <button class="btn" data-goto="m5" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m7" type="button">Finish 40m Active &rarr; 20-Min Consolidation</button>
+      </div>
+    </section>
+
+    <!-- MODULE 7: 20-MIN CONSOLIDATION HUB -->
+    <section class="module-panel" id="m7">
+      <div class="module-header">
+        <div>
+          <h2>Part B: 20-Minute Consolidation &amp; Review Hub (20:40&ndash;21:00)</h2>
+          <p>Lock today's language into long-term memory: 8 min Flashcard Sprint &rarr; 7 min Personal Output &rarr; 5 min Study Note Export.</p>
+        </div>
+        <span class="badge green">20 minutes</span>
+      </div>
+
+      <!-- Step 1: Flashcard Sprint -->
+      <div class="card">
+        <div class="card-row" style="margin-bottom:12px;">
+          <div>
+            <h3 style="font-size:1rem;">1. Active Flashcard Sprint (Min 40&ndash;48)</h3>
+            <p class="muted">Say the full English expression out loud before flipping.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn active" id="fcFilterAll" type="button">All (10)</button>
+            <button class="btn" id="fcFilterFocus" type="button">Bookmarked / Shaky Only</button>
+          </div>
+        </div>
+        <div class="flashcard-box" id="flashcardBox"></div>
+      </div>
+
+      <!-- Step 2: Personal Output Journal -->
+      <div class="card">
+        <h3 style="font-size:1rem; margin-bottom:4px;">2. Personalization Output Journal (Min 48&ndash;55)</h3>
+        <p class="muted" style="margin-bottom:12px;">Connecting chunks to your real life (movies, photography, cycling/hiking, travel) triples retention. Write 3 sentences and read each aloud twice.</p>
+        <div class="journal-grid">
+          <div>
+            <label class="muted" for="j1">1) A real movie or documentary that stayed with you (use <code>stick with me</code> or <code>hit close to home</code>):</label>
+            <textarea id="j1" class="textarea" placeholder="Write your own sentence here..."></textarea>
+          </div>
+          <div>
+            <label class="muted" for="j2">2) Comment on a film's visual craft or pacing from a photographer's eye (use <code>cinematography</code>, <code>slow burn</code>, or <code>pull off</code>):</label>
+            <textarea id="j2" class="textarea" placeholder="Write your own sentence here..."></textarea>
+          </div>
+          <div>
+            <label class="muted" for="j3">3) Recommend (or warn against) something to a new friend you meet while traveling (use <code>go in blind</code>, <code>without giving too much away</code>, or <code>live up to the hype</code>):</label>
+            <textarea id="j3" class="textarea" placeholder="Write your own sentence here..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Export Markdown -->
+      <div class="card">
+        <div class="card-row" style="margin-bottom:10px;">
+          <div>
+            <h3 style="font-size:1rem;">3. Export Tonight's Study Note (Min 55&ndash;60)</h3>
+            <p class="muted">Save your mastered chunks, tricky items, and personal sentences for quick review tomorrow.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn primary" id="copyMdBtn" type="button">Copy Markdown</button>
+            <button class="btn" id="downloadMdBtn" type="button">Download .md</button>
+          </div>
+        </div>
+        <pre id="mdPreview" style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px; font-size:0.8rem; overflow-x:auto; white-space:pre-wrap; color:var(--muted);"></pre>
+      </div>
+
+      <div class="module-footer">
+        <button class="btn" data-goto="m6" type="button">&larr; Back to IELTS Output</button>
+        <a class="btn primary" href="../index.html" style="text-decoration:none;">Return to Dashboard &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="audio/2026-12-11/manifest.js" onerror="window.LESSON_AUDIO_MANIFEST=window.LESSON_AUDIO_MANIFEST||{}"></script>
+  <script src="../assets/audio-engine.js"></script>
+  <script src="../assets/lesson-core.js"></script>
+  <script>
+    const LESSON_DATE = "2026-12-11";
+    const STORAGE_KEY = "oral_english_" + LESSON_DATE;
+
+    const WARMUPS = [
+      {
+        id: "w1",
+        zh: "这部电影我看完之后一直忘不掉，后劲很大。",
+        chinglish: "I couldn't forget this movie after watching it.",
+        native: "It really stuck with me long after the credits rolled.",
+        note: "Natives rarely say 'couldn't forget' for emotional resonance; 'stick with me' sounds effortless and genuine."
+      },
+      {
+        id: "w2",
+        zh: "去之前我完全没看影评和剧透，直接盲看的。",
+        chinglish: "I didn't read any introduction before watching it.",
+        native: "I went in completely blind, and I'm so glad I did.",
+        note: "'Go in blind' works for movies, books, restaurants, and even new cities while traveling."
+      },
+      {
+        id: "w3",
+        zh: "不剧透的话，我只能说它的结局特别让人意外。",
+        chinglish: "I don't want to tell you the story, the ending is surprising.",
+        native: "Without giving too much away, the ending caught me completely off guard.",
+        note: "'Without giving too much away' is the exact polite bridge native speakers use before recommending a story."
+      },
+      {
+        id: "w4",
+        zh: "前半段很抓人，但后半段感觉有点泄气/垮掉了。",
+        chinglish: "The first half is good, but the second half became boring.",
+        native: "It started out strong, but it kinda lost steam in the second half.",
+        note: "'Lose steam' vividly describes declining momentum—great for films, projects, or long hikes!"
+      }
+    ];
+
+    const DIALOGUE = [
+      {
+        speaker: "Maya",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "Hey, didn't I see you at that tiny indie cinema down by the river earlier?",
+        html: "Hey, didn't I see you at that tiny indie cinema down by the river earlier?"
+      },
+      {
+        speaker: "Alex",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "Oh, yeah! Small world. I actually went in completely blind—a guy at my hostel just told me to go.",
+        html: "Oh, yeah! Small world. I actually <mark>went in completely blind</mark>—a guy at my hostel just told me to go."
+      },
+      {
+        speaker: "Maya",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "No way, that's the best way to watch it. What did you make of it?",
+        html: "No way, that's the best way to watch it. What did you make of it?"
+      },
+      {
+        speaker: "Alex",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "Honestly, it's definitely a slow burn, so for the first twenty minutes I wasn't sure where it was going. But the cinematography was unreal.",
+        html: "Honestly, it's definitely <mark>a slow burn</mark>, so for the first twenty minutes I wasn't sure where it was going. But the <mark>cinematography</mark> was unreal."
+      },
+      {
+        speaker: "Maya",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "Right? The way they used natural evening light made every street corner look like a still photograph. That's right up my alley.",
+        html: "Right? The way they used natural evening light made every street corner look like a still photograph. That's <mark>right up my alley</mark>."
+      },
+      {
+        speaker: "Alex",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "Exactly! And without giving too much away for anyone listening, that final train scene really hit close to home for me.",
+        html: "Exactly! And <mark>without giving too much away</mark> for anyone listening, that final train scene really <mark>hit close to home</mark> for me."
+      },
+      {
+        speaker: "Maya",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "Same here. Usually films with that much buzz turn out to be all hype, or they lose steam halfway through, but this one actually pulled off a quiet ending.",
+        html: "Same here. Usually films with that much buzz turn out to be <mark>all hype</mark>, or they <mark>lose steam</mark> halfway through, but this one actually <mark>pulled off</mark> a quiet ending."
+      },
+      {
+        speaker: "Alex",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "Totally lived up to the hype. I feel like it's gonna stick with me for the rest of my trip.",
+        html: "Totally <mark>lived up to the hype</mark>. I feel like it's gonna <mark>stick with me</mark> for the rest of my trip."
+      }
+    ];
+
+    const QUIZ = [
+      {
+        q: "1. How did Alex decide to watch the film?",
+        opts: [
+          "He read top reviews online before booking a ticket.",
+          "Someone at his hostel recommended it, and he watched it without knowing anything about it.",
+          "Maya invited him to go together."
+        ],
+        ans: 1,
+        exp: "Alex says 'I actually went in completely blind—a guy at my hostel just told me to go.'"
+      },
+      {
+        q: "2. What was Alex's honest reaction during the first 20 minutes?",
+        opts: [
+          "He found it fast-paced and action-packed immediately.",
+          "He thought it was slow at first and wasn't sure where the story was heading.",
+          "He wanted to walk out because the lighting was too dark."
+        ],
+        ans: 1,
+        exp: "He describes it as 'a slow burn' and admits 'for the first twenty minutes I wasn't sure where it was going.'"
+      },
+      {
+        q: "3. What does Maya usually expect from heavily talked-about movies?",
+        opts: [
+          "She expects them to be overhyped or lose momentum halfway through.",
+          "She expects every buzzworthy film to have a quiet ending.",
+          "She never watches films recommended by locals."
+        ],
+        ans: 0,
+        exp: "Maya says 'Usually films with that much buzz turn out to be all hype, or they lose steam halfway through.'"
+      }
+    ];
+
+    const CHUNKS = [
+      {
+        id: "c1",
+        phrase: "go in (completely) blind",
+        zh: "完全不看剧透/攻略，直接体验",
+        register: "Conversational",
+        textbook: "watch it without knowing any information",
+        nuance: "Shows openness and curiosity. Works equally well for movies, books, hikes, or exploring a new city.",
+        examples: [
+          "Don't watch the trailer—trust me, it's way better if you go in blind.",
+          "When I travel, I like going into a neighborhood blind and just following the light."
+        ]
+      },
+      {
+        id: "c2",
+        phrase: "a slow burn",
+        zh: "慢热但层层递进、后劲足的作品",
+        register: "Conversational",
+        textbook: "the beginning is slow, later it gets good",
+        nuance: "Positive or neutral description of deliberate pacing that rewards patience—not an insult like 'boring'.",
+        examples: [
+          "It's a bit of a slow burn, so give it half an hour to pull you in.",
+          "I actually prefer slow-burn thrillers over nonstop explosions."
+        ]
+      },
+      {
+        id: "c3",
+        phrase: "stick with someone",
+        zh: "久久萦绕心头、挥之不去",
+        register: "Conversational",
+        textbook: "I remember it for a long time",
+        nuance: "Captures lasting emotional or visual impact. Great for stories, conversations, and travel memories.",
+        examples: [
+          "That one shot of the empty platform really stuck with me.",
+          "Some conversations you have with strangers on trains stick with you for years."
+        ]
+      },
+      {
+        id: "c4",
+        phrase: "hit close to home",
+        zh: "戳中内心、让人深有共鸣",
+        register: "Conversational",
+        textbook: "it is very similar to my own experience",
+        nuance: "Used when a theme touches your personal life, values, or emotions in a real, slightly vulnerable way.",
+        examples: [
+          "The scenes about balancing engineering work and wanderlust really hit close to home.",
+          "That documentary about small towns changing fast hit pretty close to home."
+        ]
+      },
+      {
+        id: "c5",
+        phrase: "without giving too much away",
+        zh: "在不剧透的前提下",
+        register: "Polite / Natural",
+        textbook: "I will not tell you the spoiler",
+        nuance: "A high-value discourse marker that buys you a smooth transition while sounding considerate.",
+        examples: [
+          "Without giving too much away, the main character isn't who you think he is.",
+          "Without giving too much away, let's just say the third act flips everything upside down."
+        ]
+      },
+      {
+        id: "c6",
+        phrase: "lose steam",
+        zh: "后劲不足、节奏垮掉/泄气",
+        register: "Conversational",
+        textbook: "become less interesting later",
+        nuance: "Literally comes from steam trains! Perfect for critiquing pacing gently without sounding harsh.",
+        examples: [
+          "The premise was brilliant, but the plot kind of lost steam around the midpoint.",
+          "The debate started strong, then lost steam once everyone realized they agreed."
+        ]
+      },
+      {
+        id: "c7",
+        phrase: "cinematography / visual storytelling",
+        zh: "摄影美学 / 视觉叙事",
+        register: "Semi-Formal / Expressive",
+        textbook: "the camera pictures look very nice",
+        nuance: "Directly bridges your photography eye with film discussion—lets you talk about framing, color, and light.",
+        examples: [
+          "Even when nobody's talking, the visual storytelling does all the heavy lifting.",
+          "The cinematography alone makes it worth seeing on a big screen."
+        ]
+      },
+      {
+        id: "c8",
+        phrase: "pull off (an ending / a vibe)",
+        zh: "成功驾驭/圆满做到（原本很难做好的事）",
+        register: "Conversational",
+        textbook: "successfully make a good ending",
+        nuance: "Implies the director took a creative risk—and actually succeeded.",
+        examples: [
+          "It's hard to make a silent five-minute scene tense, but they totally pulled it off.",
+          "Not many directors can pull off mixing dark humor with genuine heartbreak."
+        ]
+      },
+      {
+        id: "c9",
+        phrase: "right up my alley",
+        zh: "正合我胃口、完全是我的菜",
+        register: "Casual / Warm",
+        textbook: "it is the exact type that I like",
+        nuance: "Warm, enthusiastic way to bond over shared tastes in films, trails, music, or food.",
+        examples: [
+          "A quiet road-trip movie shot in Patagonia? That sounds right up my alley.",
+          "Long-distance gravel cycling routes are right up my alley."
+        ]
+      },
+      {
+        id: "c10",
+        phrase: "be all hype / live up to the hype",
+        zh: "名过其实 / 名副其实（没让人失望）",
+        register: "Conversational",
+        textbook: "it is as good as famous people say",
+        nuance: "Essential pair for evaluating famous movies, tourist spots, and new tech gadgets.",
+        examples: [
+          "I thought it might be all hype, honestly, but it completely lived up to the hype.",
+          "Some famous viewpoints are all hype, while random backroads blow you away."
+        ]
+      }
+    ];
+
+    const SHADOWING = [
+      {
+        id: "s1",
+        plain: "I actually went in completely blind—a guy at my hostel just told me to go.",
+        markup: `I <span class="reduced">ac-tually</span> <span class="stress">WENT</span><span class="link-arc">‿</span><span class="stress">in</span> com<span class="stress">PLETE</span>ly <span class="stress">BLIND</span><span class="pitch">↘</span> — <span class="reduced">a</span> <span class="stress">GUY</span> <span class="reduced">at my</span> <span class="stress">HOS</span>tel just <span class="stress">TOLD</span> me <span class="reduced">ta</span> <span class="stress">GO</span><span class="pitch">↘</span>.`,
+        tip: "Link 'went‿in' as 'wen-tin'. Reduce 'to' into a quick '/tə/' ('told me tə go') so the rhythm stays bouncy, not choppy."
+      },
+      {
+        id: "s2",
+        plain: "Honestly, it's definitely a slow burn, so for the first twenty minutes I wasn't sure where it was going.",
+        markup: `<span class="stress">HON</span>estly<span class="pitch">↗</span>, it's <span class="stress">DEF</span>initely a <span class="stress">SLOW BURN</span><span class="pitch">↗</span>, so <span class="reduced">fer the</span> first <span class="stress">TWEN</span>ty minutes I <span class="stress">WAS</span>n't <span class="stress">SURE</span> where<span class="link-arc">‿</span>it was <span class="stress">GO</span>ing<span class="pitch">↘</span>.`,
+        tip: "In General American, 'twenty' often sounds like 'twenny' (dropped t after n), and 'for the' compresses into a light 'fer-the'."
+      },
+      {
+        id: "s3",
+        plain: "Without giving too much away, that final train scene really hit close to home for me.",
+        markup: `With<span class="stress">OUT</span> givin' <span class="stress">TOO</span> much<span class="link-arc">‿</span>a<span class="stress">WAY</span><span class="pitch">↗</span>, that <span class="stress">FI</span>nal <span class="stress">TRAIN</span> scene <span class="stress">REAL</span>ly hit <span class="stress">CLOSE</span> <span class="reduced">ta</span> <span class="stress">HOME</span> <span class="reduced">fer</span> me<span class="pitch">↘</span>.`,
+        tip: "Use a slight rising pitch (↗) on 'away' to signal 'more is coming', then land firmly on 'CLOSE' and 'HOME'."
+      },
+      {
+        id: "s4",
+        plain: "Usually films with that much buzz turn out to be all hype, but this one actually pulled it off.",
+        markup: `<span class="stress">U</span>sually films with <span class="stress">THAT</span> much <span class="stress">BUZZ</span> turn<span class="link-arc">‿</span>out <span class="reduced">ta</span> be <span class="stress">ALL HYPE</span><span class="pitch">↗</span>, but <span class="stress">THIS</span> one <span class="reduced">ac-tually</span> <span class="stress">PULLED</span><span class="link-arc">‿</span>it<span class="link-arc">‿</span><span class="stress">OFF</span><span class="pitch">↘</span>.`,
+        tip: "Link 'pulled‿it‿off' smoothly as 'pull-di-toff' (flap-d/t in US English). Stress 'THAT' and 'THIS' to highlight contrast."
+      }
+    ];
+
+    const ROLEPLAY = [
+      {
+        partnerName: "Sam",
+        partnerGender: "male",
+        partnerAccent: "en-US",
+        partnerVoice: "us_male",
+        partner: "Hey! Nice camera—are you traveling solo? I just saw a film shot right around this neighborhood and it totally reminded me of those street photos.",
+        intent: "Confirm you're traveling & express genuine interest in the film.",
+        cues: ["right up my alley", "go in blind"],
+        model: "Thanks! Yeah, I'm exploring on my own for a couple weeks. A film shot around here? That sounds right up my alley—what's it called? Don't tell me too much though, I like going in blind."
+      },
+      {
+        partnerName: "Sam",
+        partnerGender: "male",
+        partnerAccent: "en-US",
+        partnerVoice: "us_male",
+        partner: "Ha, fair enough! I won't spoil it. What kind of movies do you usually gravitate toward?",
+        intent: "Share your taste: pacing + visual storytelling over pure action.",
+        cues: ["slow burn", "cinematography / visual storytelling"],
+        model: "Honestly, I love a good slow burn—something where the cinematography and visual storytelling really let you soak in the atmosphere, rather than nonstop action."
+      },
+      {
+        partnerName: "Sam",
+        partnerGender: "male",
+        partnerAccent: "en-US",
+        partnerVoice: "us_male",
+        partner: "Oh, totally get that. Have you watched anything recently that really left an impression on you?",
+        intent: "Mention a film that stayed with you and why it felt personal (spoiler-free!).",
+        cues: ["without giving too much away", "hit close to home", "stuck with me"],
+        model: "Actually, yeah—I watched a travel documentary last month that really stuck with me. Without giving too much away, it's about someone biking across remote mountain passes, and it hit pretty close to home."
+      },
+      {
+        partnerName: "Sam",
+        partnerGender: "male",
+        partnerAccent: "en-US",
+        partnerVoice: "us_male",
+        partner: "Sounds awesome! Was it super hyped up before you saw it, or did you stumble on it randomly?",
+        intent: "Contrast hype vs. reality—say whether it lived up to expectations.",
+        cues: ["all hype", "live up to the hype", "pull off"],
+        model: "A few friends kept raving about it, so I was half expecting it to be all hype. Surprisingly, it totally lived up to the hype—they really pulled off that raw, quiet feeling of being on the road."
+      },
+      {
+        partnerName: "Sam",
+        partnerGender: "male",
+        partnerAccent: "en-US",
+        partnerVoice: "us_male",
+        partner: "Love when that happens. Wait—have you ever walked out on or been disappointed by a super famous movie?",
+        intent: "Give a balanced, diplomatic critique of a film that started strong but faded.",
+        cues: ["started out strong", "lost steam"],
+        model: "Oh, plenty of times! There was this huge sci-fi blockbuster last year—the visuals started out strong, but the story kinda lost steam in the second half, so I couldn't stay hooked."
+      }
+    ];
+
+    const AUDIT_ITEMS = [
+      { id: "a1", label: "Fluency: Spoke for the full 2 minutes without freezing longer than 3 seconds." },
+      { id: "a2", label: "Lexical Resource: Naturally wove in at least 3 of today's native chunks." },
+      { id: "a3", label: "Grammar & Logic: Moved smoothly from past context (watched) to present reflection (makes me feel)." },
+      { id: "a4", label: "Pronunciation: Stressed key content words and linked phrases instead of word-by-word delivery." }
+    ];
+
+    // Lesson Bootstrap
+    LessonCore.initStandard({
+      lessonDate: LESSON_DATE,
+      topic: 'Talking About Films Beyond "It Was Good" (Cinema & Culture)',
+      warmups: WARMUPS,
+      warmupOpts: {
+        badgePrefix: "Warm-Up",
+        badgeClass: "",
+        revealLabel: "Reveal Native Upgrade",
+        ratings: [
+          { key: "got", label: "Got it" },
+          { key: "shaky", label: "Shaky (Review Later)" },
+          { key: "new", label: "New to me" }
+        ]
+      },
+      dialogue: DIALOGUE,
+      quiz: QUIZ,
+      chunks: CHUNKS,
+      shadowing: SHADOWING,
+      roleplay: ROLEPLAY,
+      auditItems: AUDIT_ITEMS
+    });
+  </script>
+</body>
+</html>

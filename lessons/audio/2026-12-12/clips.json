@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-12",
+  "clips": [
+    {
+      "id": "w_0",
+      "text": "I went into that small town completely blind, and it ended up being my favorite stop.",
+      "voice": "us_male"
+    },
+    {
+      "id": "w_1",
+      "text": "Some cities are a bit of a slow burn—you only feel their charm after a few quiet days.",
+      "voice": "us_female"
+    },
+    {
+      "id": "w_2",
+      "text": "Some late-night chats with strangers on the road really stick with you for years.",
+      "voice": "us_male"
+    },
+    {
+      "id": "w_3",
+      "text": "When he talked about balancing a steady job with seeing the world, it really hit close to home.",
+      "voice": "us_female"
+    },
+    {
+      "id": "dlg_0",
+      "text": "Wait—you're staying in Lisbon for twelve full days? With a rail pass you could easily hit Porto, Seville, and Madrid in that time!",
+      "voice": "uk_male"
+    },
+    {
+      "id": "dlg_1",
+      "text": "Ha, to be fair, I used to travel like that in my twenties. Four cities in ten days, constantly ticking boxes.",
+      "voice": "us_female"
+    },
+    {
+      "id": "dlg_2",
+      "text": "Hey, don't knock it! When you only get two weeks off a year, you kinda want to see as much as you can, right?",
+      "voice": "uk_male"
+    },
+    {
+      "id": "dlg_3",
+      "text": "Totally get that—there's definitely a trade-off. On the flip side, whenever I moved every forty-eight hours, I'd burn out by day six and only scratch the surface.",
+      "voice": "us_female"
+    },
+    {
+      "id": "dlg_4",
+      "text": "Fair point. Actually, now that you mention it, last summer in Italy all the train stations started blurring together.",
+      "voice": "uk_male"
+    },
+    {
+      "id": "dlg_5",
+      "text": "Right? For me, it comes down to whether I actually get to soak in the neighborhood rhythm—finding a morning café, biking slightly off the beaten path, actually talking to locals.",
+      "voice": "us_female"
+    },
+    {
+      "id": "dlg_6",
+      "text": "Okay, you're kinda selling me on this. Did you take a day trip out to the coast too, or stay strictly in town?",
+      "voice": "uk_male"
+    },
+    {
+      "id": "dlg_7",
+      "text": "Yeah, I took a slow local train out to a tiny fishing village yesterday. Zero crowds, golden sunset light—well worth the detour.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_0_0",
+      "text": "I didn't want my trip to feel like I was just checking boxes for Instagram.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_0_1",
+      "text": "Good safety reviews shouldn't just be about ticking boxes.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_1_0",
+      "text": "Sometimes the best afternoon is just sitting on a bench to soak in the street life.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_1_1",
+      "text": "After a four-hour climb, we sat at the ridge just soaking up the view.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_2_0",
+      "text": "At the end of the day, it comes down to whether you value breadth or depth.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_2_1",
+      "text": "In embedded firmware, reliability often comes down to handling edge cases cleanly.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_3_0",
+      "text": "Traveling solo gives you total freedom; on the flip side, you carry every logistics decision alone.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_3_1",
+      "text": "Fast itineraries let you sample five cultures; on the flip side, you're constantly packing.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_4_0",
+      "text": "To be fair, if it's your first time in Europe, hitting the major landmarks makes total sense.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_4_1",
+      "text": "To be fair, the hardware team was working under a brutal deadline.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_5_0",
+      "text": "There's always a trade-off between covering more miles and actually resting.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_5_1",
+      "text": "Choosing a real-time OS involves a trade-off between determinism and development speed.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_6_0",
+      "text": "Three days in Istanbul barely scratches the surface of the city's history.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_6_1",
+      "text": "Even after a week of hiking there, we felt like we'd only scratched the surface.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_7_0",
+      "text": "Renting a bike is the easiest way to get off the beaten path within twenty minutes.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_7_1",
+      "text": "A local photographer pointed me to a hillside temple way off the beaten path.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_8_0",
+      "text": "If you schedule three museums a day, you'll burn out before the weekend.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_8_1",
+      "text": "After a month on the road, a bit of travel fatigue is totally normal.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_9_0",
+      "text": "The gravel climb was steep, but the valley view at sunrise was well worth the effort.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_9_1",
+      "text": "If you're ever passing through Kyoto, that tiny lakeside town is well worth the detour.",
+      "voice": "us_female"
+    },
+    {
+      "id": "sh_0",
+      "text": "To be fair, if you only get two weeks off a year, there's definitely a trade-off.",
+      "voice": "us_male"
+    },
+    {
+      "id": "sh_1",
+      "text": "On the flip side, moving every two days means you only scratch the surface.",
+      "voice": "us_female"
+    },
+    {
+      "id": "sh_2",
+      "text": "For me, it comes down to whether I can actually soak in the local rhythm.",
+      "voice": "us_male"
+    },
+    {
+      "id": "sh_3",
+      "text": "It was a bit off the beaten path, but honestly, it was well worth the detour.",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_p_0",
+      "text": "Wait, you're spending six full days in one small coastal region? Don't you feel like you're wasting precious vacation days when you could see three countries?",
+      "voice": "uk_male"
+    },
+    {
+      "id": "rp_m_0",
+      "text": "To be fair, I totally see why people pack a lot in when vacation days are limited. There's definitely a trade-off between covering more ground and really slowing down.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_1",
+      "text": "Sure, I guess—but if you've already paid for the international flight, shouldn't you at least hit all the iconic highlights?",
+      "voice": "uk_male"
+    },
+    {
+      "id": "rp_m_1",
+      "text": "On the flip side, whenever I rush from landmark to landmark, it starts feeling like I'm just checking boxes, and I usually burn out halfway through the trip.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_2",
+      "text": "Huh, fair enough. So what do you actually do for six days in a small place without getting bored?",
+      "voice": "uk_male"
+    },
+    {
+      "id": "rp_m_2",
+      "text": "Honestly, I love renting a bike to ride slightly off the beaten path, catching early morning light with my camera, and just soaking in the everyday rhythm of the neighborhood.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_3",
+      "text": "Actually, that sounds super relaxing. Do you feel like you end up meeting more locals that way?",
+      "voice": "uk_male"
+    },
+    {
+      "id": "rp_m_3",
+      "text": "Way more! For me, it really comes down to time. When you only stay twenty-four hours, you barely scratch the surface—but by day four at the same café, people start recognizing you and chatting.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_4",
+      "text": "You've almost convinced me to cut one city off my itinerary next week! Any tip for picking a slower base?",
+      "voice": "uk_male"
+    },
+    {
+      "id": "rp_m_4",
+      "text": "Pick a town with a good local train line nearby so you can explore without packing up every night. Even going slightly off the main route is well worth the detour—and leave one afternoon completely unplanned so you can go in blind.",
+      "voice": "us_male"
+    },
+    {
+      "id": "logic_slow",
+      "text": "To be fair, fast multi-city trips make total sense if it's your first time in a region and you only have a week off. On the flip side, moving every two days often turns travel into checking boxes, and you burn out fast. Ultimately, it comes down to whether you want to collect photos of landmarks or actually soak in local life. For instance, lingering in one small town lets you explore off the beaten path—and those unhurried local conversations are always well worth the detour.",
+      "voice": "us_male"
+    },
+    {
+      "id": "logic_balanced",
+      "text": "Honestly, neither style is objectively better—it's a classic trade-off between breadth and depth. Fast travel gives you a great overview of a country, though on the flip side you only scratch the surface of each stop. So it really comes down to your energy level and what you're craving at that stage of life. My sweet spot is pairing two lively headline cities with four slow days somewhere quiet so I never get travel fatigue.",
+      "voice": "us_male"
+    },
+    {
+      "id": "logic_fast",
+      "text": "To be fair, slow travel sounds romantic when you have months of freedom and a remote job. On the flip side, most working people face a real trade-off with limited annual leave, so sampling three cities can spark future trips. It comes down to treating a fast trip as a 'tasting menu' rather than pretending you know the whole culture. Even if you only scratch the surface on round one, you immediately discover which place is well worth the detour for a month-long return.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ielts_q_0",
+      "text": "Has social media turned travel into a box-ticking performance rather than a genuine experience?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "ielts_q_1",
+      "text": "Should historic cities cap daily visitor numbers, even if local shops might earn less money?",
+      "voice": "us_male"
+    }
+  ]
+}

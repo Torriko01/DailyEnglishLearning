@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-13 · Week 1 Boss Challenge: An Unscripted Evening With New Friends</title>
+  <link rel="stylesheet" href="../assets/lesson-core.css" />
+  <style>
+    .boss-progress { display: flex; gap: 6px; margin-bottom: 14px; }
+    .boss-dot { flex: 1; height: 7px; border-radius: 999px; background: var(--surface-3); }
+    .boss-dot.done { background: var(--green); }
+    .boss-dot.active { background: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="../index.html">&larr; Dashboard</a>
+        <span class="badge">Day 3 &middot; 2026-12-13</span>
+        <span class="badge green">Sun &middot; Weekly Synthesis</span>
+      </div>
+      <div class="topbar-controls">
+        <div class="session-timer" title="40 min Active Session + 20 min Consolidation">
+          <span id="sessionPhaseLabel">40m Active</span>
+          <strong id="sessionClock">40:00</strong>
+          <button class="btn" id="sessionToggleBtn" type="button" style="padding:3px 8px; font-size:0.78rem;">Start</button>
+        </div>
+        <select id="accentSelect" class="select" aria-label="Preferred Accent">
+          <option value="en-US">Accent: US (Primary)</option>
+          <option value="en-GB">Accent: UK (Mix)</option>
+        </select>
+        <select id="speedSelect" class="select" aria-label="Speech Speed">
+          <option value="0.82">Speed: 0.8x</option>
+          <option value="1.0" selected>Speed: 1.0x</option>
+          <option value="1.15">Speed: 1.15x</option>
+        </select>
+        <button id="themeBtn" class="btn" type="button">Light</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-meta">
+        <span>Target Level: B1+ &rarr; B2 Fluency</span>
+        <span>&middot;</span>
+        <span>Weekly Synthesis: Combines Day 1 + Day 2 Chunks + 4 Topic-Bridging Markers</span>
+      </div>
+      <h1>Week 1 Boss Challenge: An Unscripted Evening With New Friends</h1>
+      <p>Real conversations never stay on one textbook topic. Tonight you'll practice <strong>bridging smoothly across topics</strong>—from slow travel to films to photography and work—using all the high-leverage chunks from Week 1 under realistic social pressure.</p>
+      <div class="goal-strip">
+        <div class="goal-item">
+          <strong>SRS Synthesis</strong>
+          Recall Day 2's trade-off chunks + bridge them naturally with Day 1's film &amp; storytelling vocabulary.
+        </div>
+        <div class="goal-item">
+          <strong>4 Conversational Bridges</strong>
+          Master <em>speaking of which, come to think of it, that reminds me, all things considered</em> to eliminate awkward topic jumps.
+        </div>
+        <div class="goal-item">
+          <strong>Boss Challenge</strong>
+          Survive a 6-turn unscripted mountain-hostel evening chat—tracking how many Week 1 chunks you fire live!
+        </div>
+      </div>
+    </section>
+
+    <nav class="module-nav" id="moduleNav" aria-label="Lesson Modules">
+      <button class="nav-tab active" data-tab="m1" type="button">
+        <span class="tab-num">1 &middot; 6 min</span>
+        <span class="tab-name">Day 2 SRS Recall</span>
+      </button>
+      <button class="nav-tab" data-tab="m2" type="button">
+        <span class="tab-num">2 &middot; 6 min</span>
+        <span class="tab-name">4 Bridge Markers</span>
+      </button>
+      <button class="nav-tab" data-tab="m3" type="button">
+        <span class="tab-num">3 &middot; 7 min</span>
+        <span class="tab-name">Multi-Topic Listening</span>
+      </button>
+      <button class="nav-tab" data-tab="m4" type="button">
+        <span class="tab-num">4 &middot; 6 min</span>
+        <span class="tab-name">Flow Shadowing</span>
+      </button>
+      <button class="nav-tab" data-tab="m5" type="button">
+        <span class="tab-num">5 &middot; 9 min</span>
+        <span class="tab-name">6-Turn Boss Chat</span>
+      </button>
+      <button class="nav-tab" data-tab="m6" type="button">
+        <span class="tab-num">6 &middot; 6 min</span>
+        <span class="tab-name">Weekly Fluency Audit</span>
+      </button>
+      <button class="nav-tab" data-tab="m7" type="button">
+        <span class="tab-num">Part B &middot; 20 min</span>
+        <span class="tab-name">Week 1 Mastery Deck</span>
+      </button>
+    </nav>
+
+    <!-- MODULE 1: DAY 2 SRS RECALL -->
+    <section class="module-panel active" id="m1">
+      <div class="module-header">
+        <div>
+          <h2>Module 1: Day 2 SRS Rapid Recall (4 Due Today)</h2>
+          <p>Retrieve yesterday's core trade-off &amp; travel chunks before peeking. Speak complete sentences aloud.</p>
+        </div>
+        <span class="badge green">4 Due Today</span>
+      </div>
+      <div class="grid-2" id="warmupContainer"></div>
+      <div class="module-footer">
+        <span class="muted">Retrieving a phrase after 24 hours is the single highest-ROI memory event.</span>
+        <button class="btn primary" data-next="m2" type="button">Mark Done &rarr; 4 Bridge Markers</button>
+      </div>
+    </section>
+
+    <!-- MODULE 2: 4 CONVERSATIONAL BRIDGES -->
+    <section class="module-panel" id="m2">
+      <div class="module-header">
+        <div>
+          <h2>Module 2: 4 Topic-Bridging Discourse Markers</h2>
+          <p>Why do native chats feel effortless even when jumping from trains to movies to life goals? They use <strong>bridge markers</strong> that buy 2 seconds of thinking time while keeping the conversation warm.</p>
+        </div>
+        <span class="badge">6 minutes</span>
+      </div>
+      <div class="grid-2" id="bridgeContainer"></div>
+      <div class="module-footer">
+        <button class="btn" data-goto="m1" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m3" type="button">Mark Done &rarr; Multi-Topic Listening</button>
+      </div>
+    </section>
+
+    <!-- MODULE 3: MULTI-TOPIC BLIND LISTENING -->
+    <section class="module-panel" id="m3">
+      <div class="module-header">
+        <div>
+          <h2>Module 3: Blind Listening — Bridging Topics Naturally</h2>
+          <p><strong>Scene:</strong> A wooden lodge lounge in the Alps after a long hike. Noah (US) and Chloe (UK) drift naturally from hiking trails &rarr; slow travel &rarr; a favorite film &rarr; work-life trade-offs. Listen blind first and count how many Week 1 chunks you catch!</p>
+        </div>
+        <span class="badge">7 minutes</span>
+      </div>
+      <div class="dialogue-controls">
+        <button class="btn primary" id="playDialogueBtn" type="button">&#9654; Play Full Evening Chat (US + UK)</button>
+        <button class="btn" id="stopAudioBtn" type="button">&#9632; Stop Audio</button>
+        <button class="btn" id="toggleTranscriptBtn" type="button">Reveal Full Transcript</button>
+      </div>
+      <div id="dialogueContainer"></div>
+      <div class="module-footer">
+        <button class="btn" data-goto="m2" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m4" type="button">Mark Done &rarr; Flow Shadowing</button>
+      </div>
+    </section>
+
+    <!-- MODULE 4: FLOW SHADOWING -->
+    <section class="module-panel" id="m4">
+      <div class="module-header">
+        <div>
+          <h2>Module 4: Conversational Flow Shadowing</h2>
+          <p>Practice linking your new bridge markers directly into Week 1 chunks without stopping for breath in the wrong places.</p>
+        </div>
+        <span class="badge">6 minutes</span>
+      </div>
+      <div id="micNotice" class="notice" style="display:none;"></div>
+      <div id="shadowingContainer"></div>
+      <div class="module-footer">
+        <button class="btn" data-goto="m3" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m5" type="button">Mark Done &rarr; 6-Turn Boss Chat</button>
+      </div>
+    </section>
+
+    <!-- MODULE 5: 6-TURN BOSS CHALLENGE -->
+    <section class="module-panel" id="m5">
+      <div class="module-header">
+        <div>
+          <h2>Module 5: 6-Turn Unscripted Boss Challenge</h2>
+          <p><strong>Mission:</strong> You're sharing tea with two new friends, <strong>Noah (US)</strong> and <strong>Chloe (UK)</strong>, at a guesthouse after a day of cycling &amp; photography. Click the chunk chips below <em>as you actually say them aloud</em>—aim to land at least <strong>8 Week 1 chunks</strong> across the 6 turns!</p>
+        </div>
+        <span class="badge green" id="bossScoreBadge">Chunks Landed: 0 / 12</span>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-row" style="margin-bottom:6px;">
+          <strong>Week 1 Live Mission Tracker (Click each chunk after you say it aloud!)</strong>
+          <button class="btn" id="resetChipsBtn" type="button" style="padding:3px 9px; font-size:0.78rem;">Reset Chips</button>
+        </div>
+        <div class="mission-chips" id="missionChips"></div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="btn active" data-tier="2" type="button">Standard: Intent + Suggested Chunks</button>
+        <button class="btn" data-tier="3" type="button">Boss Mode: 12s Unscripted Countdown</button>
+      </div>
+
+      <div class="boss-progress" id="bossProgress"></div>
+      <div class="card" id="bossStage"></div>
+
+      <div class="module-footer">
+        <button class="btn" data-goto="m4" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m6" type="button">Mark Done &rarr; Weekly Fluency Audit</button>
+      </div>
+    </section>
+
+    <!-- MODULE 6: WEEKLY FLUENCY SYNTHESIS MONOLOGUE -->
+    <section class="module-panel" id="m6">
+      <div class="module-header">
+        <div>
+          <h2>Module 6: Week 1 Capstone — 2-Minute Unscripted Synthesis</h2>
+          <p>Record one continuous 2-minute reflection blending your passions (travel, films, photography/outdoors) and your engineering mindset. Zero script—keywords only.</p>
+        </div>
+        <span class="badge">6 minutes</span>
+      </div>
+
+      <div class="card" style="border-color:var(--accent);">
+        <strong>Capstone Prompt:</strong>
+        <p style="font-size:1.02rem; font-weight:600; margin-top:4px;">If you could take a 3-month sabbatical to travel the world slowly, how would you design the trip—and what trade-offs would you be willing to make?</p>
+        <p class="muted" style="margin-top:6px;">Try weaving in at least 1 bridge marker (<em>come to think of it / all things considered</em>) + 2 Day 1 chunks + 2 Day 2 chunks.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-row">
+          <div>
+            <div class="muted" id="ieltsPhaseLabel">Ready &middot; 1-Min Prep or 2-Min Capstone Recording</div>
+            <div class="big-timer" id="ieltsClock">02:00</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" id="startPrepBtn" type="button">1-Min Prep</button>
+            <button class="btn primary" id="startSpeakBtn" type="button">2-Min Speak + Record</button>
+            <button class="btn" id="stopIeltsBtn" type="button">Stop</button>
+          </div>
+        </div>
+        <textarea id="prepNotes" class="textarea" style="margin-top:12px;" placeholder="Jot 5-7 keywords only (e.g. off the beaten path / local trains / morning light / trade-off: career pause / all things considered...)"></textarea>
+        <div id="ieltsPlaybackWrap" style="margin-top:10px; display:none;">
+          <div class="muted" style="margin-bottom:4px;">Week 1 Capstone Recording:</div>
+          <audio id="ieltsAudio" controls></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem;">Week 1 Self-Audit (4 Pillars)</h3>
+        <div class="checklist" id="auditChecklist"></div>
+      </div>
+
+      <div class="module-footer">
+        <button class="btn" data-goto="m5" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m7" type="button">Finish 40m Active &rarr; 20-Min Week 1 Mastery Deck</button>
+      </div>
+    </section>
+
+    <!-- MODULE 7: 20-MIN CONSOLIDATION -->
+    <section class="module-panel" id="m7">
+      <div class="module-header">
+        <div>
+          <h2>Part B: 20-Minute Week 1 Mastery Consolidation (20:40&ndash;21:00)</h2>
+          <p>Sprint through all 14 priority expressions (Day 1 + Day 2 + Today's Bridges), write your Week 1 reflection, and export your Weekly Summary Note.</p>
+        </div>
+        <span class="badge green">20 minutes</span>
+      </div>
+
+      <div class="card">
+        <div class="card-row" style="margin-bottom:12px;">
+          <div>
+            <h3 style="font-size:1rem;">1. Mixed Week 1 Flashcard Sprint (Min 40&ndash;48)</h3>
+            <p class="muted">Randomly mixes films, trade-offs, and topic bridges—just like real conversation.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" id="fcShuffleBtn" type="button">&#128256; Shuffle Deck</button>
+            <button class="btn" id="fcReviewOnlyBtn" type="button">Shaky Only</button>
+          </div>
+        </div>
+        <div class="flashcard-box" id="flashcardBox"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem; margin-bottom:4px;">2. Week 1 Synthesis Journal (Min 48&ndash;55)</h3>
+        <p class="muted" style="margin-bottom:12px;">Write 3 natural mini-transitions you want to own effortlessly next week.</p>
+        <div style="display:grid; gap:12px;">
+          <div>
+            <label class="muted" for="j1">1) Use <code>speaking of which</code> or <code>that reminds me</code> to jump from one hobby to another:</label>
+            <textarea id="j1" class="textarea" placeholder="Write your sentence here..."></textarea>
+          </div>
+          <div>
+            <label class="muted" for="j2">2) Use <code>come to think of it</code> to share a sudden realization about work, travel, or movies:</label>
+            <textarea id="j2" class="textarea" placeholder="Write your sentence here..."></textarea>
+          </div>
+          <div>
+            <label class="muted" for="j3">3) Use <code>all things considered</code> to summarize Week 1's biggest win or remaining speaking bottleneck:</label>
+            <textarea id="j3" class="textarea" placeholder="Write your reflection here..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-row" style="margin-bottom:10px;">
+          <div>
+            <h3 style="font-size:1rem;">3. Export Week 1 Summary Note (Min 55&ndash;60)</h3>
+            <p class="muted">Copy or download your full Week 1 review sheet.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn primary" id="copyMdBtn" type="button">Copy Markdown</button>
+            <button class="btn" id="downloadMdBtn" type="button">Download .md</button>
+          </div>
+        </div>
+        <pre id="mdPreview" style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px; font-size:0.8rem; overflow-x:auto; white-space:pre-wrap; color:var(--muted);"></pre>
+      </div>
+
+      <div class="module-footer">
+        <button class="btn" data-goto="m6" type="button">&larr; Back</button>
+        <a class="btn primary" href="../index.html" style="text-decoration:none;">Return to Dashboard &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="audio/2026-12-13/manifest.js" onerror="window.LESSON_AUDIO_MANIFEST=window.LESSON_AUDIO_MANIFEST||{}"></script>
+  <script src="../assets/audio-engine.js"></script>
+  <script src="../assets/lesson-core.js"></script>
+  <script>
+    const LESSON_DATE = "2026-12-13";
+    const STORAGE_KEY = "oral_english_" + LESSON_DATE;
+
+    // 4 Due SRS Chunks from Day 2 (2026-12-12)
+    const WARMUPS = [
+      {
+        id: "srs1",
+        zh: "[Day 2 SRS] 平心而论，短假期的打卡式旅行也有它的道理。",
+        chinglish: "Fairly speaking, fast checklist travel has its reason too.",
+        native: "To be fair, ticking boxes on a short trip makes sense when you only have a few days off.",
+        note: "Pair 'to be fair' + 'ticking/checking boxes' for instant diplomatic nuance."
+      },
+      {
+        id: "srs2",
+        zh: "[Day 2 SRS] 在系统安全性和开发速度之间，永远存在权衡取舍。",
+        chinglish: "Between system safety and speed, there is always good and bad.",
+        native: "There's always a trade-off between system safety and development speed.",
+        note: "Notice how Day 2's 'a trade-off' elevates rail-transit engineering talk immediately!"
+      },
+      {
+        id: "srs3",
+        zh: "[Day 2 SRS] 反过来看，只待两天的话你根本只是浮于表面。",
+        chinglish: "On the other hand, staying two days only lets you know a tiny part.",
+        native: "On the flip side, staying only two days means you barely scratch the surface.",
+        note: "Keep 'on the flip side' crisp and conversational."
+      },
+      {
+        id: "srs4",
+        zh: "[Day 2 SRS] 归根结底，我想慢慢沉浸在当地的日常节奏里。",
+        chinglish: "Most importantly, I want to feel the local daily life slowly.",
+        native: "Ultimately, it comes down to soaking in the local daily rhythm.",
+        note: "'It comes down to + -ing / noun' anchors any personal philosophy cleanly."
+      }
+    ];
+
+    const BRIDGES = [
+      {
+        id: "b1",
+        phrase: "speaking of which",
+        zh: "说到这个 / 顺便提一句（自然承接上一句提到的词）",
+        textbook: "by the way (can sound abrupt)",
+        nuance: "Smoothest way to pivot off a keyword your friend just mentioned without interrupting the vibe.",
+        examples: [
+          "Yeah, the evening light in Kyoto was unreal—speaking of which, did you bring your film camera on this trip?",
+          "We took a tiny regional train up the valley. Speaking of which, you work in rail transit, right?"
+        ]
+      },
+      {
+        id: "b2",
+        phrase: "come to think of it",
+        zh: "这么一想 / 经你这么一说才意识到",
+        textbook: "now I suddenly think that...",
+        nuance: "Buys you natural thinking time when an idea surfaces mid-conversation—super native!",
+        examples: [
+          "Come to think of it, my favorite travel photos were all taken when I wasn't rushing.",
+          "Come to think of it, that director's earlier movie was also a slow burn."
+        ]
+      },
+      {
+        id: "b3",
+        phrase: "that reminds me",
+        zh: "这倒提醒我了 / 经你一说我想起件事",
+        textbook: "this makes me remember...",
+        nuance: "Signals a spontaneous story or recommendation—keeps social chats lively and two-way.",
+        examples: [
+          "Oh, that reminds me—I watched a cycling documentary last week that's right up your alley.",
+          "That reminds me, there's a ridge trail twenty minutes from here that's well worth the detour."
+        ]
+      },
+      {
+        id: "b4",
+        phrase: "all things considered",
+        zh: "综合各方面来看 / 总的来说",
+        textbook: "in conclusion (too essay-like for casual speech)",
+        nuance: "Balanced, mature wrap-up marker for both casual storytelling and IELTS Part 3 conclusions.",
+        examples: [
+          "We got soaked in the rain, but all things considered, it was still an unforgettable ride.",
+          "All things considered, slow travel fits my personality way better than chasing landmarks."
+        ]
+      }
+    ];
+
+    const DIALOGUE = [
+      {
+        speaker: "Chloe",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "My legs are totally dead after that ridge hike, but all things considered, getting up at five for the sunrise was well worth the effort.",
+        html: "My legs are totally dead after that ridge hike, but <mark>all things considered</mark>, getting up at five for the sunrise was <mark>well worth the effort</mark>."
+      },
+      {
+        speaker: "Noah",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "Right? Zero tour buses up there—completely off the beaten path. Speaking of which, did you get any good shots with that 35-millimeter lens?",
+        html: "Right? Zero tour buses up there—completely <mark>off the beaten path</mark>. <mark>Speaking of which</mark>, did you get any good shots with that 35-millimeter lens?"
+      },
+      {
+        speaker: "Chloe",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "A couple, yeah! Actually, come to think of it, waiting an hour for the mist to clear kind of felt like watching a slow-burn movie unfold.",
+        html: "A couple, yeah! Actually, <mark>come to think of it</mark>, waiting an hour for the mist to clear kind of felt like watching <mark>a slow-burn</mark> movie unfold."
+      },
+      {
+        speaker: "Noah",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "Oh, that reminds me! Someone at breakfast mentioned a Japanese film with unreal cinematography—I think I'm gonna go in blind tonight.",
+        html: "Oh, <mark>that reminds me</mark>! Someone at breakfast mentioned a Japanese film with unreal <mark>cinematography</mark>—I think I'm gonna <mark>go in blind</mark> tonight."
+      },
+      {
+        speaker: "Chloe",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "Count me in—that sounds right up my alley. Honestly, staying five days in this valley instead of ticking boxes across Switzerland really hit close to home for how I want to live.",
+        html: "Count me in—that sounds <mark>right up my alley</mark>. Honestly, staying five days in this valley instead of <mark>ticking boxes</mark> across Switzerland really <mark>hit close to home</mark> for how I want to live."
+      },
+      {
+        speaker: "Noah",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "To be fair, there's always a trade-off when you go back to a full-time job—but evenings like this stick with you way longer than any souvenir.",
+        html: "<mark>To be fair</mark>, there's always <mark>a trade-off</mark> when you go back to a full-time job—but evenings like this <mark>stick with you</mark> way longer than any souvenir."
+      }
+    ];
+
+    const SHADOWING = [
+      {
+        id: "s1",
+        plain: "Speaking of which, did you get any good shots when the light finally broke through?",
+        markup: `<span class="stress">SPEAK</span>ing of<span class="link-arc">‿</span><span class="stress">WHICH</span><span class="pitch">↗</span>, did<span class="link-arc">‿</span>ya get <span class="stress">AN</span>y good <span class="stress">SHOTS</span> when the <span class="stress">LIGHT</span> finally <span class="stress">BROKE</span> <span class="stress">THROUGH</span><span class="pitch">↗</span>?`,
+        tip: "Link 'did you' into natural 'didja'. Rising pitch at the end signals genuine friendly curiosity."
+      },
+      {
+        id: "s2",
+        plain: "Come to think of it, my best travel memories happened when I wasn't ticking boxes.",
+        markup: `Come <span class="reduced">ta</span> <span class="stress">THINK</span><span class="link-arc">‿</span>of<span class="link-arc">‿</span>it<span class="pitch">↗</span>, my <span class="stress">BEST</span> <span class="stress">TRA</span>vel memories <span class="stress">HAP</span>pened when I <span class="stress">WAS</span>n't <span class="stress">TICK</span>ing <span class="stress">BOX</span>es<span class="pitch">↘</span>.`,
+        tip: "Say 'come ta think-əv-it' as one single fluid chunk—never chop it into four robotic words."
+      },
+      {
+        id: "s3",
+        plain: "All things considered, slowing down to soak in one place was well worth the trade-off.",
+        markup: `<span class="stress">ALL</span> things con<span class="stress">SID</span>ered<span class="pitch">↗</span>, <span class="stress">SLOW</span>ing <span class="stress">DOWN</span> <span class="reduced">ta</span> <span class="stress">SOAK</span><span class="link-arc">‿</span>in <span class="stress">ONE</span> place was <span class="stress">WELL</span> worth the <span class="stress">TRADE</span>-off<span class="pitch">↘</span>.`,
+        tip: "Let 'All things considered' rise slightly (↗), pause 0.2s, then deliver the conclusion steadily."
+      }
+    ];
+
+    const MISSION_CHUNKS = [
+      "speaking of which", "come to think of it", "that reminds me", "all things considered",
+      "go in blind", "a slow burn", "stick with me", "without giving too much away",
+      "to be fair", "a trade-off", "soak in", "off the beaten path"
+    ];
+
+    const BOSS_TURNS = [
+      {
+        partnerName: "Noah",
+        partnerGender: "male",
+        accent: "en-US",
+        partnerVoice: "us_male",
+        partner: "Hey, welcome back from your ride! You look windswept—was that mountain pass as brutal as everyone says?",
+        intent: "Describe the ride honestly, balance hardship vs. reward.",
+        cues: ["all things considered", "well worth the effort", "off the beaten path"],
+        model: "Haha, yeah, the last three kilometers nearly wiped me out! But all things considered, getting off the beaten path with zero traffic was well worth the effort."
+      },
+      {
+        partnerName: "Chloe",
+        partnerGender: "female",
+        accent: "en-GB",
+        partnerVoice: "uk_female",
+        partner: "Love that! And you actually carried a camera up there? What kind of scenes catch your eye when you're traveling?",
+        intent: "Connect your photography eye to atmosphere & slow observation, then bridge to movies!",
+        cues: ["soak in", "come to think of it", "cinematography / visual storytelling"],
+        model: "Mostly quiet street moments and late afternoon light—I like stopping to soak in the mood rather than snapping and running. Come to think of it, that's probably why I care so much about cinematography in films too."
+      },
+      {
+        partnerName: "Chloe",
+        partnerGender: "female",
+        accent: "en-GB",
+        partnerVoice: "uk_female",
+        partner: "Oh really? A film buff! Give me one movie recommendation for tonight—just don't spoil the plot!",
+        intent: "Recommend a film without spoilers and explain its pacing.",
+        cues: ["without giving too much away", "a slow burn", "go in blind"],
+        model: "Okay, without giving too much away, watch a quiet indie road film if you're in the mood for a slow burn. Don't even read the summary—just go in blind."
+      },
+      {
+        partnerName: "Noah",
+        partnerGender: "male",
+        accent: "en-US",
+        partnerVoice: "us_male",
+        partner: "Sounds right up my alley! Wait—earlier you mentioned you're an embedded software engineer for rail transit, right? That sounds super intense compared to slow travel!",
+        intent: "Bridge smoothly from trains/engineering to your travel style using a crisp trade-off framing.",
+        cues: ["speaking of which", "to be fair", "a trade-off"],
+        model: "Ha, to be fair, rail safety software is super strict—every design choice is a trade-off between reliability and speed. Speaking of which, riding regional trains slowly on vacation is actually how I decompress!"
+      },
+      {
+        partnerName: "Noah",
+        partnerGender: "male",
+        accent: "en-US",
+        partnerVoice: "us_male",
+        partner: "That makes total sense! Do you ever feel pressured to cram ten countries into one trip when you finally take time off?",
+        intent: "Contrast checklist tourism with making real connections on the road.",
+        cues: ["on the flip side", "ticking boxes", "scratch the surface", "it comes down to"],
+        model: "I used to, yeah. On the flip side, rushing around just feels like ticking boxes and barely scratching the surface. For me, it comes down to actually having unhurried conversations like this one."
+      },
+      {
+        partnerName: "Chloe",
+        partnerGender: "female",
+        accent: "en-GB",
+        partnerVoice: "uk_female",
+        partner: "Cheers to that! If you could spend a whole year exploring the world, what's the one thing you hope you'd bring back?",
+        intent: "Close the evening warmly with a personal reflection that lands memorably.",
+        cues: ["that reminds me / come to think of it", "stick with me", "hit close to home"],
+        model: "Come to think of it, not a huge list of famous landmarks—just friendships and local perspectives that really hit close to home and stick with me for the rest of my life."
+      }
+    ];
+
+    const MASTERY_DECK = [
+      { id: "m_b1", phrase: "speaking of which", zh: "说到这个 / 顺便提一句", ex: "Speaking of which, did you catch that train film last night?" },
+      { id: "m_b2", phrase: "come to think of it", zh: "这么一想 / 经你一说才意识到", ex: "Come to think of it, my best trips had almost zero rigid plans." },
+      { id: "m_b3", phrase: "that reminds me", zh: "这倒提醒我了 / 我想起件事", ex: "That reminds me—there's a coastal cycling route you'd love." },
+      { id: "m_b4", phrase: "all things considered", zh: "综合各方面来看 / 总的来说", ex: "All things considered, slowing down was the smartest call we made." },
+      { id: "m_c1", phrase: "go in completely blind", zh: "完全不看剧透/攻略直接体验", ex: "I went in completely blind and got totally blown away." },
+      { id: "m_c2", phrase: "a slow burn", zh: "慢热但后劲十足的", ex: "Give it twenty minutes—it's a slow burn, not an action flick." },
+      { id: "m_c3", phrase: "stick with someone", zh: "久久萦绕心头、挥之不去", ex: "That quiet conversation on the night train really stuck with me." },
+      { id: "m_c4", phrase: "without giving too much away", zh: "在不剧透的前提下", ex: "Without giving too much away, the final scene flips the whole story." },
+      { id: "m_c5", phrase: "lose steam", zh: "后劲不足、节奏垮掉", ex: "The premise started strong, then kinda lost steam halfway through." },
+      { id: "m_c6", phrase: "to be fair", zh: "平心而论 / 说句公道话", ex: "To be fair, fast trips make sense when you only have five days off." },
+      { id: "m_c7", phrase: "on the flip side", zh: "反过来看 / 从另一面讲", ex: "On the flip side, moving every night leaves you totally drained." },
+      { id: "m_c8", phrase: "a trade-off", zh: "权衡与取舍", ex: "Every engineering architecture comes with a clear trade-off." },
+      { id: "m_c9", phrase: "it comes down to...", zh: "归根结底在于……", ex: "At the end of the day, it comes down to depth over speed." },
+      { id: "m_c10", phrase: "off the beaten path", zh: "小众的、远离常规游客路线的", ex: "Taking a bike gets you off the beaten path in ten minutes." }
+    ];
+
+    const AUDIT_ITEMS = [
+      { id: "a1", label: "Topic Bridging: Used at least 1 natural bridge marker (speaking of which / come to think of it / all things considered)." },
+      { id: "a2", label: "Cross-Day Recall: Fired chunks from BOTH Day 1 (films/storytelling) and Day 2 (trade-offs/travel) without looking." },
+      { id: "a3", label: "Hesitation Control: Kept speaking smoothly through all 6 turns and the 2-minute capstone." },
+      { id: "a4", label: "Natural Prosody: Used rising pitch on transitions and linked phrases smoothly." }
+    ];
+
+    // Lesson Bootstrap (Composable LessonCore + Boss Challenge)
+    LessonCore.initTheme();
+    LessonCore.initSessionTimer();
+    const store = LessonCore.createStore(LESSON_DATE, { usedChips: {} });
+    const state = store.state;
+    const saveState = () => store.save();
+    const mic = LessonCore.createMicController();
+
+    LessonCore.mountWarmups(store, WARMUPS, { badgePrefix: "Day 2 SRS", revealLabel: "Reveal Native" });
+    LessonCore.mountDialogue(DIALOGUE);
+    LessonCore.mountShadowing(SHADOWING, mic);
+    LessonCore.mountIelts(store, AUDIT_ITEMS, {
+      speakingLabel: "Recording Week 1 Capstone (2 Minutes)",
+      targetChunks: MISSION_CHUNKS
+    });
+    const flashcards = LessonCore.mountFlashcards(store, MASTERY_DECK);
+    const journal = LessonCore.mountJournalAndMarkdown(store, {
+      buildMarkdown(s) {
+        const landed = MISSION_CHUNKS.filter(ch => s.usedChips[ch]);
+        const mastered = MASTERY_DECK.filter(x => s.fcStatus[x.id] === "mastered").map(x => x.phrase);
+        const shaky = MASTERY_DECK.filter(x => s.fcStatus[x.id] === "again").map(x => `${x.phrase} (${x.zh})`);
+        const auditCount = AUDIT_ITEMS.filter(a => s.audit[a.id]).length;
+        return [
+          `# Oral English Week 1 Summary — ${LESSON_DATE}`,
+          `**Boss Challenge Chunks Landed Live:** ${landed.length} / ${MISSION_CHUNKS.length}`,
+          `**Week 1 Self-Audit:** ${auditCount} / ${AUDIT_ITEMS.length}`,
+          ``,
+          `## Needs Extra Practice Next Week`,
+          ...(shaky.length ? shaky.map(x => `- ${x}`) : ["- (Mark any tricky cards 'Review Again' in the Mastery Deck)"]),
+          ``,
+          `## Mastered Across Week 1 (${mastered.length}/${MASTERY_DECK.length})`,
+          mastered.length ? mastered.map(m => `- ${m}`).join("\n") : "- (Complete the Mastery Deck sprint)",
+          ``,
+          `## My 3 Bridge Sentences`,
+          `1. ${s.journal.j1 || "(not written yet)"}`,
+          `2. ${s.journal.j2 || "(not written yet)"}`,
+          `3. ${s.journal.j3 || "(not written yet)"}`
+        ].join("\n");
+      }
+    });
+
+    // Module 2: Bridges
+    function renderBridges() {
+      const c = document.getElementById("bridgeContainer"); c.innerHTML = "";
+      BRIDGES.forEach(b => {
+        const card = document.createElement("div"); card.className = "card";
+        card.innerHTML = `
+          <div style="font-size:1.12rem; font-weight:750; color:var(--accent); margin-bottom:4px;">${b.phrase}</div>
+          <p style="font-size:0.9rem; margin-bottom:4px;"><strong>Meaning:</strong> ${b.zh}</p>
+          <p class="muted" style="margin-bottom:6px;"><strong>Replaces:</strong> <s>${b.textbook}</s> &middot; ${b.nuance}</p>
+          ${b.examples.map(ex => `<div style="background:var(--surface); padding:8px 10px; border-radius:8px; margin-top:6px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.86rem;"><span>${ex}</span><button class="btn" type="button" data-bex="${ex.replace(/"/g, '&quot;')}" style="padding:4px 8px;">&#128266;</button></div>`).join("")}
+        `;
+        card.querySelectorAll("[data-bex]").forEach(btn => btn.addEventListener("click", () => speakText(btn.dataset.bex)));
+        c.appendChild(card);
+      });
+    }
+
+
+    // Module 5: 6-Turn Boss Challenge
+    let bossTier = 2, bossStep = 0, bossTimer = null, bossSampleVisible = false, bossCoach = null;
+    function clearBossTimer() {
+      if (bossTimer) { clearInterval(bossTimer); bossTimer = null; }
+      if (bossCoach) { bossCoach.stop(); bossCoach = null; }
+    }
+
+    function renderMissionChips() {
+      const wrap = document.getElementById("missionChips");
+      wrap.innerHTML = "";
+      let count = 0;
+      MISSION_CHUNKS.forEach(ch => {
+        const used = Boolean(state.usedChips[ch]);
+        if (used) count++;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-toggle" + (used ? " used" : "");
+        btn.textContent = (used ? "✓ " : "+ ") + ch;
+        btn.addEventListener("click", () => { state.usedChips[ch] = !state.usedChips[ch]; saveState(); renderMissionChips(); });
+        wrap.appendChild(btn);
+      });
+      document.getElementById("bossScoreBadge").textContent = `Chunks Landed: ${count} / ${MISSION_CHUNKS.length}`;
+    }
+    document.getElementById("resetChipsBtn").addEventListener("click", () => { state.usedChips = {}; saveState(); renderMissionChips(); });
+
+    function renderBoss() {
+      clearBossTimer();
+      const prog = document.getElementById("bossProgress");
+      prog.innerHTML = BOSS_TURNS.map((_, i) => `<div class="boss-dot ${i < bossStep ? 'done' : i === bossStep ? 'active' : ''}"></div>`).join("");
+
+      const turn = BOSS_TURNS[bossStep];
+      bossSampleVisible = false;
+      const stage = document.getElementById("bossStage");
+      stage.innerHTML = `
+        <div class="card-row" style="margin-bottom:10px;">
+          <span class="badge">Boss Turn ${bossStep + 1} / ${BOSS_TURNS.length}</span>
+          <span class="muted">${bossTier === 2 ? "Standard: Speak using cues below" : "Boss Mode: 12s live countdown—no peeking!"}</span>
+        </div>
+        <div class="rp-bubble partner">
+          <div class="card-row" style="margin-bottom:6px;">
+            <strong>${turn.partnerName} (${turn.accent === 'en-US' ? 'US' : 'UK'})</strong>
+            <button class="btn" id="bPlayPartner" type="button" style="padding:4px 9px;">&#128266; Hear Friend</button>
+          </div>
+          <p>${turn.partner}</p>
+        </div>
+        <div class="rp-bubble user">
+          <div class="card-row" style="margin-bottom:6px;">
+            <strong>Your Response</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${bossTier === 3 ? '<button class="btn primary" id="bStartTimer" type="button" style="padding:4px 10px;">Start 12s Countdown</button>' : ''}
+              <button class="btn" id="bLiveBtn" type="button" style="padding:4px 10px;" title="Auto-detect Week 1 mission chunks live as you speak">&#127908; Live Check</button>
+              <button class="btn" id="bMicBtn" type="button" style="padding:4px 10px;">● Record</button>
+            </div>
+          </div>
+          <p class="muted" style="margin-bottom:8px;"><strong>Goal:</strong> ${turn.intent}</p>
+          ${bossTier === 2 ? `<div style="margin-bottom:8px;">${turn.cues.map(c => `<span class="badge" style="margin-right:6px;">${c}</span>`).join("")}</div>` : ''}
+          ${bossTier === 3 ? '<div class="timer-bar-wrap"><div class="timer-bar-fill" id="bBar"></div></div><div class="muted" id="bCountdown">Click Start and respond spontaneously!</div>' : ''}
+          <div id="bSpeechCoachMount" style="display:none;"></div>
+          <div id="bSampleBox" style="margin-top:10px; display:none;">
+            <p style="font-weight:500;">${turn.model}</p>
+            <button class="btn" id="bPlaySample" type="button" style="margin-top:8px; padding:4px 9px;">&#128266; Hear Native Model</button>
+          </div>
+          <button class="btn" id="bToggleSample" type="button" style="margin-top:10px;">Reveal Sample Answer</button>
+          <div style="margin-top:8px;"><audio id="bAudio" controls style="display:none;"></audio></div>
+        </div>
+        <div class="card-row" style="margin-top:12px;">
+          <button class="btn" id="bPrev" type="button" ${bossStep === 0 ? 'disabled' : ''}>&larr; Previous</button>
+          <button class="btn primary" id="bNext" type="button">${bossStep === BOSS_TURNS.length - 1 ? 'Restart Boss Chat' : 'Next Turn &rarr;'}</button>
+        </div>`;
+
+      document.getElementById("bPlayPartner").addEventListener("click", () => window.OralAudio.speak({ clipId: "boss_p_" + bossStep, text: turn.partner, lang: turn.accent, gender: turn.partnerGender }));
+      document.getElementById("bPlaySample").addEventListener("click", () => speakText(turn.model));
+      const ts = document.getElementById("bToggleSample");
+      ts.addEventListener("click", () => {
+        bossSampleVisible = !bossSampleVisible;
+        document.getElementById("bSampleBox").style.display = bossSampleVisible ? "block" : "none";
+        ts.textContent = bossSampleVisible ? "Hide Sample Answer" : "Reveal Sample Answer";
+      });
+      const st = document.getElementById("bStartTimer");
+      if (st) st.addEventListener("click", () => {
+        clearBossTimer(); let ms = 12000;
+        const bar = document.getElementById("bBar"), lbl = document.getElementById("bCountdown");
+        bar.style.width = "100%"; lbl.textContent = "Speak now! 12.0s remaining...";
+        bossTimer = setInterval(() => {
+          ms -= 200; bar.style.width = Math.max(0, (ms / 12000) * 100) + "%";
+          if (ms <= 0) { clearBossTimer(); lbl.textContent = "Time's up! Tick any chunks you landed above and check the model."; }
+          else lbl.textContent = "Speak now! " + (ms / 1000).toFixed(1) + "s remaining...";
+        }, 200);
+      });
+      const mb = document.getElementById("bMicBtn"), ae = document.getElementById("bAudio");
+      mb.addEventListener("click", () => mic.toggle("boss_" + bossStep, mb, u => { ae.src = u; ae.style.display = "inline-block"; }));
+      const bLive = document.getElementById("bLiveBtn"), bMount = document.getElementById("bSpeechCoachMount");
+      if (bLive && bMount) {
+        bLive.addEventListener("click", () => {
+          bMount.style.display = "block";
+          if (!bossCoach) {
+            bossCoach = LessonCore.mountSpeechCoachBox(bMount, {
+              targetChunks: MISSION_CHUNKS,
+              showAllChips: false,
+              onChunkHit(ch) {
+                if (!state.usedChips[ch]) {
+                  state.usedChips[ch] = true;
+                  saveState();
+                  renderMissionChips();
+                }
+              }
+            });
+          }
+          bossCoach.toggle(bLive);
+        });
+      }
+      document.getElementById("bPrev").addEventListener("click", () => { if (bossStep > 0) { bossStep--; renderBoss(); } });
+      document.getElementById("bNext").addEventListener("click", () => { bossStep = (bossStep + 1) % BOSS_TURNS.length; renderBoss(); });
+    }
+    document.querySelectorAll("[data-tier]").forEach(btn => btn.addEventListener("click", () => {
+      bossTier = Number(btn.dataset.tier);
+      document.querySelectorAll("[data-tier]").forEach(b => b.classList.toggle("active", b === btn));
+      renderBoss();
+    }));
+
+
+    const nav = LessonCore.mountNav(store, {
+      onTabChange(tabId) {
+        if (tabId === "m7") { flashcards.render(); journal.updatePreview(); }
+      }
+    });
+    renderBridges();
+    renderMissionChips();
+    renderBoss();
+    nav.activateTab("m1");
+  </script>
+</body>
+</html>

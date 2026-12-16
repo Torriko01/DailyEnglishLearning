@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-17",
+  "clips": [
+    {
+      "id": "w_0",
+      "text": "Passing around hot tea in a stormy mountain hut is the fastest way to break the ice.",
+      "voice": "us_male"
+    },
+    {
+      "id": "w_1",
+      "text": "Hey, what brought you out here to bike over this high alpine pass?",
+      "voice": "us_female"
+    },
+    {
+      "id": "w_2",
+      "text": "Oh, I feel you on that—after three hours of climbing, my legs are completely toast too.",
+      "voice": "us_male"
+    },
+    {
+      "id": "w_3",
+      "text": "Waiting for sunrise on the ridge, I realized that photographer and I were totally on the same wavelength.",
+      "voice": "us_female"
+    },
+    {
+      "id": "dlg_0",
+      "text": "Morning! Rough climb getting up to this hut—those steep switchbacks nearly wiped me out.",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_1",
+      "text": "Tell me about it! My legs are toast already, and we still have seven hundred meters left to push through.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_2",
+      "text": "Haha, good reminder to pace yourself before the ridge. Have you checked the afternoon forecast?",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_3",
+      "text": "Yeah—apparently the weather might turn around three, and fog could roll in fast. I guess we'll just play it by ear near the saddle.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_4",
+      "text": "Smart call. I mostly want to make it to the top in time to catch the golden hour—if the clouds part, the valley view is gonna take our breath away.",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_5",
+      "text": "Right? With that winding river below to draw the eye, you barely have to work hard to frame the shot.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_6",
+      "text": "True! Yesterday I hit a wall two miles from camp, yet watching sunset light hit the granite left me dead tired, yet totally exhilarated.",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_7",
+      "text": "That's the magic of alpine climbs. Let's refill our flasks and roll out before the mist thickens!",
+      "voice": "uk_female"
+    },
+    {
+      "id": "ex_0_0",
+      "text": "The last three kilometers are nonstop steep switchbacks with zero shade.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_0_1",
+      "text": "It was a grueling climb, though the tailwind at the pass helped.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_1_0",
+      "text": "At three thousand meters, you really have to pace yourself from mile one.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_1_1",
+      "text": "Pace yourself on the early gravel—the final ridge is the steepest part.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_2_0",
+      "text": "I forgot to eat enough snacks and hit a wall halfway up the pass.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_2_1",
+      "text": "After eighteen kilometers of downhill stairs, my legs are completely toast.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_3_0",
+      "text": "It was crystal clear at noon, then out of nowhere the weather turned and fog rolled in.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_3_1",
+      "text": "Thick mist rolled in just ten minutes after we packed up our tripods.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_4_0",
+      "text": "If the wind dies down by four, we'll push for the summit—otherwise let's play it by ear.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_4_1",
+      "text": "I didn't book hotels past Friday so we can just play it by ear.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_5_0",
+      "text": "We hurried down the west ridge just to catch the golden hour over the lake.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_5_1",
+      "text": "Everything looks three times more alive when you catch the golden hour.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_6_0",
+      "text": "I waited for a cyclist in a red jacket to ride past so I could frame the shot cleanly.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_6_1",
+      "text": "The curved stone bridge naturally draws the eye straight toward the snow peaks.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_7_0",
+      "text": "When the clouds finally broke open, the sheer scale of the canyon took my breath away.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_7_1",
+      "text": "Stepping out onto the pass after four hours in fog literally takes your breath away.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_8_0",
+      "text": "We weren't sure we'd make it to the top before dark, so we kept our stops short.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_8_1",
+      "text": "Once you push through that first brutal steep section, the trail levels out nicely.",
+      "voice": "us_female"
+    },
+    {
+      "id": "ex_9_0",
+      "text": "Rolling back into town at dusk, we were dead tired, yet totally exhilarated.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ex_9_1",
+      "text": "Nothing beats that feeling of being dead tired, yet exhilarated after a huge pass.",
+      "voice": "us_female"
+    },
+    {
+      "id": "sh_0",
+      "text": "My legs are toast already, and we still have seven hundred meters left to push through.",
+      "voice": "us_male"
+    },
+    {
+      "id": "sh_1",
+      "text": "Out of nowhere the weather turned, fog rolled in, and we had to play it by ear.",
+      "voice": "us_female"
+    },
+    {
+      "id": "sh_2",
+      "text": "We hurried to catch the golden hour, and that winding river really drew the eye.",
+      "voice": "us_male"
+    },
+    {
+      "id": "sh_3",
+      "text": "Rolling back into town at dusk, we were dead tired, yet totally exhilarated.",
+      "voice": "us_female"
+    },
+    {
+      "id": "rp_p_0",
+      "text": "You made it! Those last twenty steep switchbacks are brutal—how are your legs holding up?",
+      "voice": "uk_male"
+    },
+    {
+      "id": "rp_m_0",
+      "text": "Honestly, my legs are completely toast! Those steep switchbacks nearly broke me, so I'm just thrilled to make it to the top.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_1",
+      "text": "Good on you for pacing yourself! Looks like clouds are building over the west valley—think we'll get any sunset light?",
+      "voice": "uk_male"
+    },
+    {
+      "id": "rp_m_1",
+      "text": "Yeah, I noticed fog rolling in fast down the valley! Let's play it by ear for twenty minutes—maybe it'll clear just enough to catch the golden hour.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_2",
+      "text": "Wait—look right there! The cloud deck just cracked open over the glacier. Where are you aiming your lens?",
+      "voice": "uk_male"
+    },
+    {
+      "id": "rp_m_2",
+      "text": "Whoa, that light takes your breath away! I'm dropping low behind that rock ridge to frame the shot so the trail curves up and draws the eye straight toward the peak.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_3",
+      "text": "Brilliant composition! Was there a moment on the way up where you almost thought about turning back?",
+      "voice": "uk_male"
+    },
+    {
+      "id": "rp_m_3",
+      "text": "Definitely around two thousand meters—I hit a wall hard in the wind. I had to slow down, pace myself, and just push through one hairpin turn at a time.",
+      "voice": "us_male"
+    },
+    {
+      "id": "rp_p_4",
+      "text": "Worth every drop of sweat, right? How are you feeling right now before we head down?",
+      "voice": "uk_male"
+    },
+    {
+      "id": "rp_m_4",
+      "text": "A hundred percent worth it! Standing up here watching the valley glow, I'm dead tired, yet totally exhilarated.",
+      "voice": "us_male"
+    },
+    {
+      "id": "ielts_q_0",
+      "text": "Why do challenging outdoor experiences often bring strangers closer together than comfortable city tours?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "ielts_q_1",
+      "text": "Does carrying a camera on a hike help you notice more beauty, or distract you from living in the moment?",
+      "voice": "us_male"
+    },
+    {
+      "id": "extra_0",
+      "text": "Under harsh noon sun, you have to pace yourself up the steep switchbacks and wait for shadows to frame the shot.",
+      "voice": "us_male"
+    },
+    {
+      "id": "extra_1",
+      "text": "When you catch the golden hour on the ridge, warm side-light sculpts every crest and draws the eye across the pass.",
+      "voice": "us_male"
+    },
+    {
+      "id": "extra_2",
+      "text": "If the weather turns and thick fog rolls in fast, you play it by ear—stay calm, stay visible, and push through safely.",
+      "voice": "us_male"
+    }
+  ]
+}

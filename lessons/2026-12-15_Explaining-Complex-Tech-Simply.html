@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-15 · Explaining Complex Tech Simply (Rail-Transit Analogies)</title>
+  <link rel="stylesheet" href="../assets/lesson-core.css" />
+  <style>
+    .three-viewport { height: 290px; }
+    .node-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="../index.html">&larr; Dashboard</a>
+        <span class="badge">Day 4 &middot; 2026-12-15</span>
+        <span class="badge amber">Tue &middot; Tech &amp; Engineering</span>
+        <span class="badge green">3D Analogy Board</span>
+      </div>
+      <div class="topbar-controls">
+        <div class="session-timer" title="40 min Active Session + 20 min Consolidation">
+          <span id="sessionPhaseLabel">40m Active</span>
+          <strong id="sessionClock">40:00</strong>
+          <button class="btn" id="sessionToggleBtn" type="button" style="padding:3px 8px; font-size:0.78rem;">Start</button>
+        </div>
+        <select id="accentSelect" class="select" aria-label="Preferred Accent">
+          <option value="en-US">Accent: US (Primary)</option>
+          <option value="en-GB">Accent: UK (Mix)</option>
+        </select>
+        <select id="speedSelect" class="select" aria-label="Speech Speed">
+          <option value="0.82">Speed: 0.8x</option>
+          <option value="1.0" selected>Speed: 1.0x</option>
+          <option value="1.15">Speed: 1.15x</option>
+        </select>
+        <button id="themeBtn" class="btn" type="button">Light</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-meta">
+        <span>Target Level: B1+ &rarr; B2 Fluency</span>
+        <span>&middot;</span>
+        <span>Audio Engine v2: Studio Neural MP3 / Ranked Natural Voices</span>
+        <span>&middot;</span>
+        <span>Three.js Purpose: Interactive 3D Rail Control Loop for Plain-English Analogies</span>
+      </div>
+      <h1>Explaining Complex Tech Simply: From Rail Firmware to Everyday Analogies</h1>
+      <p>Whenever you meet travelers abroad and say <em>"I build embedded software for rail transit,"</em> people get instantly curious. Today you'll master translating complex real-time engineering into crisp, engaging plain English—zero jargon overload.</p>
+      <div class="goal-strip">
+        <div class="goal-item">
+          <strong>Spatial Analogy Goal</strong>
+          Click each node in the 3D rail control loop and explain it out loud using <em>think of it like...</em> and <em>under the hood</em>.
+        </div>
+        <div class="goal-item">
+          <strong>Lexical Goal</strong>
+          Master 10 high-leverage explaining &amp; systems chunks (<em>in plain English, the catch is, fail-safe, go sideways</em>).
+        </div>
+        <div class="goal-item">
+          <strong>Output Goal</strong>
+          Walk a non-tech friend through what you do in 2 minutes—vividly, confidently, and without drowning in acronyms.
+        </div>
+      </div>
+    </section>
+
+    <nav class="module-nav" id="moduleNav" aria-label="Lesson Modules">
+      <button class="nav-tab active" data-tab="m1" type="button">
+        <span class="tab-num">1 &middot; 5 min</span>
+        <span class="tab-name">SRS Transfer Recall</span>
+      </button>
+      <button class="nav-tab" data-tab="m2" type="button">
+        <span class="tab-num">2 &middot; 8 min</span>
+        <span class="tab-name">3D Loop &amp; Listening</span>
+      </button>
+      <button class="nav-tab" data-tab="m3" type="button">
+        <span class="tab-num">3 &middot; 8 min</span>
+        <span class="tab-name">Native Chunk Lab</span>
+      </button>
+      <button class="nav-tab" data-tab="m4" type="button">
+        <span class="tab-num">4 &middot; 6 min</span>
+        <span class="tab-name">Shadowing Studio</span>
+      </button>
+      <button class="nav-tab" data-tab="m5" type="button">
+        <span class="tab-num">5 &middot; 7 min</span>
+        <span class="tab-name">Tiered Role-Play</span>
+      </button>
+      <button class="nav-tab" data-tab="m6" type="button">
+        <span class="tab-num">6 &middot; 6 min</span>
+        <span class="tab-name">IELTS Output Drill</span>
+      </button>
+      <button class="nav-tab" data-tab="m7" type="button">
+        <span class="tab-num">Part B &middot; 20 min</span>
+        <span class="tab-name">Review &amp; Export</span>
+      </button>
+    </nav>
+
+    <!-- MODULE 1: SRS RECALL -->
+    <section class="module-panel active" id="m1">
+      <div class="module-header">
+        <div>
+          <h2>Module 1: SRS Transfer Recall (4 Due Today)</h2>
+          <p>Pulling 4 due chunks from Days 1 &amp; 3 and transferring them into work &amp; tech conversations. Speak aloud before peeking!</p>
+        </div>
+        <span class="badge green">4 Due Today</span>
+      </div>
+      <div class="upgrade-grid" id="warmupContainer"></div>
+      <div class="module-footer">
+        <span class="muted">Click "Voice Studio" in the top bar anytime to inspect active neural audio.</span>
+        <button class="btn primary" data-next="m2" type="button">Mark Done &rarr; 3D Loop &amp; Listening</button>
+      </div>
+    </section>
+
+    <!-- MODULE 2: 3D SPATIAL ANALOGY BOARD + BLIND LISTENING -->
+    <section class="module-panel" id="m2">
+      <div class="module-header">
+        <div>
+          <h2>Module 2: 3D Rail Control Loop + Blind Listening</h2>
+          <p><strong>Part A (3D Analogy Anchor):</strong> Click any of the 4 nodes in the 3D rail control loop below to practice turning dense engineering jargon into a crystal-clear plain-English analogy.</p>
+        </div>
+        <span class="badge">8 minutes</span>
+      </div>
+
+      <div class="three-shell">
+        <div>
+          <div class="three-viewport" id="threeContainer">
+            <div class="three-caption" id="threeStatus">Click any glowing node (1&ndash;4) to inspect its Plain-English analogy</div>
+          </div>
+          <div class="node-pills" id="nodePills" style="margin-top:10px;"></div>
+        </div>
+        <div class="card" id="nodeDetailCard" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;"></div>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:18px; margin-top:6px;">
+        <h3 style="font-size:1.05rem; margin-bottom:4px;">Part B: Blind Listening — Explaining Your Job on a Night Train</h3>
+        <p class="muted" style="margin-bottom:12px;"><strong>Scene:</strong> Riding an intercity train through Switzerland. Claire (UK, documentary editor) asks Ethan (US, rail-transit embedded engineer) what he actually builds. Listen blind first!</p>
+
+        <div class="dialogue-controls">
+          <button class="btn primary" id="playDialogueBtn" type="button">&#9654; Play Full Dialogue (US + UK)</button>
+          <button class="btn" id="stopAudioBtn" type="button">&#9632; Stop Audio</button>
+          <button class="btn" id="toggleTranscriptBtn" type="button">Reveal Full Transcript</button>
+        </div>
+
+        <div id="dialogueContainer"></div>
+
+        <div class="quiz-block">
+          <h3 style="font-size:1rem; margin-bottom:10px;">Listening Comprehension Check</h3>
+          <div id="quizContainer"></div>
+        </div>
+      </div>
+
+      <div class="module-footer">
+        <button class="btn" data-goto="m1" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m3" type="button">Mark Done &rarr; Native Chunk Lab</button>
+      </div>
+    </section>
+
+    <!-- MODULE 3: CHUNK LAB -->
+    <section class="module-panel" id="m3">
+      <div class="module-header">
+        <div>
+          <h2>Module 3: Native Chunk Lab (10 Clear-Explaining Expressions)</h2>
+          <p>Master the exact phrases engineers and communicators use to make complex ideas effortless to follow—at a coffee shop or in an international design review.</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="btn" id="recallToggleBtn" type="button">Active Recall Mode: OFF</button>
+          <span class="badge">8 minutes</span>
+        </div>
+      </div>
+      <div class="chunk-grid" id="chunkGrid"></div>
+      <div class="module-footer">
+        <button class="btn" data-goto="m2" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m4" type="button">Mark Done &rarr; Shadowing Studio</button>
+      </div>
+    </section>
+
+    <!-- MODULE 4: SHADOWING -->
+    <section class="module-panel" id="m4">
+      <div class="module-header">
+        <div>
+          <h2>Module 4: Connected Speech &amp; Shadowing Studio</h2>
+          <p>When explaining technical ideas, pausing cleanly before analogies makes you sound relaxed and authoritative. Listen, loop 3x, record yourself, and compare.</p>
+        </div>
+        <span class="badge">6 minutes</span>
+      </div>
+      <div id="micNotice" class="notice" style="display:none;"></div>
+      <div id="shadowingContainer"></div>
+      <div class="module-footer">
+        <button class="btn" data-goto="m3" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m5" type="button">Mark Done &rarr; Tiered Role-Play</button>
+      </div>
+    </section>
+
+    <!-- MODULE 5: ROLE-PLAY -->
+    <section class="module-panel" id="m5">
+      <div class="module-header">
+        <div>
+          <h2>Module 5: 3-Tier Progressive Role-Play</h2>
+          <p><strong>Scenario:</strong> You're chatting with a curious photographer you met on a hike. You mention rail-transit embedded software, and she asks you to explain what that actually means without putting her to sleep!</p>
+        </div>
+        <span class="badge">7 minutes</span>
+      </div>
+      <div class="tier-bar" role="group" aria-label="Role-Play Difficulty">
+        <button class="btn active" data-tier="1" type="button">Tier 1: Guided Model</button>
+        <button class="btn" data-tier="2" type="button">Tier 2: Chunk Cues Only</button>
+        <button class="btn" data-tier="3" type="button">Tier 3: 10s Blind Pressure</button>
+      </div>
+      <div class="rp-stage" id="roleplayStage"></div>
+      <div class="module-footer">
+        <button class="btn" data-goto="m4" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m6" type="button">Mark Done &rarr; IELTS Output Drill</button>
+      </div>
+    </section>
+
+    <!-- MODULE 6: IELTS STRUCTURED OUTPUT -->
+    <section class="module-panel" id="m6">
+      <div class="module-header">
+        <div>
+          <h2>Module 6: IELTS Part 2 &amp; Part 3 Structured Output</h2>
+          <p>Explain a piece of invisible technology people rely on every day without realizing how hard it is under the hood.</p>
+        </div>
+        <span class="badge">6 minutes</span>
+      </div>
+
+      <div class="cue-card">
+        <div class="card-row" style="margin-bottom:6px;">
+          <strong>Part 2 Cue Card</strong>
+          <span class="badge green">2-Min Monologue</span>
+        </div>
+        <p style="font-size:1rem; font-weight:600;">Describe an invisible system or piece of technology (such as train signaling, a camera sensor, or GPS) that people take for granted.</p>
+        <ul>
+          <li>What it does <em>in plain English</em></li>
+          <li>An everyday analogy (<em>think of it like...</em>) so anyone can picture it</li>
+          <li>What makes it tricky <em>under the hood</em> (<em>the catch is...</em>)</li>
+          <li>Why good engineering gives ordinary people <em>peace of mind</em></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-row">
+          <div>
+            <div class="muted" id="ieltsPhaseLabel">Ready &middot; 1-Min Prep or 2-Min Speak</div>
+            <div class="big-timer" id="ieltsClock">01:00</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" id="startPrepBtn" type="button">Start 1-Min Prep</button>
+            <button class="btn primary" id="startSpeakBtn" type="button">Start 2-Min Speak + Record</button>
+            <button class="btn" id="stopIeltsBtn" type="button">Stop</button>
+          </div>
+        </div>
+        <div class="arc-grid">
+          <div class="arc-step" data-arc="0"><strong>0:00&ndash;0:25 &middot; Hook</strong><br />Name the system + say it works quietly <em>under the hood</em>.</div>
+          <div class="arc-step" data-arc="1"><strong>0:25&ndash;0:60 &middot; Analogy</strong><br />Explain it <em>in plain English</em> using <em>think of it like...</em></div>
+          <div class="arc-step" data-arc="2"><strong>1:00&ndash;1:35 &middot; The Catch</strong><br />Explain timing (<em>in real time</em>) &amp; what happens if things <em>go sideways</em>.</div>
+          <div class="arc-step" data-arc="3"><strong>1:35&ndash;2:00 &middot; Human Value</strong><br />What it <em>boils down to</em>: <em>peace of mind</em> for everyday passengers.</div>
+        </div>
+        <textarea id="prepNotes" class="textarea" placeholder="Keywords only (e.g. subway signaling / under the hood / analogy: air traffic controller / fail-safe / peace of mind)..."></textarea>
+        <div id="ieltsPlaybackWrap" style="margin-top:10px; display:none;">
+          <div class="muted" style="margin-bottom:4px;">Your Recorded Monologue:</div>
+          <audio id="ieltsAudio" controls></audio>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem; margin-bottom:8px;">Part 3 Follow-Up Questions (60s each)</h3>
+        <div class="card" style="background:var(--surface); margin-bottom:10px;">
+          <p><strong>Q1:</strong> Should engineers be trained in plain-language communication, or is deep technical skill enough?</p>
+          <p class="muted" style="margin-top:4px;"><strong>Scaffold:</strong> <em>To be fair</em>, deep engineering is the foundation &rarr; <em>the catch is</em>, complex systems involve teams &amp; safety regulators &rarr; <em>it boils down to</em> translating risk clearly.</p>
+          <button class="btn" style="margin-top:8px;" onclick="speakText('Should engineers be trained in plain-language communication, or is deep technical skill enough?')" type="button">&#128266; Listen to Examiner</button>
+        </div>
+        <div class="card" style="background:var(--surface); margin-bottom:0;">
+          <p><strong>Q2:</strong> How much should we trust AI in safety-critical fields like rail transit or aviation?</p>
+          <p class="muted" style="margin-top:4px;"><strong>Scaffold:</strong> Great for predictive maintenance &rarr; <em>on the flip side</em>, for real-time braking you have to <em>err on the side of caution</em> with deterministic <em>fail-safe</em> rules.</p>
+          <button class="btn" style="margin-top:8px;" onclick="speakText('How much should we trust AI in safety-critical fields like rail transit or aviation?')" type="button">&#128266; Listen to Examiner</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem;">IELTS 4-Pillar Self-Audit</h3>
+        <div class="checklist" id="auditChecklist"></div>
+      </div>
+
+      <div class="module-footer">
+        <button class="btn" data-goto="m5" type="button">&larr; Back</button>
+        <button class="btn primary" data-next="m7" type="button">Finish 40m Active &rarr; 20-Min Consolidation</button>
+      </div>
+    </section>
+
+    <!-- MODULE 7: 20-MIN CONSOLIDATION -->
+    <section class="module-panel" id="m7">
+      <div class="module-header">
+        <div>
+          <h2>Part B: 20-Minute Consolidation &amp; Review Hub (20:40&ndash;21:00)</h2>
+          <p>8 min Flashcard Sprint &rarr; 7 min Personal Pitch Journal &rarr; 5 min Markdown Study Note Export.</p>
+        </div>
+        <span class="badge green">20 minutes</span>
+      </div>
+
+      <div class="card">
+        <div class="card-row" style="margin-bottom:12px;">
+          <div>
+            <h3 style="font-size:1rem;">1. Active Flashcard Sprint (Min 40&ndash;48)</h3>
+            <p class="muted">Say the full expression aloud before flipping.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn active" id="fcFilterAll" type="button">All (10)</button>
+            <button class="btn" id="fcFilterFocus" type="button">Bookmarked / Shaky Only</button>
+          </div>
+        </div>
+        <div class="flashcard-box" id="flashcardBox"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem; margin-bottom:4px;">2. Personalization Output Journal (Min 48&ndash;55)</h3>
+        <p class="muted" style="margin-bottom:12px;">Draft your own 3 real-world sentences so next time a traveler asks "What do you do?", you nail it effortlessly.</p>
+        <div style="display:grid; gap:12px;">
+          <div>
+            <label class="muted" for="j1">1) Your 1-sentence elevator pitch for a non-tech friend (use <code>in plain English</code> or <code>think of it like</code>):</label>
+            <textarea id="j1" class="textarea" placeholder="Write your own sentence here..."></textarea>
+          </div>
+          <div>
+            <label class="muted" for="j2">2) One tricky reality of embedded / rail-transit software (use <code>under the hood</code>, <code>the catch is</code>, or <code>in real time</code>):</label>
+            <textarea id="j2" class="textarea" placeholder="Write your own sentence here..."></textarea>
+          </div>
+          <div>
+            <label class="muted" for="j3">3) Explain something from your hobby—like camera exposure or cycling gears—simply (use <code>boil down to</code> or <code>walk you through</code>):</label>
+            <textarea id="j3" class="textarea" placeholder="Write your own sentence here..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-row" style="margin-bottom:10px;">
+          <div>
+            <h3 style="font-size:1rem;">3. Export Tonight's Study Note (Min 55&ndash;60)</h3>
+            <p class="muted">Save your mastered chunks, focus items, and personal pitch.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn primary" id="copyMdBtn" type="button">Copy Markdown</button>
+            <button class="btn" id="downloadMdBtn" type="button">Download .md</button>
+          </div>
+        </div>
+        <pre id="mdPreview" style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px; font-size:0.8rem; overflow-x:auto; white-space:pre-wrap; color:var(--muted);"></pre>
+      </div>
+
+      <div class="module-footer">
+        <button class="btn" data-goto="m6" type="button">&larr; Back</button>
+        <a class="btn primary" href="../index.html" style="text-decoration:none;">Return to Dashboard &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/three.min.js" onerror="window.__THREE_OFFLINE=true"></script>
+  <script src="audio/2026-12-15/manifest.js" onerror="window.LESSON_AUDIO_MANIFEST=window.LESSON_AUDIO_MANIFEST||{}"></script>
+  <script src="../assets/audio-engine.js"></script>
+  <script src="../assets/lesson-core.js"></script>
+  <script>
+    const LESSON_DATE = "2026-12-15";
+    const STORAGE_KEY = "oral_english_" + LESSON_DATE;
+    // 4 Due SRS Chunks (Days 1 & 3) transferred into tech/work contexts
+    const WARMUPS = [
+      {
+        id: "srs1",
+        zh: "[Day 1 SRS 迁移] 在不泄露保密细节的前提下，我主要负责列车上的实时安全控制软件。",
+        chinglish: "I cannot tell you secret details, I write safety software for trains.",
+        native: "Without giving too much away about the confidential specs, I write real-time safety software for trains.",
+        note: "'Without giving too much away' works seamlessly for NDAs and confidential engineering work too!"
+      },
+      {
+        id: "srs2",
+        zh: "[Day 1 SRS 迁移] 那个新功能刚开始呼声很高，但测到硬件瓶颈后项目就有点泄气了。",
+        chinglish: "That new feature started well, then became slow and weak later.",
+        native: "That new feature started out strong, but it kinda lost steam once we hit hardware limits.",
+        note: "'Lose steam' describes stalled momentum cleanly without sounding overly negative."
+      },
+      {
+        id: "srs3",
+        zh: "[Day 3 SRS 迁移] 说到这个，你平时坐地铁时有没有好奇过两趟车怎么隔两分钟还不撞上？",
+        chinglish: "By the way, do you wonder how two subway trains don't crash?",
+        native: "Speaking of which, have you ever wondered how two subway trains run two minutes apart without colliding?",
+        note: "Natural conversation bridge straight into an interesting story about your work."
+      },
+      {
+        id: "srs4",
+        zh: "[Day 3 SRS 迁移] 这么一想，拍长曝光照片和写实时嵌入式代码一样，对时机要求都极高。",
+        chinglish: "Now I think about it, photography and embedded coding both care about timing.",
+        native: "Come to think of it, long-exposure photography and embedded software both come down to split-second timing.",
+        note: "Combines Day 3's 'come to think of it' with Day 2's 'come down to'!"
+      }
+    ];
+
+    const LOOP_NODES = [
+      {
+        id: 0,
+        short: "1. Trackside Beacon",
+        color: "#5cb8ff",
+        jargon: "Trackside Balise / Axel-Counter Telemetry Node",
+        analogy: "Think of it like a tiny electronic mile-marker buried between the rails—every time the train rolls over it, it whispers the train's exact position.",
+        chunk: "think of it like...",
+        pos: [-3.0, 0.35, 0]
+      },
+      {
+        id: 1,
+        short: "2. Wayside Controller",
+        color: "#fbbf24",
+        jargon: "Interlocking & Movement Authority Server",
+        analogy: "In plain English, it's the air-traffic controller of the track. It calculates how much clear rail is ahead and grants each train a safe bubble to move into.",
+        chunk: "in plain English",
+        pos: [-1.0, 0.65, -0.7]
+      },
+      {
+        id: 2,
+        short: "3. Onboard Embedded ECU",
+        color: "#4ade80",
+        jargon: "SIL-4 Real-Time Onboard ATP Firmware",
+        analogy: "Under the hood, my code runs on a rugged onboard computer in real time—constantly checking speed against the safe limit thousands of times a minute.",
+        chunk: "under the hood / in real time",
+        pos: [1.1, 0.45, 0.5]
+      },
+      {
+        id: 3,
+        short: "4. Fail-Safe Brake Loop",
+        color: "#f87171",
+        jargon: "Hardware-Enforced Fail-Safe Emergency Braking",
+        analogy: "The catch is zero margin for guesswork: if a sensor drops out or anything goes sideways, the system errs on the side of caution and brings the train to a smooth stop.",
+        chunk: "the catch is / fail-safe / go sideways",
+        pos: [3.1, 0.35, 0]
+      }
+    ];
+
+    const DIALOGUE = [
+      {
+        speaker: "Claire",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "Wait—you're an embedded software engineer for rail transit? In plain English, what does that actually mean? Do you design the screens inside the carriage?",
+        html: "Wait—you're an embedded software engineer for rail transit? <mark>In plain English</mark>, what does that actually mean? Do you design the screens inside the carriage?"
+      },
+      {
+        speaker: "Ethan",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "Haha, everyone guesses the passenger screens! Actually, I work much deeper under the hood—on the control software that keeps trains at a safe distance from each other.",
+        html: "Haha, everyone guesses the passenger screens! Actually, I work much deeper <mark>under the hood</mark>—on the control software that keeps trains at a safe distance from each other."
+      },
+      {
+        speaker: "Claire",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "Oh, whoa! Can you walk me through how that works without losing me in engineering jargon?",
+        html: "Oh, whoa! Can you <mark>walk me through</mark> how that works without losing me in engineering jargon?"
+      },
+      {
+        speaker: "Ethan",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "Sure! Think of it like an invisible safety bubble moving ahead of every train. Our onboard computer talks to trackside sensors in real time and calculates exact braking curves.",
+        html: "Sure! <mark>Think of it like</mark> an invisible safety bubble moving ahead of every train. Our onboard computer talks to trackside sensors <mark>in real time</mark> and calculates exact braking curves."
+      },
+      {
+        speaker: "Claire",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "That's wild. Is it basically like coding a phone app, just on a bigger machine?",
+        html: "That's wild. Is it basically like coding a phone app, just on a bigger machine?"
+      },
+      {
+        speaker: "Ethan",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "The catch is, if a phone app freezes for two seconds, you just restart it. On a train moving at eighty miles an hour, you cannot afford a single glitch.",
+        html: "<mark>The catch is</mark>, if a phone app freezes for two seconds, you just restart it. On a train moving at eighty miles an hour, you cannot afford a single glitch."
+      },
+      {
+        speaker: "Claire",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "Yikes—so what happens if a sensor dies or something goes sideways in bad weather?",
+        html: "Yikes—so what happens if a sensor dies or something <mark>goes sideways</mark> in bad weather?"
+      },
+      {
+        speaker: "Ethan",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "It all boils down to fail-safe design. Whenever the system isn't a hundred percent sure, it errs on the side of caution and triggers a safe stop. Honestly, knowing that gives me huge peace of mind as a passenger too.",
+        html: "It all <mark>boils down to</mark> <mark>fail-safe</mark> design. Whenever the system isn't a hundred percent sure, it <mark>errs on the side of caution</mark> and triggers a safe stop. Honestly, knowing that gives me huge <mark>peace of mind</mark> as a passenger too."
+      }
+    ];
+
+    const QUIZ = [
+      {
+        q: "1. What misconception does Claire have at first?",
+        opts: [
+          "She thinks Ethan drives high-speed trains manually.",
+          "She guesses he builds the passenger display screens inside the train.",
+          "She thinks embedded software only runs on smartphones."
+        ],
+        ans: 1,
+        exp: "Claire asks: 'Do you design the screens inside the carriage?' and Ethan laughs, saying he works deeper 'under the hood'."
+      },
+      {
+        q: "2. What analogy does Ethan use to make train spacing easy to visualize?",
+        opts: [
+          "An invisible safety bubble moving ahead of every train.",
+          "A giant traffic light at every station.",
+          "A smartphone GPS navigation app."
+        ],
+        ans: 0,
+        exp: "He says: 'Think of it like an invisible safety bubble moving ahead of every train.'"
+      },
+      {
+        q: "3. According to Ethan, how does a fail-safe rail system react to uncertainty?",
+        opts: [
+          "It keeps going at normal speed until a human checks it.",
+          "It restarts the onboard computer automatically while moving.",
+          "It errs on the side of caution and safely brings the train to a stop."
+        ],
+        ans: 2,
+        exp: "Ethan explains: 'Whenever the system isn't a hundred percent sure, it errs on the side of caution and triggers a safe stop.'"
+      }
+    ];
+
+    const CHUNKS = [
+      {
+        id: "c1",
+        phrase: "in plain English / to put it simply",
+        zh: "用大白话来说 / 简单来讲",
+        register: "Conversational & Clear",
+        textbook: "using simple words that everyone can understand",
+        nuance: "Signals warmth and respect for your listener—never condescending.",
+        examples: [
+          "In plain English, my software acts like a guardian angel for the train's brakes.",
+          "To put it simply, the camera sensor just counts how many photons hit each pixel."
+        ]
+      },
+      {
+        id: "c2",
+        phrase: "think of it like...",
+        zh: "你可以把它想象成……",
+        register: "Universal Explainer",
+        textbook: "it is similar to the example of...",
+        nuance: "The #1 opener native speakers use to turn abstract concepts into vivid mental pictures.",
+        examples: [
+          "Think of it like cruise control that also talks to every other car on the highway.",
+          "Think of aperture like the pupil of your eye—wider lets more light in."
+        ]
+      },
+      {
+        id: "c3",
+        phrase: "under the hood",
+        zh: "在底层 / 幕后真正的运作机制",
+        register: "Conversational & Tech",
+        textbook: "inside the hidden technical part",
+        nuance: "Comes from lifting a car hood to see the engine—universally loved in software and product chats.",
+        examples: [
+          "The user interface looks effortless, even though there's a ton happening under the hood.",
+          "Most passengers never see what's running under the hood to keep metro headways down to ninety seconds."
+        ]
+      },
+      {
+        id: "c4",
+        phrase: "the catch is...",
+        zh: "但难点/关键限制在于……",
+        register: "Conversational",
+        textbook: "however, there is one difficult problem",
+        nuance: "Creates instant narrative tension before introducing a real-world constraint or caveat.",
+        examples: [
+          "The catch is, embedded chips have tiny memory, so every byte has to earn its place.",
+          "That scenic mountain pass is stunning—the catch is, it's closed half the year for snow."
+        ]
+      },
+      {
+        id: "c5",
+        phrase: "fail-safe / err on the side of caution",
+        zh: "故障安全机制 / 宁可谨慎保守",
+        register: "Professional & Everyday",
+        textbook: "be very careful so it stays safe if broken",
+        nuance: "'Err on the side of caution' sounds super natural in hiking weather calls AND safety-critical engineering!",
+        examples: [
+          "When storm clouds roll in above the treeline, I always err on the side of caution and turn back.",
+          "Rail signaling has to be fail-safe—power loss should lock brakes on, never off."
+        ]
+      },
+      {
+        id: "c6",
+        phrase: "in real time",
+        zh: "实时地（毫秒级即时响应）",
+        register: "Tech & Everyday",
+        textbook: "immediately without any delay at the same time",
+        nuance: "Crisp, precise phrase for live systems, live translation, or live tracking.",
+        examples: [
+          "The controller processes wheel-speed and radar data in real time.",
+          "It's wild how fast live maps recalculate bike routes in real time now."
+        ]
+      },
+      {
+        id: "c7",
+        phrase: "boil down to",
+        zh: "归结为、核心本质在于",
+        register: "Conversational & Analytical",
+        textbook: "can be summarized into the main point of",
+        nuance: "Sharp partner to Day 2's 'come down to'—great for distilling a complex explanation into one punchy line.",
+        examples: [
+          "Good safety engineering really boils down to anticipating every failure mode upfront.",
+          "Great street photography boils down to patience and catching human moments."
+        ]
+      },
+      {
+        id: "c8",
+        phrase: "go sideways / go south",
+        zh: "出岔子、出故障、局面失控",
+        register: "Casual / Vivid",
+        textbook: "go wrong or have a bad problem",
+        nuance: "Sounds relaxed and authentic—widely used by native engineers during postmortems and travelers sharing mishaps.",
+        examples: [
+          "We run thousands of fault simulations just to see what happens if two sensors go sideways at once.",
+          "Our bike chain snapped ten miles from town, and the afternoon went sideways fast."
+        ]
+      },
+      {
+        id: "c9",
+        phrase: "walk someone through",
+        zh: "一步步带某人理清/讲解",
+        register: "Warm / Collaborative",
+        textbook: "explain step by step to someone",
+        nuance: "Far warmer and more natural than 'explain to you in detail'—essential in meetings and friendly chats.",
+        examples: [
+          "Grab a coffee and I'll walk you through how we debugged that timing glitch.",
+          "Could you walk me through your manual lens settings for night shots?"
+        ]
+      },
+      {
+        id: "c10",
+        phrase: "peace of mind",
+        zh: "安心、踏实感、无后顾之忧",
+        register: "Warm / Human",
+        textbook: "feel safe and not worried in your mind",
+        nuance: "Connects cold technical specs back to human emotion—a killer closer in storytelling and IELTS!",
+        examples: [
+          "Redundant backups give both engineers and commuters genuine peace of mind.",
+          "Packing a light rain shell on long hikes is worth the extra grams just for peace of mind."
+        ]
+      }
+    ];
+
+    const SHADOWING = [
+      {
+        id: "s1",
+        plain: "Think of it like an invisible safety bubble moving ahead of every train in real time.",
+        markup: `<span class="stress">THINK</span><span class="link-arc">‿</span>of<span class="link-arc">‿</span>it like an in<span class="stress">VIS</span>ible <span class="stress">SAFE</span>ty <span class="stress">BUB</span>ble<span class="pitch">↗</span> <span class="stress">MOV</span>ing a<span class="stress">HEAD</span> of ev-ry <span class="stress">TRAIN</span> in <span class="stress">REAL TIME</span><span class="pitch">↘</span>.`,
+        tip: "Link 'Think‿of‿it' cleanly ('think-əv-it'). Pause slightly after 'bubble' so your listener pictures the image."
+      },
+      {
+        id: "s2",
+        plain: "The catch is, you can't just restart a train at eighty miles an hour if something goes sideways.",
+        markup: `The <span class="stress">CATCH</span> is<span class="pitch">↗</span>, ya <span class="stress">CAN'T</span> just re<span class="stress">START</span> a <span class="stress">TRAIN</span> at <span class="stress">EIGH</span>ty miles<span class="link-arc">‿</span>an<span class="link-arc">‿</span><span class="stress">HOUR</span><span class="pitch">↗</span> if something goes <span class="stress">SIDE</span>ways<span class="pitch">↘</span>.`,
+        tip: "Hit 'CATCH' with a slight rising hook, then keep 'miles‿an‿hour' smooth and fast ('mile-zə-nour')."
+      },
+      {
+        id: "s3",
+        plain: "In plain English, it all boils down to erring on the side of caution under the hood.",
+        markup: `In <span class="stress">PLAIN ENG</span>lish<span class="pitch">↗</span>, it <span class="stress">ALL</span> boils<span class="link-arc">‿</span><span class="stress">DOWN</span> <span class="reduced">ta</span> <span class="stress">ERR</span>ing on the <span class="stress">SIDE</span> of <span class="stress">CAU</span>tion under<span class="link-arc">‿</span>the <span class="stress">HOOD</span><span class="pitch">↘</span>.`,
+        tip: "Pronounce 'erring' like 'air-ing' (or 'ur-ing' in some US accents—'air-ing' is clearest globally!)."
+      },
+      {
+        id: "s4",
+        plain: "Knowing there's a fail-safe backup gives everyday passengers huge peace of mind.",
+        markup: `<span class="stress">KNOW</span>ing there's a <span class="stress">FAIL</span>-safe <span class="stress">BACK</span>up<span class="pitch">↗</span> gives ev-ryday <span class="stress">PAS</span>sengers <span class="stress">HUGE</span> <span class="stress">PEACE</span> of <span class="stress">MIND</span><span class="pitch">↘</span>.`,
+        tip: "Stretch 'HUGE' slightly before landing smoothly on 'PEACE of MIND'."
+      }
+    ];
+
+    const ROLEPLAY = [
+      {
+        partnerName: "Rachel",
+        partnerGender: "female",
+        partnerAccent: "en-US",
+        partnerVoice: "us_female",
+        partner: "So you told me earlier you're an embedded software engineer in rail transit—sounds super cool, though honestly I have no idea what that looks like day-to-day!",
+        intent: "Give a warm, jargon-free 1-sentence summary of what you actually build.",
+        cues: ["in plain English", "under the hood"],
+        model: "Haha, totally fair! In plain English, I write the hidden software running under the hood of subway and rail systems—basically the brain that keeps trains spaced safely apart."
+      },
+      {
+        partnerName: "Rachel",
+        partnerGender: "female",
+        partnerAccent: "en-US",
+        partnerVoice: "us_female",
+        partner: "Ohhh, okay! How does a train even know where the train in front of it is? Can you give me a quick mental picture?",
+        intent: "Use a vivid analogy and explain real-time communication.",
+        cues: ["walk you through", "think of it like", "in real time"],
+        model: "Yeah, I can walk you through it in ten seconds. Think of it like an invisible safety bubble in front of each train—track sensors and onboard computers talk in real time to adjust braking distance."
+      },
+      {
+        partnerName: "Rachel",
+        partnerGender: "female",
+        partnerAccent: "en-US",
+        partnerVoice: "us_female",
+        partner: "Huh, that sounds pretty similar to writing regular web or mobile apps, right?",
+        intent: "Highlight the key constraint that makes embedded rail software different.",
+        cues: ["the catch is", "go sideways"],
+        model: "The catch is, if a mobile app lags or crashes, you just swipe it closed. If embedded train firmware goes sideways at full speed, you don't get a casual reboot button."
+      },
+      {
+        partnerName: "Rachel",
+        partnerGender: "female",
+        partnerAccent: "en-US",
+        partnerVoice: "us_female",
+        partner: "Whoa, that sounds stressful! How do you sleep at night knowing thousands of commuters rely on your code?",
+        intent: "Explain fail-safe philosophy and end on a reassuring human note.",
+        cues: ["boils down to", "fail-safe", "err on the side of caution", "peace of mind"],
+        model: "It really boils down to fail-safe architecture and endless testing. Whenever anything looks uncertain, the system errs on the side of caution and stops safely—which gives both engineers and riders genuine peace of mind."
+      }
+    ];
+
+    const AUDIT_ITEMS = [
+      { id: "a1", label: "Clarity: Explained a technical idea so a complete non-engineer could picture it immediately." },
+      { id: "a2", label: "Lexical Resource: Used at least 3 explainer chunks (e.g., in plain English, think of it like, under the hood, the catch is)." },
+      { id: "a3", label: "Fluency: Paused intentionally before analogies instead of filling silence with 'uh... um...'." },
+      { id: "a4", label: "Voice & Prosody: Stressed contrast words ('CATCH', 'REAL TIME', 'PEACE of MIND') cleanly." }
+    ];
+
+    // Lesson Bootstrap
+    let threeInited = false;
+    // 3D Rail-Transit Spatial Analogy Board (Three.js with graceful 2D fallback)
+    let activeNodeId = 0;
+    let threeSelectHook = null;
+
+    function renderNodeDetail(id) {
+      activeNodeId = id;
+      const n = LOOP_NODES[id];
+      document.querySelectorAll("[data-node-pill]").forEach(b => b.classList.toggle("active", Number(b.dataset.nodePill) === id));
+      const card = document.getElementById("nodeDetailCard");
+      card.innerHTML = `
+        <div>
+          <div class="card-row" style="margin-bottom:8px;">
+            <span class="badge" style="color:${n.color}; border:1px solid ${n.color}; background:transparent;">${n.short}</span>
+            <span class="badge green">${n.chunk}</span>
+          </div>
+          <p class="muted" style="margin-bottom:8px;"><strong>Engineer Jargon:</strong> ${n.jargon}</p>
+          <div class="native-box" style="margin:8px 0 12px;">
+            <strong>Plain-English Analogy:</strong><br />${n.analogy}
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn primary" id="speakNodeBtn" type="button">&#128266; Hear Analogy</button>
+          <button class="btn" id="nextNodeBtn" type="button">Next Node &rarr;</button>
+        </div>
+      `;
+      document.getElementById("speakNodeBtn").addEventListener("click", () => speakText(n.analogy, "en-US"));
+      document.getElementById("nextNodeBtn").addEventListener("click", () => selectNode((id + 1) % LOOP_NODES.length));
+    }
+
+    function selectNode(id) {
+      renderNodeDetail(id);
+      if (threeSelectHook) threeSelectHook(id);
+    }
+
+    function renderNodePills() {
+      const wrap = document.getElementById("nodePills");
+      wrap.innerHTML = LOOP_NODES.map(n => `<button class="btn ${n.id === 0 ? 'active' : ''}" type="button" data-node-pill="${n.id}">${n.short}</button>`).join("");
+      wrap.querySelectorAll("[data-node-pill]").forEach(btn => btn.addEventListener("click", () => selectNode(Number(btn.dataset.nodePill))));
+    }
+
+    function initThreeLoop() {
+      const container = document.getElementById("threeContainer");
+      const status = document.getElementById("threeStatus");
+      if (window.__THREE_OFFLINE || typeof window.THREE === "undefined") {
+        status.textContent = "Offline 2D Mode: Use buttons 1–4 below to walk through the rail control loop.";
+        return;
+      }
+      try {
+        const w = container.clientWidth || 520;
+        const h = container.clientHeight || 290;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+        camera.position.set(0, 3.2, 6.2);
+        camera.lookAt(0, 0.2, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        container.insertBefore(renderer.domElement, status);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+        const dir = new THREE.DirectionalLight(0x88ccff, 1.1);
+        dir.position.set(4, 7, 5);
+        scene.add(dir);
+
+        // Twin steel rails + sleepers
+        const railMat = new THREE.MeshStandardMaterial({ color: 0x6b7f99, metalness: 0.65, roughness: 0.35 });
+        [-0.32, 0.32].forEach(z => {
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.08, 0.07), railMat);
+          rail.position.set(0, 0, z);
+          scene.add(rail);
+        });
+        const tieMat = new THREE.MeshStandardMaterial({ color: 0x263244, roughness: 0.9 });
+        for (let x = -3.8; x <= 3.8; x += 0.55) {
+          const tie = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.05, 0.95), tieMat);
+          tie.position.set(x, -0.04, 0);
+          scene.add(tie);
+        }
+
+        // Data loop curve connecting the 4 nodes
+        const pts = LOOP_NODES.map(n => new THREE.Vector3(...n.pos));
+        const curve = new THREE.CatmullRomCurve3(pts);
+        const tubeGeo = new THREE.TubeGeometry(curve, 48, 0.03, 8, false);
+        const tubeMat = new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.55 });
+        scene.add(new THREE.Mesh(tubeGeo, tubeMat));
+
+        // Moving real-time telemetry pulse
+        const pulse = new THREE.Mesh(
+          new THREE.SphereGeometry(0.11, 16, 16),
+          new THREE.MeshBasicMaterial({ color: 0x7dd3fc })
+        );
+        scene.add(pulse);
+
+        // Clickable 3D Nodes
+        const meshes = [];
+        LOOP_NODES.forEach(n => {
+          const m = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.36, 1),
+            new THREE.MeshStandardMaterial({
+              color: new THREE.Color(n.color),
+              emissive: new THREE.Color(n.color),
+              emissiveIntensity: n.id === 0 ? 0.55 : 0.18,
+              roughness: 0.3,
+              metalness: 0.2
+            })
+          );
+          m.position.set(...n.pos);
+          m.userData.nodeId = n.id;
+          scene.add(m);
+          meshes.push(m);
+        });
+
+        let targetLookX = LOOP_NODES[0].pos[0] * 0.35;
+        threeSelectHook = (id) => {
+          targetLookX = LOOP_NODES[id].pos[0] * 0.35;
+          meshes.forEach(m => {
+            const active = m.userData.nodeId === id;
+            m.material.emissiveIntensity = active ? 0.7 : 0.16;
+            m.scale.setScalar(active ? 1.24 : 0.96);
+          });
+        };
+        threeSelectHook(0);
+
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+        renderer.domElement.style.cursor = "pointer";
+        renderer.domElement.addEventListener("click", (ev) => {
+          const rect = renderer.domElement.getBoundingClientRect();
+          pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(meshes);
+          if (hits.length) selectNode(hits[0].object.userData.nodeId);
+        });
+
+        window.addEventListener("resize", () => {
+          const nw = container.clientWidth;
+          if (!nw) return;
+          camera.aspect = nw / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, h);
+        });
+
+        let t = 0;
+        function animate() {
+          requestAnimationFrame(animate);
+          t = (t + 0.004) % 1;
+          pulse.position.copy(curve.getPointAt(t));
+          meshes.forEach((m, idx) => { m.rotation.y += 0.008 + idx * 0.001; });
+          camera.position.x += (targetLookX - camera.position.x) * 0.06;
+          camera.lookAt(camera.position.x * 0.5, 0.25, 0);
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch {
+        status.textContent = "2D Mode active: Click buttons 1–4 below to inspect each rail-loop analogy.";
+      }
+    }
+
+
+    LessonCore.initStandard({
+      lessonDate: LESSON_DATE,
+      topic: "Explaining Complex Tech Simply (Rail-Transit Analogies)",
+      warmups: WARMUPS,
+      warmupOpts: { badgePrefix: "SRS Transfer", revealLabel: "Reveal Native Upgrade" },
+      dialogue: DIALOGUE,
+      quiz: QUIZ,
+      chunks: CHUNKS,
+      shadowing: SHADOWING,
+      roleplay: ROLEPLAY,
+      auditItems: AUDIT_ITEMS,
+      onTabChange(tabId) {
+        if (tabId === "m2" && !threeInited) { threeInited = true; initThreeLoop(); }
+      }
+    });
+    renderNodePills();
+    renderNodeDetail(0);
+  </script>
+</body>
+</html>

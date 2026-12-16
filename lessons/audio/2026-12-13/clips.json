@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-13",
+  "clips": [
+    {
+      "id": "w_0",
+      "text": "To be fair, ticking boxes on a short trip makes sense when you only have a few days off.",
+      "voice": "us_male"
+    },
+    {
+      "id": "w_1",
+      "text": "There's always a trade-off between system safety and development speed.",
+      "voice": "us_female"
+    },
+    {
+      "id": "w_2",
+      "text": "On the flip side, staying only two days means you barely scratch the surface.",
+      "voice": "us_male"
+    },
+    {
+      "id": "w_3",
+      "text": "Ultimately, it comes down to soaking in the local daily rhythm.",
+      "voice": "us_female"
+    },
+    {
+      "id": "dlg_0",
+      "text": "My legs are totally dead after that ridge hike, but all things considered, getting up at five for the sunrise was well worth the effort.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_1",
+      "text": "Right? Zero tour buses up there—completely off the beaten path. Speaking of which, did you get any good shots with that 35-millimeter lens?",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_2",
+      "text": "A couple, yeah! Actually, come to think of it, waiting an hour for the mist to clear kind of felt like watching a slow-burn movie unfold.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_3",
+      "text": "Oh, that reminds me! Someone at breakfast mentioned a Japanese film with unreal cinematography—I think I'm gonna go in blind tonight.",
+      "voice": "us_male"
+    },
+    {
+      "id": "dlg_4",
+      "text": "Count me in—that sounds right up my alley. Honestly, staying five days in this valley instead of ticking boxes across Switzerland really hit close to home for how I want to live.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "dlg_5",
+      "text": "To be fair, there's always a trade-off when you go back to a full-time job—but evenings like this stick with you way longer than any souvenir.",
+      "voice": "us_male"
+    },
+    {
+      "id": "br_0_0",
+      "text": "Yeah, the evening light in Kyoto was unreal—speaking of which, did you bring your film camera on this trip?",
+      "voice": "us_male"
+    },
+    {
+      "id": "br_0_1",
+      "text": "We took a tiny regional train up the valley. Speaking of which, you work in rail transit, right?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "br_1_0",
+      "text": "Come to think of it, my favorite travel photos were all taken when I wasn't rushing.",
+      "voice": "us_male"
+    },
+    {
+      "id": "br_1_1",
+      "text": "Come to think of it, that director's earlier movie was also a slow burn.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "br_2_0",
+      "text": "Oh, that reminds me—I watched a cycling documentary last week that's right up your alley.",
+      "voice": "us_male"
+    },
+    {
+      "id": "br_2_1",
+      "text": "That reminds me, there's a ridge trail twenty minutes from here that's well worth the detour.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "br_3_0",
+      "text": "We got soaked in the rain, but all things considered, it was still an unforgettable ride.",
+      "voice": "us_male"
+    },
+    {
+      "id": "br_3_1",
+      "text": "All things considered, slow travel fits my personality way better than chasing landmarks.",
+      "voice": "uk_female"
+    },
+    {
+      "id": "sh_0",
+      "text": "Speaking of which, did you get any good shots when the light finally broke through?",
+      "voice": "us_male"
+    },
+    {
+      "id": "sh_1",
+      "text": "Come to think of it, my best travel memories happened when I wasn't ticking boxes.",
+      "voice": "us_female"
+    },
+    {
+      "id": "sh_2",
+      "text": "All things considered, slowing down to soak in one place was well worth the trade-off.",
+      "voice": "us_male"
+    },
+    {
+      "id": "boss_p_0",
+      "text": "Hey, welcome back from your ride! You look windswept—was that mountain pass as brutal as everyone says?",
+      "voice": "us_male"
+    },
+    {
+      "id": "boss_m_0",
+      "text": "Haha, yeah, the last three kilometers nearly wiped me out! But all things considered, getting off the beaten path with zero traffic was well worth the effort.",
+      "voice": "us_male"
+    },
+    {
+      "id": "boss_p_1",
+      "text": "Love that! And you actually carried a camera up there? What kind of scenes catch your eye when you're traveling?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "boss_m_1",
+      "text": "Mostly quiet street moments and late afternoon light—I like stopping to soak in the mood rather than snapping and running. Come to think of it, that's probably why I care so much about cinematography in films too.",
+      "voice": "us_male"
+    },
+    {
+      "id": "boss_p_2",
+      "text": "Oh really? A film buff! Give me one movie recommendation for tonight—just don't spoil the plot!",
+      "voice": "uk_female"
+    },
+    {
+      "id": "boss_m_2",
+      "text": "Okay, without giving too much away, watch a quiet indie road film if you're in the mood for a slow burn. Don't even read the summary—just go in blind.",
+      "voice": "us_male"
+    },
+    {
+      "id": "boss_p_3",
+      "text": "Sounds right up my alley! Wait—earlier you mentioned you're an embedded software engineer for rail transit, right? That sounds super intense compared to slow travel!",
+      "voice": "us_male"
+    },
+    {
+      "id": "boss_m_3",
+      "text": "Ha, to be fair, rail safety software is super strict—every design choice is a trade-off between reliability and speed. Speaking of which, riding regional trains slowly on vacation is actually how I decompress!",
+      "voice": "us_male"
+    },
+    {
+      "id": "boss_p_4",
+      "text": "That makes total sense! Do you ever feel pressured to cram ten countries into one trip when you finally take time off?",
+      "voice": "us_male"
+    },
+    {
+      "id": "boss_m_4",
+      "text": "I used to, yeah. On the flip side, rushing around just feels like ticking boxes and barely scratching the surface. For me, it comes down to actually having unhurried conversations like this one.",
+      "voice": "us_male"
+    },
+    {
+      "id": "boss_p_5",
+      "text": "Cheers to that! If you could spend a whole year exploring the world, what's the one thing you hope you'd bring back?",
+      "voice": "uk_female"
+    },
+    {
+      "id": "boss_m_5",
+      "text": "Come to think of it, not a huge list of famous landmarks—just friendships and local perspectives that really hit close to home and stick with me for the rest of my life.",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_0",
+      "text": "speaking of which. Speaking of which, did you catch that train film last night?",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_1",
+      "text": "come to think of it. Come to think of it, my best trips had almost zero rigid plans.",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_2",
+      "text": "that reminds me. That reminds me—there's a coastal cycling route you'd love.",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_3",
+      "text": "all things considered. All things considered, slowing down was the smartest call we made.",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_4",
+      "text": "go in completely blind. I went in completely blind and got totally blown away.",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_5",
+      "text": "a slow burn. Give it twenty minutes—it's a slow burn, not an action flick.",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_6",
+      "text": "stick with someone. That quiet conversation on the night train really stuck with me.",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_7",
+      "text": "without giving too much away. Without giving too much away, the final scene flips the whole story.",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_8",
+      "text": "lose steam. The premise started strong, then kinda lost steam halfway through.",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_9",
+      "text": "to be fair. To be fair, fast trips make sense when you only have five days off.",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_10",
+      "text": "on the flip side. On the flip side, moving every night leaves you totally drained.",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_11",
+      "text": "a trade-off. Every engineering architecture comes with a clear trade-off.",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_12",
+      "text": "it comes down to.... At the end of the day, it comes down to depth over speed.",
+      "voice": "us_male"
+    },
+    {
+      "id": "md_13",
+      "text": "off the beaten path. Taking a bike gets you off the beaten path in ten minutes.",
+      "voice": "us_male"
+    }
+  ]
+}

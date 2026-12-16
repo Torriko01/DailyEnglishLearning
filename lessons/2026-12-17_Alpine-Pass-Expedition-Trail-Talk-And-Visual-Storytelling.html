@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-17 · Alpine Pass Expedition: Trail Talk, Weather Calls &amp; Visual Storytelling</title>
+  <link rel="stylesheet" href="../assets/lesson-core.css" />
+  <style>
+    /* Expedition Telemetry HUD */
+    .hud-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: center; box-shadow: var(--shadow); }
+    .hud-stat { background: var(--surface-2); border-radius: 10px; padding: 9px 12px; }
+    .hud-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .hud-val { font-size: 1.15rem; font-weight: 750; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .hearts { color: var(--red); letter-spacing: 2px; }
+
+    /* Three.js Alpine Terrain & Light Lab Overrides */
+    .three-viewport { height: 360px; background: linear-gradient(180deg, #1e1b4b 0%, #c2410c 60%, #fdba74 100%); transition: background 0.45s ease; user-select: none; }
+    .three-hud { position: absolute; top: 10px; left: 10px; z-index: 5; background: rgba(9, 14, 22, 0.78); color: #e2ecf8; border: 1px solid rgba(148, 163, 184, 0.35); padding: 4px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; pointer-events: none; backdrop-filter: blur(4px); }
+    .viewfinder-grid { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; }
+    .viewfinder-grid.on { opacity: 1; }
+    .vf-line { position: absolute; background: rgba(255, 255, 255, 0.32); }
+    .vf-v1 { left: 33.33%; top: 0; bottom: 0; width: 1px; }
+    .vf-v2 { left: 66.66%; top: 0; bottom: 0; width: 1px; }
+    .vf-h1 { top: 33.33%; left: 0; right: 0; height: 1px; }
+    .vf-h2 { top: 66.66%; left: 0; right: 0; height: 1px; }
+    .vf-reticle { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 1px solid rgba(251, 191, 36, 0.65); border-radius: 4px; }
+    .three-pins { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+    .three-pin { position: absolute; transform: translate(-50%, -100%); background: rgba(11, 17, 26, 0.84); color: #f1f5f9; border: 1px solid rgba(92, 184, 255, 0.55); padding: 2px 8px; border-radius: 999px; font-size: 0.71rem; font-weight: 650; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,0.35); backdrop-filter: blur(4px); }
+    .three-pin.warm { border-color: rgba(251, 191, 36, 0.85); color: #fde68a; }
+    .three-pin.mist { border-color: rgba(148, 163, 184, 0.8); color: #e2e8f0; }
+    .light-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 10px; }
+    .light-spec-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 0.75rem; line-height: 1.3; }
+    .light-spec-pill strong { display: block; color: var(--muted); font-size: 0.68rem; text-transform: uppercase; }
+
+    /* Gamified Arena, Boss Shield & Scoreboard */
+    .arena-box { background: linear-gradient(145deg, var(--surface-2), var(--surface-3)); border: 1px solid var(--purple); border-radius: 14px; padding: 18px; margin-top: 18px; }
+    .shield-bar-wrap { height: 12px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin: 8px 0 12px; border: 1px solid var(--border); }
+    .shield-bar-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--amber)); transition: width 0.3s ease; }
+    .scoreboard { background: linear-gradient(145deg, rgba(92,184,255,0.12), rgba(74,222,128,0.1)); border: 1px solid var(--accent); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="../index.html">&larr; Dashboard</a>
+        <span class="badge">Day 6 &middot; 2026-12-17</span>
+        <span class="badge purple">Experimental Quest Mode</span>
+        <span class="badge green">3D Terrain &amp; Light Lab</span>
+      </div>
+      <div class="topbar-controls">
+        <div class="session-timer" title="40 min Active Expedition + 20 min Basecamp Debrief">
+          <span id="sessionPhaseLabel">40m Climb</span>
+          <strong id="sessionClock">40:00</strong>
+          <button class="btn" id="sessionToggleBtn" type="button" style="padding:3px 8px; font-size:0.78rem;">Start</button>
+        </div>
+        <button id="unlockAllBtn" class="btn" type="button" title="Toggle between sequential checkpoint quest and free review">Unlock All</button>
+        <select id="accentSelect" class="select" aria-label="Preferred Accent">
+          <option value="en-US">Accent: US (Primary)</option>
+          <option value="en-GB">Accent: UK (Mix)</option>
+        </select>
+        <select id="speedSelect" class="select" aria-label="Speech Speed">
+          <option value="0.82">Speed: 0.8x</option>
+          <option value="1.0" selected>Speed: 1.0x</option>
+          <option value="1.15">Speed: 1.15x</option>
+        </select>
+        <button id="themeBtn" class="btn" type="button">Light</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-meta">
+        <span>Thu &middot; Outdoors, Cycling &amp; Visual Storytelling</span>
+        <span>&middot;</span>
+        <span>Audio: Local Kokoro-82M Studio Neural</span>
+        <span>&middot;</span>
+        <span>Goal: Climb from 1,200m Basecamp to 2,840m Summit Pass &amp; beat your Personal Best</span>
+      </div>
+      <h1>Alpine Pass Expedition: Trail Talk, Weather Calls &amp; Visual Storytelling</h1>
+      <p>Experimental Quest Format: Every stage is a mountain checkpoint. Speak cleanly under realistic time pressure, keep your <strong>Combo Streak</strong> alive, guard your <strong>Stamina Hearts</strong>, and break the Summit Boss Shield with live spoken chunks!</p>
+    </section>
+
+    <!-- EXPEDITION TELEMETRY HUD -->
+    <section class="hud-bar" aria-label="Expedition Telemetry">
+      <div class="hud-stat">
+        <div class="hud-label">Elevation</div>
+        <div class="hud-val" id="hudElevation" style="color:var(--accent);">1,200 m</div>
+      </div>
+      <div class="hud-stat">
+        <div class="hud-label">Expedition XP</div>
+        <div class="hud-val" id="hudXp">0 XP</div>
+      </div>
+      <div class="hud-stat">
+        <div class="hud-label">Streak Combo</div>
+        <div class="hud-val" id="hudCombo" style="color:var(--amber);">x1 (0 streak)</div>
+      </div>
+      <div class="hud-stat">
+        <div class="hud-label">Stamina Hearts</div>
+        <div class="hud-val hearts" id="hudHearts">&#9829;&#9829;&#9829;</div>
+      </div>
+      <div class="hud-stat">
+        <div class="hud-label">Personal Best / Rank</div>
+        <div class="hud-val" id="hudPb">0 XP &middot; Rank B</div>
+      </div>
+    </section>
+
+    <nav class="module-nav" id="moduleNav" aria-label="Expedition Checkpoints">
+      <button class="nav-tab active" data-tab="m1" type="button">
+        <span class="tab-num">1,200m &middot; Stage 1</span>
+        <span class="tab-name">Basecamp Gatekeeper</span>
+      </button>
+      <button class="nav-tab" data-tab="m2" type="button">
+        <span class="tab-num">1,650m &middot; Stage 2</span>
+        <span class="tab-name">Fog-of-War Intel</span>
+      </button>
+      <button class="nav-tab" data-tab="m3" type="button">
+        <span class="tab-num">2,100m &middot; Stage 3</span>
+        <span class="tab-name">3D Lab &amp; Buster</span>
+      </button>
+      <button class="nav-tab" data-tab="m4" type="button">
+        <span class="tab-num">2,550m &middot; Stage 4</span>
+        <span class="tab-name">Golden Hour Sync</span>
+      </button>
+      <button class="nav-tab" data-tab="m5" type="button">
+        <span class="tab-num">2,840m &middot; Stage 5</span>
+        <span class="tab-name">Summit Boss Fight</span>
+      </button>
+      <button class="nav-tab" data-tab="m6" type="button">
+        <span class="tab-num">Part B &middot; 20 min</span>
+        <span class="tab-name">Basecamp Debrief</span>
+      </button>
+    </nav>
+
+    <!-- STAGE 1: BASECAMP GATEKEEPER (DAY 5 SRS DUEL) -->
+    <section class="module-panel active" id="m1">
+      <div class="module-header">
+        <div>
+          <h2>Stage 1 (1,200m): Basecamp Gatekeeper — Timed SRS Duel</h2>
+          <p>4 chunks from Day 5 are guarding the trailhead. Start the optional <strong>12s Gate Timer</strong>, say the English aloud before revealing, then grade honestly. Clearing all 4 unlocks Stage 2 (1,650m)!</p>
+        </div>
+        <span class="badge green">6 minutes</span>
+      </div>
+      <div class="upgrade-grid" id="warmupContainer"></div>
+      <div class="module-footer">
+        <span class="muted" id="s1GateHint">Clear all 4 gates to ascend to 1,650m.</span>
+        <button class="btn primary" id="s1NextBtn" type="button">Ascend to 1,650m &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2: TRAILHEAD INTEL (FOG OF WAR BLIND LISTENING) -->
+    <section class="module-panel" id="m2">
+      <div class="module-header">
+        <div>
+          <h2>Stage 2 (1,650m): Fog-of-War Intel — Blind Mountain-Hut Listening</h2>
+          <p><strong>Scene:</strong> A wooden mountain hut before the big climb. Owen (US bikepacker) and Freya (UK photographer) check the ridge weather. Answer all 3 Intel Questions <strong>before removing the Fog of War</strong> for a <strong>+150 Blind Bonus</strong>!</p>
+        </div>
+        <span class="badge" id="blindBonusBadge">Blind Bonus Armed (+150 XP)</span>
+      </div>
+      <div class="dialogue-controls">
+        <button class="btn primary" id="playDialogueBtn" type="button">&#9654; Play Hut Dialogue (US + UK)</button>
+        <button class="btn" id="stopAudioBtn" type="button">&#9632; Stop Audio</button>
+        <button class="btn" id="toggleTranscriptBtn" type="button">Dispel Fog (Reveal Transcript)</button>
+        <span class="muted">Click any single line to peek at only one missed phrase.</span>
+      </div>
+      <div id="dialogueContainer"></div>
+      <div class="quiz-block">
+        <h3 style="font-size:1rem; margin-bottom:10px;">Trail Intel Check (Wrong guess costs 1 Heart ♥)</h3>
+        <div id="quizContainer"></div>
+      </div>
+      <div class="module-footer">
+        <button class="btn" data-goto="m1" type="button">&larr; Basecamp</button>
+        <button class="btn primary" id="s2NextBtn" type="button">Ascend to 2,100m Mist Ridge &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3: MIST RIDGE FORGE (3D TERRAIN & LIGHT LAB + CHUNKS + CHINGLISH BUSTER) -->
+    <section class="module-panel" id="m3">
+      <div class="module-header">
+        <div>
+          <h2>Stage 3 (2,100m): Mist Ridge Forge — 3D Lighting Lab &amp; Chinglish Buster</h2>
+          <p>First explore the <strong>3D Alpine Pass &amp; Light Lab</strong> to anchor outdoor/photo chunks visually, then test your speed in the <strong>5-Round Chinglish Buster Arena</strong> to unlock 2,550m!</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="btn" id="recallToggleBtn" type="button">Active Recall Mode: OFF</button>
+          <span class="badge">8 minutes</span>
+        </div>
+      </div>
+
+      <!-- 3D Alpine Terrain & Light Switcher -->
+      <div class="three-shell">
+        <div class="three-viewport" id="threeContainer">
+          <div class="three-hud" id="threeHud">SUN 14° SIDE-LIGHT &middot; LONG WARM SHADOWS &middot; GOLDEN GLOW</div>
+          <div class="viewfinder-grid on" id="viewfinderGrid" aria-hidden="true">
+            <div class="vf-line vf-v1"></div>
+            <div class="vf-line vf-v2"></div>
+            <div class="vf-line vf-h1"></div>
+            <div class="vf-line vf-h2"></div>
+            <div class="vf-reticle"></div>
+          </div>
+          <div class="three-pins" id="threePins"></div>
+          <div class="three-caption" id="threeStatus">Drag to orbit 3D pass &middot; Yellow beacon shows your climb progress</div>
+        </div>
+        <div class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="card-row" style="margin-bottom:8px;">
+              <strong>3D Light &amp; Weather Switcher</strong>
+              <button class="btn active" id="vfToggleBtn" type="button" style="padding:3px 9px; font-size:0.75rem;">Rule of Thirds: ON</button>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;" id="lightBtns"></div>
+            <div class="light-specs" id="lightSpecs"></div>
+            <div id="lightCues" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;"></div>
+            <div class="native-box" id="lightCopy" style="margin:6px 0 10px;"></div>
+          </div>
+          <button class="btn primary" id="speakLightBtn" type="button">&#128266; Hear Scene Description</button>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.05rem; margin-bottom:10px;">10 Alpine &amp; Visual Storytelling Chunks</h3>
+      <div class="chunk-grid" id="chunkGrid"></div>
+
+      <!-- 5-Round Rapid Chinglish Buster Arena -->
+      <div class="arena-box" id="busterArena"></div>
+
+      <div class="module-footer">
+        <button class="btn" data-goto="m2" type="button">&larr; Trailhead Intel</button>
+        <button class="btn primary" id="s3NextBtn" type="button">Ascend to 2,550m Overlook &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4: GOLDEN HOUR OVERLOOK (PROSODY SYNC) -->
+    <section class="module-panel" id="m4">
+      <div class="module-header">
+        <div>
+          <h2>Stage 4 (2,550m): Golden Hour Overlook — Prosody Sync</h2>
+          <p>Shadow these 4 sentences, record yourself to compare against the neural model, and click <strong>Sync Logged (+60 XP)</strong>. Logging at least 2 unlocks the 2,840m Summit Boss!</p>
+        </div>
+        <span class="badge" id="syncProgressBadge">Synced: 0 / 4</span>
+      </div>
+      <div id="micNotice" class="notice" style="display:none;"></div>
+      <div id="shadowingContainer"></div>
+      <div class="module-footer">
+        <button class="btn" data-goto="m3" type="button">&larr; Mist Ridge</button>
+        <button class="btn primary" id="s4NextBtn" type="button">Challenge 2,840m Summit Boss &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 5: SUMMIT PASS BOSS FIGHT (SHIELD ROLEPLAY + IELTS MONOLOGUE) -->
+    <section class="module-panel" id="m5">
+      <div class="module-header">
+        <div>
+          <h2>Stage 5 (2,840m): Summit Pass Boss Fight &amp; Flag Monologue</h2>
+          <p><strong>Part A:</strong> Meet <strong>Callum (UK)</strong>, a veteran alpine guide &amp; trail photographer at the pass. Break his <strong>100% Boss Shield</strong> across 5 turns by firing target chunks aloud! Landing 2+ chunks in one turn triggers a <strong>CRITICAL HIT</strong>.</p>
+        </div>
+        <span class="badge red" id="bossShieldBadge">Boss Shield: 100%</span>
+      </div>
+
+      <div class="shield-bar-wrap"><div class="shield-bar-fill" id="bossShieldFill" style="width:100%;"></div></div>
+
+      <div class="tier-bar" role="group" aria-label="Boss Difficulty">
+        <button class="btn active" data-tier="2" type="button">Trail Pace (Cues + 15s)</button>
+        <button class="btn" data-tier="3" type="button">Summit Hardcore (Blind 10s + Mic)</button>
+      </div>
+
+      <div class="rp-stage" id="roleplayStage"></div>
+
+      <!-- Part B: IELTS Monologue (Plant the Summit Flag) -->
+      <div style="border-top:1px solid var(--border); padding-top:20px; margin-top:22px;">
+        <h3 style="font-size:1.12rem; margin-bottom:8px;">Part B: Plant the Summit Flag — 2-Min IELTS Adventure Story</h3>
+        <div class="cue-card">
+          <div class="card-row" style="margin-bottom:6px;">
+            <strong>Part 2 Cue Card</strong>
+            <span class="badge green">2-Min Monologue (+200 XP)</span>
+          </div>
+          <p style="font-size:1rem; font-weight:600;">Describe a memorable outdoor adventure (a hike, bike ride, or photo walk) where nature or weather surprised you.</p>
+          <ul>
+            <li>Where you went and what made the climb tough (<em>steep switchbacks, pace yourself</em>)</li>
+            <li>How conditions shifted (<em>fog rolled in, play it by ear</em>)</li>
+            <li>What visual moment made you stop and <em>frame the shot</em> (<em>catch the golden hour</em>)</li>
+            <li>How you felt when you finally <em>made it to the top</em></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-row">
+            <div>
+              <div class="muted" id="ieltsPhaseLabel">Ready &middot; 1-Min Prep or 2-Min Summit Recording</div>
+              <div class="big-timer" id="ieltsClock">01:00</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn" id="startPrepBtn" type="button">Start 1-Min Prep</button>
+              <button class="btn primary" id="startSpeakBtn" type="button">Start 2-Min Speak + Record</button>
+              <button class="btn" id="stopIeltsBtn" type="button">Stop</button>
+            </div>
+          </div>
+          <div class="arc-grid">
+            <div class="arc-step" data-arc="0"><strong>0:00&ndash;0:25 &middot; Climb</strong><br />Route, <em>steep switchbacks</em>, pacing.</div>
+            <div class="arc-step" data-arc="1"><strong>0:25&ndash;0:60 &middot; Twist</strong><br /><em>The weather turned</em> &amp; you had to <em>play it by ear</em>.</div>
+            <div class="arc-step" data-arc="2"><strong>1:00&ndash;1:35 &middot; Frame</strong><br /><em>Catch the golden hour</em>, <em>frame the shot</em>.</div>
+            <div class="arc-step" data-arc="3"><strong>1:35&ndash;2:00 &middot; Summit</strong><br /><em>Dead tired, yet totally exhilarated</em>.</div>
+          </div>
+          <textarea id="prepNotes" class="textarea" placeholder="Keywords only (e.g. steep switchbacks / fog rolled in / played it by ear / golden hour ridge / dead tired yet exhilarated)..."></textarea>
+          <div id="ieltsPlaybackWrap" style="margin-top:10px; display:none;">
+            <div class="muted" style="margin-bottom:4px;">Your Summit Recording:</div>
+            <audio id="ieltsAudio" controls></audio>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:8px;">Part 3 Summit Follow-Up Questions (60s each)</h3>
+          <div class="card" style="background:var(--surface); margin-bottom:10px;">
+            <p><strong>Q1:</strong> Why do challenging outdoor experiences often bring strangers closer together than comfortable city tours?</p>
+            <p class="muted" style="margin-top:4px;"><strong>Scaffold:</strong> Shared hardship <em>breaks the ice</em> &rarr; when <em>the weather turns</em>, you rely on each other &rarr; <em>making it to the top</em> together sticks for life.</p>
+            <button class="btn" style="margin-top:8px;" onclick="speakText('Why do challenging outdoor experiences often bring strangers closer together than comfortable city tours?')" type="button">&#128266; Listen to Examiner</button>
+          </div>
+          <div class="card" style="background:var(--surface); margin-bottom:0;">
+            <p><strong>Q2:</strong> Does carrying a camera on a hike help you notice more beauty, or distract you from living in the moment?</p>
+            <p class="muted" style="margin-top:4px;"><strong>Scaffold:</strong> Classic <em>trade-off</em> &rarr; hunting to <em>frame the shot</em> sharpens your eye, <em>on the flip side</em> chasing photos makes you forget to <em>soak in</em> the wind.</p>
+            <button class="btn" style="margin-top:8px;" onclick="speakText('Does carrying a camera on a hike help you notice more beauty, or distract you from living in the moment?')" type="button">&#128266; Listen to Examiner</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1rem;">IELTS 4-Pillar Self-Audit</h3>
+          <div class="checklist" id="auditChecklist"></div>
+        </div>
+      </div>
+
+      <!-- EXPEDITION SCOREBOARD -->
+      <div class="scoreboard" id="scoreboardBox"></div>
+
+      <div class="module-footer">
+        <button class="btn" data-goto="m4" type="button">&larr; Overlook</button>
+        <button class="btn primary" data-next="m6" type="button">Descend to Basecamp Debrief (20m) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- PART B: 20-MIN BASECAMP DEBRIEF -->
+    <section class="module-panel" id="m6">
+      <div class="module-header">
+        <div>
+          <h2>Part B: 20-Minute Basecamp Debrief &amp; Heart Recovery (20:40&ndash;21:00)</h2>
+          <p>8 min Flashcard Recovery (mastering shaky cards restores lost Hearts ♥!) &rarr; 7 min Expedition Journal &rarr; 5 min Markdown Debrief Export.</p>
+        </div>
+        <span class="badge green">20 minutes</span>
+      </div>
+
+      <div class="card">
+        <div class="card-row" style="margin-bottom:12px;">
+          <div>
+            <h3 style="font-size:1rem;">1. Recovery &amp; Mastery Flashcard Sprint (Min 40&ndash;48)</h3>
+            <p class="muted">Say the full expression aloud before flipping. Every "Mastered" restores +1 Heart (up to 3) if you lost any!</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn active" id="fcFilterAll" type="button">All (10)</button>
+            <button class="btn" id="fcFilterFocus" type="button">Shaky / Bookmarked Only</button>
+          </div>
+        </div>
+        <div class="flashcard-box" id="flashcardBox"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem; margin-bottom:4px;">2. Expedition Output Journal (Min 48&ndash;55)</h3>
+        <p class="muted" style="margin-bottom:12px;">Connect tonight's chunks directly to your own cycling, hiking, and photography memories.</p>
+        <div style="display:grid; gap:12px;">
+          <div>
+            <label class="muted" for="j1">1) A tough climb or long bike ride you pushed through (use <code>steep switchbacks</code>, <code>pace yourself</code>, or <code>hit a wall</code>):</label>
+            <textarea id="j1" class="textarea" placeholder="Write your own sentence here..."></textarea>
+          </div>
+          <div>
+            <label class="muted" for="j2">2) How light and composition made a photo special (use <code>catch the golden hour</code>, <code>frame the shot</code>, or <code>draw the eye</code>):</label>
+            <textarea id="j2" class="textarea" placeholder="Write your own sentence here..."></textarea>
+          </div>
+          <div>
+            <label class="muted" for="j3">3) A sudden weather shift where you adapted plans and loved the outcome (use <code>fog rolled in</code>, <code>play it by ear</code>, or <code>exhilarated</code>):</label>
+            <textarea id="j3" class="textarea" placeholder="Write your own sentence here..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-row" style="margin-bottom:10px;">
+          <div>
+            <h3 style="font-size:1rem;">3. Export Expedition Debrief Note (Min 55&ndash;60)</h3>
+            <p class="muted">Includes your Rank, XP, Personal Best, mastered chunks, and 3 sentences.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn primary" id="copyMdBtn" type="button">Copy Markdown</button>
+            <button class="btn" id="downloadMdBtn" type="button">Download .md</button>
+          </div>
+        </div>
+        <pre id="mdPreview" style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px; font-size:0.8rem; overflow-x:auto; white-space:pre-wrap; color:var(--muted);"></pre>
+      </div>
+
+      <div class="module-footer">
+        <button class="btn" data-goto="m5" type="button">&larr; Back to Summit</button>
+        <a class="btn primary" href="../index.html" style="text-decoration:none;">Return to Dashboard &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/three.min.js" onerror="window.__THREE_OFFLINE=true"></script>
+  <script src="audio/2026-12-17/manifest.js" onerror="window.LESSON_AUDIO_MANIFEST=window.LESSON_AUDIO_MANIFEST||{}"></script>
+  <script src="../assets/audio-engine.js"></script>
+  <script src="../assets/lesson-core.js"></script>
+  <script>
+    const LESSON_DATE = "2026-12-17";
+    const STORAGE_KEY = "oral_english_" + LESSON_DATE;
+    // 4 Due SRS Chunks from Day 5 (2026-12-16) transferred into trail & mountain hut life
+    const WARMUPS = [
+      {
+        id: "srs1",
+        zh: "[Day 5 SRS] 在暴风雪山屋里，给大家分热茶是最快打破僵局的方式。",
+        chinglish: "Sharing hot tea in the mountain hut can make everyone talk easily.",
+        native: "Passing around hot tea in a stormy mountain hut is the fastest way to break the ice.",
+        note: "Day 5's 'break the ice' fits effortlessly into alpine huts and trail shelters."
+      },
+      {
+        id: "srs2",
+        zh: "[Day 5 SRS] 哎，你是怎么想到骑车翻越这座高海拔哑口的？",
+        chinglish: "Why did you come to ride a bike over this high mountain pass?",
+        native: "Hey, what brought you out here to bike over this high alpine pass?",
+        note: "'What brought you...' always sounds warm, curious, and natural."
+      },
+      {
+        id: "srs3",
+        zh: "[Day 5 SRS] 我完全懂你的感受——连续爬坡三小时后腿真的像灌了铅。",
+        chinglish: "I understand your feeling, after three hours climbing my legs are very heavy.",
+        native: "Oh, I feel you on that—after three hours of climbing, my legs are completely toast too.",
+        note: "Combines Day 5 empathy ('I feel you on that') with today's vivid trail slang ('toast')."
+      },
+      {
+        id: "srs4",
+        zh: "[Day 5 SRS] 在山顶等日出机位时，我发现那位摄影师跟我的审美完全在一个频道上。",
+        chinglish: "Waiting for sunrise on the peak, that photographer thinks the same way as me.",
+        native: "Waiting for sunrise on the ridge, I realized that photographer and I were totally on the same wavelength.",
+        note: "Day 5's 'be on the same wavelength' describes instant creative chemistry."
+      }
+    ];
+
+    const DIALOGUE = [
+      {
+        speaker: "Owen",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "Morning! Rough climb getting up to this hut—those steep switchbacks nearly wiped me out.",
+        html: "Morning! Rough climb getting up to this hut—those <mark>steep switchbacks</mark> nearly wiped me out."
+      },
+      {
+        speaker: "Freya",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "Tell me about it! My legs are toast already, and we still have seven hundred meters left to push through.",
+        html: "Tell me about it! My <mark>legs are toast</mark> already, and we still have seven hundred meters left to <mark>push through</mark>."
+      },
+      {
+        speaker: "Owen",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "Haha, good reminder to pace yourself before the ridge. Have you checked the afternoon forecast?",
+        html: "Haha, good reminder to <mark>pace yourself</mark> before the ridge. Have you checked the afternoon forecast?"
+      },
+      {
+        speaker: "Freya",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "Yeah—apparently the weather might turn around three, and fog could roll in fast. I guess we'll just play it by ear near the saddle.",
+        html: "Yeah—apparently <mark>the weather might turn</mark> around three, and <mark>fog could roll in</mark> fast. I guess we'll just <mark>play it by ear</mark> near the saddle."
+      },
+      {
+        speaker: "Owen",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "Smart call. I mostly want to make it to the top in time to catch the golden hour—if the clouds part, the valley view is gonna take our breath away.",
+        html: "Smart call. I mostly want to <mark>make it to the top</mark> in time to <mark>catch the golden hour</mark>—if the clouds part, the valley view is gonna <mark>take our breath away</mark>."
+      },
+      {
+        speaker: "Freya",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "Right? With that winding river below to draw the eye, you barely have to work hard to frame the shot.",
+        html: "Right? With that winding river below to <mark>draw the eye</mark>, you barely have to work hard to <mark>frame the shot</mark>."
+      },
+      {
+        speaker: "Owen",
+        gender: "male",
+        accent: "en-US",
+        voice: "us_male",
+        text: "True! Yesterday I hit a wall two miles from camp, yet watching sunset light hit the granite left me dead tired, yet totally exhilarated.",
+        html: "True! Yesterday I <mark>hit a wall</mark> two miles from camp, yet watching sunset light hit the granite left me <mark>dead tired, yet totally exhilarated</mark>."
+      },
+      {
+        speaker: "Freya",
+        gender: "female",
+        accent: "en-GB",
+        voice: "uk_female",
+        text: "That's the magic of alpine climbs. Let's refill our flasks and roll out before the mist thickens!",
+        html: "That's the magic of alpine climbs. Let's refill our flasks and roll out before the mist thickens!"
+      }
+    ];
+
+    const QUIZ = [
+      {
+        q: "1. Why did Owen remind Freya to pace herself?",
+        opts: [
+          "He wanted to ride ahead alone.",
+          "Because she mentioned her legs already felt exhausted with 700 meters of climbing left.",
+          "Because the mountain hut was closing soon."
+        ],
+        ans: 1,
+        exp: "Owen heard her say her legs were already toast with 700m left, so he reminded her to pace herself."
+      },
+      {
+        q: "2. How does Freya plan to handle the uncertain afternoon weather?",
+        opts: [
+          "She plans to turn back immediately.",
+          "She expects the weather to stay sunny all day.",
+          "She says they will play it by ear near the saddle in case fog rolls in."
+        ],
+        ans: 2,
+        exp: "Freya says: 'the weather might turn around three, and fog could roll in fast. I guess we'll just play it by ear near the saddle.'"
+      },
+      {
+        q: "3. What happened to Owen yesterday two miles before camp?",
+        opts: [
+          "He hit a wall physically, yet felt deeply exhilarated by the sunset light.",
+          "He lost his camera lens in the river.",
+          "He skipped the climb and took a bus."
+        ],
+        ans: 0,
+        exp: "Owen says he 'hit a wall two miles from camp' yet ended up 'dead tired, yet totally exhilarated'."
+      }
+    ];
+
+    const CHUNKS = [
+      {
+        id: "c1",
+        phrase: "steep switchbacks / grueling climb",
+        zh: "陡峭的发卡弯山路 / 极其磨人的爬坡",
+        register: "Outdoors & Cycling",
+        textbook: "the mountain road turns many times and goes up hard",
+        nuance: "Instantly puts cyclists and hikers in the scene—way more vivid than 'a very difficult uphill road'.",
+        examples: [
+          "The last three kilometers are nonstop steep switchbacks with zero shade.",
+          "It was a grueling climb, though the tailwind at the pass helped."
+        ]
+      },
+      {
+        id: "c2",
+        phrase: "pace yourself",
+        zh: "控制节奏、分配好体力（别一开始冲太猛）",
+        register: "Universal",
+        textbook: "control your speed so you don't get tired early",
+        nuance: "Works for hikes, marathons, long work weeks, and even learning English!",
+        examples: [
+          "At three thousand meters, you really have to pace yourself from mile one.",
+          "Pace yourself on the early gravel—the final ridge is the steepest part."
+        ]
+      },
+      {
+        id: "c3",
+        phrase: "hit a wall / my legs are toast",
+        zh: "撞墙了（体力耗尽）/ 双腿彻底废了",
+        register: "Casual / Expressive",
+        textbook: "I suddenly have no energy and my legs hurt",
+        nuance: "Colorful, relatable endurance idioms every runner, cyclist, and hiker uses.",
+        examples: [
+          "I forgot to eat enough snacks and hit a wall halfway up the pass.",
+          "After eighteen kilometers of downhill stairs, my legs are completely toast."
+        ]
+      },
+      {
+        id: "c4",
+        phrase: "the weather turned / fog rolled in",
+        zh: "天气突然变脸 / 浓雾涌了上来",
+        register: "Storytelling",
+        textbook: "the weather became bad and there was fog",
+        nuance: "'Roll in' gives weather cinematic movement—like a wave sweeping across a ridge.",
+        examples: [
+          "It was crystal clear at noon, then out of nowhere the weather turned and fog rolled in.",
+          "Thick mist rolled in just ten minutes after we packed up our tripods."
+        ]
+      },
+      {
+        id: "c5",
+        phrase: "play it by ear",
+        zh: "见机行事、视情况随机应变",
+        register: "Conversational",
+        textbook: "decide later according to what happens",
+        nuance: "Essential flexible-planning phrase for unpredictable weather, slow travel, and group plans.",
+        examples: [
+          "If the wind dies down by four, we'll push for the summit—otherwise let's play it by ear.",
+          "I didn't book hotels past Friday so we can just play it by ear."
+        ]
+      },
+      {
+        id: "c6",
+        phrase: "catch the golden hour",
+        zh: "赶上黄金时刻（日出/日落前后的柔和暖光）",
+        register: "Photography & Travel",
+        textbook: "arrive when the sunset light is yellow and nice",
+        nuance: "Every photographer's favorite phrase—sounds natural even to non-photographers.",
+        examples: [
+          "We hurried down the west ridge just to catch the golden hour over the lake.",
+          "Everything looks three times more alive when you catch the golden hour."
+        ]
+      },
+      {
+        id: "c7",
+        phrase: "frame the shot / draw the eye",
+        zh: "构图取景 / 引导视线（视觉焦点）",
+        register: "Photography & Visual",
+        textbook: "put the camera nicely so people look at the center",
+        nuance: "Lets you describe *why* a photo or landscape works visually instead of just saying 'very pretty'.",
+        examples: [
+          "I waited for a cyclist in a red jacket to ride past so I could frame the shot cleanly.",
+          "The curved stone bridge naturally draws the eye straight toward the snow peaks."
+        ]
+      },
+      {
+        id: "c8",
+        phrase: "take your breath away",
+        zh: "美得令人窒息、震撼人心",
+        register: "Warm / Vivid",
+        textbook: "it is extremely beautiful and shocking",
+        nuance: "Classic, heartfelt phrase when a mountain vista or sudden light shift leaves you speechless.",
+        examples: [
+          "When the clouds finally broke open, the sheer scale of the canyon took my breath away.",
+          "Stepping out onto the pass after four hours in fog literally takes your breath away."
+        ]
+      },
+      {
+        id: "c9",
+        phrase: "make it to the top / push through",
+        zh: "成功登顶 / 咬牙顶过去、坚持挺过",
+        register: "Action / Motivational",
+        textbook: "arrive at the highest point / continue despite hard feeling",
+        nuance: "Clean phrasal verbs for overcoming friction—works for mountain ridges and tough debugging sprints.",
+        examples: [
+          "We weren't sure we'd make it to the top before dark, so we kept our stops short.",
+          "Once you push through that first brutal steep section, the trail levels out nicely."
+        ]
+      },
+      {
+        id: "c10",
+        phrase: "dead tired, yet totally exhilarated",
+        zh: "累到虚脱，但内心极其振奋痛快",
+        register: "Expressive / IELTS C1",
+        textbook: "very tired but also very excited and happy",
+        nuance: "Contrast pair ('dead tired, yet...') delivers emotional punch at the end of an adventure story.",
+        examples: [
+          "Rolling back into town at dusk, we were dead tired, yet totally exhilarated.",
+          "Nothing beats that feeling of being dead tired, yet exhilarated after a huge pass."
+        ]
+      }
+    ];
+
+    const BUST_ROUNDS = [
+      {
+        flat: "My legs have zero energy left after those steep turns.",
+        opts: ["my legs are toast", "play it by ear", "draw the eye"],
+        ans: 0,
+        full: "My legs are toast after those steep switchbacks."
+      },
+      {
+        flat: "Let's decide our route later depending on the clouds.",
+        opts: ["hit a wall", "play it by ear", "frame the shot"],
+        ans: 1,
+        full: "Let's play it by ear depending on how the clouds move."
+      },
+      {
+        flat: "We hurried to arrive when the sunset light is warm and soft.",
+        opts: ["pace ourselves", "catch the golden hour", "fog rolled in"],
+        ans: 1,
+        full: "We hurried up the ridge to catch the golden hour."
+      },
+      {
+        flat: "The winding trail guides people's eyes straight toward the peak.",
+        opts: ["draws the eye", "pushes through", "hits a wall"],
+        ans: 0,
+        full: "The winding trail draws the eye straight toward the peak."
+      },
+      {
+        flat: "Don't sprint at the start—save energy for the final climb.",
+        opts: ["take your breath away", "weather turned", "pace yourself"],
+        ans: 2,
+        full: "Pace yourself early so you have enough left for the final climb."
+      }
+    ];
+
+    const LIGHT_MODES = [
+      {
+        key: "noon",
+        label: "Harsh Noon",
+        hud: "SUN 72° OVERHEAD · SHORT HARD SHADOWS · CLEAR 10km",
+        skyCss: "linear-gradient(180deg, #1d4ed8 0%, #60a5fa 58%, #bae6fd 100%)",
+        sunColor: 0xffffff,
+        sunIntensity: 2.1,
+        sunPos: [1.6, 10.5, 2.2],
+        orbPos: [-0.2, 3.6, -3.1],
+        orbColor: 0xffffff,
+        orbScale: 0.72,
+        orbVisible: true,
+        hemiSky: 0xdbeafe,
+        hemiGround: 0x334155,
+        hemiIntensity: 0.75,
+        fogDensity: 0.004,
+        fogColor: 0x7dd3fc,
+        mistOpacity: 0.0,
+        specs: { sun: "72° Overhead", shadows: "Short & Sharp", visibility: "Clear 10 km" },
+        cues: ["顶光刺眼", "Short Shadows", "Crisp Blue Sky"],
+        dynamicPin: { text: "harsh noon glare", pos: [-0.2, 2.75, -2.6], style: "" },
+        highlightedHtml: "Under harsh noon sun, you have to <strong>pace yourself</strong> up the <strong>steep switchbacks</strong> and wait for shadows to <strong>frame the shot</strong>.",
+        text: "Under harsh noon sun, you have to pace yourself up the steep switchbacks and wait for shadows to frame the shot."
+      },
+      {
+        key: "golden",
+        label: "Golden Hour",
+        hud: "SUN 14° SIDE-LIGHT · LONG WARM SHADOWS · GOLDEN GLOW",
+        skyCss: "linear-gradient(180deg, #1e1b4b 0%, #9a3412 52%, #fdba74 100%)",
+        sunColor: 0xff922b,
+        sunIntensity: 2.75,
+        sunPos: [-9.2, 2.15, 3.0],
+        orbPos: [-5.3, 2.05, -3.1],
+        orbColor: 0xffb703,
+        orbScale: 1.28,
+        orbVisible: true,
+        hemiSky: 0xffa94d,
+        hemiGround: 0x1e1b4b,
+        hemiIntensity: 0.65,
+        fogDensity: 0.016,
+        fogColor: 0x7c2d12,
+        mistOpacity: 0.0,
+        specs: { sun: "14° Side-Light", shadows: "Long & Dramatic", visibility: "Warm Haze" },
+        cues: ["低角度暖侧光", "Long Shadows", "Snow Rim Glow"],
+        dynamicPin: { text: "catch the golden hour", pos: [-4.1, 1.5, -2.0], style: "warm" },
+        highlightedHtml: "When you <strong>catch the golden hour</strong> on the ridge, warm side-light sculpts every crest and <strong>draws the eye</strong> across the pass.",
+        text: "When you catch the golden hour on the ridge, warm side-light sculpts every crest and draws the eye across the pass."
+      },
+      {
+        key: "mist",
+        label: "Rolling Mist",
+        hud: "OVERCAST · DRIFTING MIST · LOW VISIBILITY 35m",
+        skyCss: "linear-gradient(180deg, #475569 0%, #94a3b8 55%, #cbd5e1 100%)",
+        sunColor: 0xcbd5e1,
+        sunIntensity: 0.55,
+        sunPos: [0.5, 6.0, -3.0],
+        orbPos: [0.5, 4.4, -3.6],
+        orbColor: 0xe2e8f0,
+        orbScale: 0.6,
+        orbVisible: false,
+        hemiSky: 0xcbd5e1,
+        hemiGround: 0x475569,
+        hemiIntensity: 0.9,
+        fogDensity: 0.135,
+        fogColor: 0xa8b8c8,
+        mistOpacity: 0.58,
+        specs: { sun: "Diffused Overcast", shadows: "Soft / None", visibility: "Low ~35 m" },
+        cues: ["浓雾涌入", "Low Visibility", "Diffused Light"],
+        dynamicPin: { text: "fog rolled in", pos: [-1.4, 1.85, 0.2], style: "mist" },
+        highlightedHtml: "If <strong>the weather turns</strong> and thick <strong>fog rolls in</strong> fast, you <strong>play it by ear</strong>—stay calm, stay visible, and <strong>push through</strong> safely.",
+        text: "If the weather turns and thick fog rolls in fast, you play it by ear—stay calm, stay visible, and push through safely."
+      }
+    ];
+
+    const EXTRA_CLIPS = LIGHT_MODES.map(m => ({ text: m.text, voice: "us_male" }));
+
+    const SHADOWING = [
+      {
+        id: "s1",
+        plain: "My legs are toast already, and we still have seven hundred meters left to push through.",
+        markup: `My <span class="stress">LEGS</span><span class="link-arc">‿</span>are <span class="stress">TOAST</span> al<span class="stress">READ</span>y<span class="pitch">↗</span>, and we <span class="stress">STILL</span> have <span class="stress">SEV</span>en hundred meters left <span class="reduced">ta</span> <span class="stress">PUSH</span> <span class="stress">THROUGH</span><span class="pitch">↘</span>.`,
+        tip: "Keep 'legs‿are' connected and punch 'TOAST'. Drop 'to' into a light '/tə/' before 'PUSH THROUGH'."
+      },
+      {
+        id: "s2",
+        plain: "Out of nowhere the weather turned, fog rolled in, and we had to play it by ear.",
+        markup: `<span class="stress">OUT</span><span class="link-arc">‿</span>of <span class="stress">NO</span>where the <span class="stress">WEA</span>ther <span class="stress">TURNED</span><span class="pitch">↗</span>, <span class="stress">FOG</span> rolled<span class="link-arc">‿</span><span class="stress">IN</span><span class="pitch">↗</span>, and we had <span class="reduced">ta</span> <span class="stress">PLAY</span><span class="link-arc">‿</span>it by<span class="link-arc">‿</span><span class="stress">EAR</span><span class="pitch">↘</span>.`,
+        tip: "A rising inflection on 'TURNED' and 'IN' builds suspense just like a live campfire story."
+      },
+      {
+        id: "s3",
+        plain: "We hurried to catch the golden hour, and that winding river really drew the eye.",
+        markup: `We <span class="stress">HUR</span>ried <span class="reduced">ta</span> <span class="stress">CATCH</span> the <span class="stress">GOLD</span>en <span class="stress">HOUR</span><span class="pitch">↗</span>, and that <span class="stress">WIND</span>ing <span class="stress">RIV</span>er really <span class="stress">DREW</span> the<span class="link-arc">‿</span><span class="stress">EYE</span><span class="pitch">↘</span>.`,
+        tip: "Notice 'the‿eye' links smoothly with a tiny '/j/' glide ('thee-yai') instead of a choppy glottal stop."
+      },
+      {
+        id: "s4",
+        plain: "Rolling back into town at dusk, we were dead tired, yet totally exhilarated.",
+        markup: `<span class="stress">ROLL</span>ing back<span class="link-arc">‿</span>into <span class="stress">TOWN</span> at <span class="stress">DUSK</span><span class="pitch">↗</span>, we were <span class="stress">DEAD</span> <span class="stress">TIRED</span><span class="pitch">↗</span>, yet <span class="stress">TO</span>tally ex<span class="stress">HIL</span>a<span class="stress">RA</span>ted<span class="pitch">↘</span>.`,
+        tip: "Stress the second syllable of 'ex-HIL-a-rated' clearly, and pause 0.2s after 'DEAD TIRED' for dramatic contrast."
+      }
+    ];
+
+    const ROLEPLAY = [
+      {
+        partnerName: "Callum",
+        partnerGender: "male",
+        partnerAccent: "en-GB",
+        partnerVoice: "uk_male",
+        partner: "You made it! Those last twenty steep switchbacks are brutal—how are your legs holding up?",
+        intent: "Admit you're exhausted but proud to reach the top.",
+        cues: ["steep switchbacks", "my legs are toast", "make it to the top"],
+        model: "Honestly, my legs are completely toast! Those steep switchbacks nearly broke me, so I'm just thrilled to make it to the top."
+      },
+      {
+        partnerName: "Callum",
+        partnerGender: "male",
+        partnerAccent: "en-GB",
+        partnerVoice: "uk_male",
+        partner: "Good on you for pacing yourself! Looks like clouds are building over the west valley—think we'll get any sunset light?",
+        intent: "Talk about the shifting weather and staying flexible.",
+        cues: ["the weather turned / fog rolled in", "play it by ear", "catch the golden hour"],
+        model: "Yeah, I noticed fog rolling in fast down the valley! Let's play it by ear for twenty minutes—maybe it'll clear just enough to catch the golden hour."
+      },
+      {
+        partnerName: "Callum",
+        partnerGender: "male",
+        partnerAccent: "en-GB",
+        partnerVoice: "uk_male",
+        partner: "Wait—look right there! The cloud deck just cracked open over the glacier. Where are you aiming your lens?",
+        intent: "Describe your photography framing and visual focal point.",
+        cues: ["frame the shot", "draw the eye", "take your breath away"],
+        model: "Whoa, that light takes your breath away! I'm dropping low behind that rock ridge to frame the shot so the trail curves up and draws the eye straight toward the peak."
+      },
+      {
+        partnerName: "Callum",
+        partnerGender: "male",
+        partnerAccent: "en-GB",
+        partnerVoice: "uk_male",
+        partner: "Brilliant composition! Was there a moment on the way up where you almost thought about turning back?",
+        intent: "Share a low moment mid-climb and how you overcame it.",
+        cues: ["hit a wall", "pace yourself", "push through"],
+        model: "Definitely around two thousand meters—I hit a wall hard in the wind. I had to slow down, pace myself, and just push through one hairpin turn at a time."
+      },
+      {
+        partnerName: "Callum",
+        partnerGender: "male",
+        partnerAccent: "en-GB",
+        partnerVoice: "uk_male",
+        partner: "Worth every drop of sweat, right? How are you feeling right now before we head down?",
+        intent: "Land a strong, memorable closing summary of your feelings.",
+        cues: ["dead tired, yet totally exhilarated"],
+        model: "A hundred percent worth it! Standing up here watching the valley glow, I'm dead tired, yet totally exhilarated."
+      }
+    ];
+
+    const AUDIT_ITEMS = [
+      { id: "a1", label: "Vivid Detail: Used concrete outdoor/visual chunks (steep switchbacks, fog rolled in, frame the shot) instead of 'very beautiful/tired'." },
+      { id: "a2", label: "Fluency Under Pressure: Responded smoothly in Stage 5 without freezing for more than 3 seconds." },
+      { id: "a3", label: "Story Arc: Built clear tension from tough climb -> weather twist -> golden-hour payoff -> reflection." },
+      { id: "a4", label: "Natural Rhythm: Used rising pitch on suspense clauses and warm emphasis on contrast words." }
+    ];
+
+    // Lesson Bootstrap (Composable LessonCore + Gamified Expedition Engine)
+    LessonCore.initTheme();
+    LessonCore.initSessionTimer();
+    const stopAudio = LessonCore.stopAudio;
+    const mic = LessonCore.createMicController();
+
+    const store = LessonCore.createStore(LESSON_DATE, {
+      xp: 0,
+      streak: 0,
+      hearts: 3,
+      pbXp: 0,
+      unlockedStage: 1,
+      reviewUnlocked: false,
+      doneModules: {},
+      warmupRatings: {},
+      blindBonusClaimed: false,
+      blindDispelled: false,
+      quizSolved: {},
+      busterIdx: 0,
+      busterSolved: {},
+      syncedSentences: {},
+      bookmarks: {},
+      bossShield: 100,
+      bossHitTurns: {},
+      usedTurnChips: {},
+      monologueClaimed: false,
+      fcStatus: {},
+      audit: {},
+      prepNotes: "",
+      journal: { j1: "", j2: "", j3: "" }
+    }, {
+      beforeSave(s) { if (s.xp > (s.pbXp || 0)) s.pbXp = s.xp; }
+    });
+    const state = store.state;
+    function saveState() { store.save(); }
+    store.onSave(() => { renderHud(); });
+    function comboMultiplier() {
+      if (state.streak >= 5) return 3;
+      if (state.streak >= 2) return 2;
+      return 1;
+    }
+
+    function computeRank(xp) {
+      if (xp >= 1400) return "S";
+      if (xp >= 900) return "A";
+      return "B";
+    }
+
+    function awardXp(base, countStreak) {
+      if (countStreak) state.streak = (state.streak || 0) + 1;
+      const gained = base * (countStreak ? comboMultiplier() : 1);
+      state.xp = (state.xp || 0) + gained;
+      saveState();
+      return gained;
+    }
+
+    function loseHeart() {
+      state.streak = 0;
+      state.hearts = Math.max(0, (state.hearts ?? 3) - 1);
+      saveState();
+    }
+
+    function renderHud() {
+      const elevMap = { m1: "1,200 m", m2: "1,650 m", m3: "2,100 m", m4: "2,550 m", m5: "2,840 m", m6: "Debrief" };
+      const activePanel = document.querySelector(".module-panel.active");
+      const activeId = activePanel ? activePanel.id : "m1";
+      document.getElementById("hudElevation").textContent = elevMap[activeId] || "1,200 m";
+      document.getElementById("hudXp").textContent = `${state.xp} XP`;
+      document.getElementById("hudCombo").textContent = `x${comboMultiplier()} (${state.streak} streak)`;
+      const h = Math.max(0, Math.min(3, state.hearts ?? 3));
+      document.getElementById("hudHearts").innerHTML = "&#9829;".repeat(h) + `<span style="opacity:0.25;">${"&#9829;".repeat(3 - h)}</span>`;
+      const rank = computeRank(state.xp);
+      document.getElementById("hudPb").textContent = `${state.pbXp} XP · Rank ${rank}`;
+
+      const unlockBtn = document.getElementById("unlockAllBtn");
+      unlockBtn.classList.toggle("active", Boolean(state.reviewUnlocked));
+      unlockBtn.textContent = state.reviewUnlocked ? "Quest Lock: OFF" : "Unlock All";
+
+      if (threeUpdateClimber) threeUpdateClimber(Math.min(5, state.unlockedStage) - 1);
+    }
+
+
+    // Stage Navigation & Sequential Unlock
+    let threeInited = false;
+    let threeUpdateClimber = null;
+    const STAGE_NUM = { m1: 1, m2: 2, m3: 3, m4: 4, m5: 5, m6: 6 };
+
+    function isStageOpen(tabId) {
+      return Boolean(state.reviewUnlocked) || (STAGE_NUM[tabId] <= (state.unlockedStage || 1));
+    }
+
+    function unlockStage(n) {
+      if (n > (state.unlockedStage || 1)) {
+        state.unlockedStage = n;
+        saveState();
+      }
+      refreshNavLocks();
+    }
+
+    function refreshNavLocks() {
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const id = btn.dataset.tab;
+        btn.classList.toggle("locked", !isStageOpen(id));
+        btn.classList.toggle("done", Boolean(state.doneModules[id]));
+      });
+    }
+
+    function activateTab(tabId) {
+      if (!isStageOpen(tabId)) return;
+      document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabId));
+      document.querySelectorAll(".module-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+      if (tabId === "m3" && !threeInited) { threeInited = true; initThreeMountain(); }
+      if (tabId === "m5") renderScoreboard();
+      if (tabId === "m6") { renderFlashcard(); updateMarkdownPreview(); }
+      renderHud();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-tab").forEach(b => b.addEventListener("click", () => activateTab(b.dataset.tab)));
+    document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => activateTab(b.dataset.goto)));
+    document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => {
+      const cur = b.closest(".module-panel").id;
+      const nxt = b.dataset.next;
+      state.doneModules[cur] = true;
+      unlockStage(STAGE_NUM[nxt]);
+      activateTab(nxt);
+    }));
+
+    document.getElementById("unlockAllBtn").addEventListener("click", () => {
+      state.reviewUnlocked = !state.reviewUnlocked;
+      saveState();
+      refreshNavLocks();
+      renderHud();
+    });
+
+    // STAGE 1: Timed SRS Gatekeeper
+    const gateTimers = {};
+    function renderWarmups() {
+      const c = document.getElementById("warmupContainer"); c.innerHTML = "";
+      let cleared = 0;
+      WARMUPS.forEach((w, idx) => {
+        const rating = state.warmupRatings[w.id] || "";
+        if (rating) cleared++;
+        const card = document.createElement("div"); card.className = "card";
+        card.innerHTML = `
+          <div class="card-row">
+            <span class="badge green">Gate ${idx + 1} / 4</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn" type="button" data-gtimer="${w.id}" style="padding:3px 9px; font-size:0.78rem;">12s Duel</button>
+              ${rating ? `<span class="badge ${rating === 'got' ? 'green' : rating === 'shaky' ? 'amber' : 'red'}">${rating}</span>` : ''}
+            </div>
+          </div>
+          <p class="muted" id="gt_${w.id}" style="margin-top:6px; display:none;"></p>
+          <p style="margin-top:10px; font-weight:600;">${w.zh}</p>
+          <div class="chinglish-box"><strong>Flat:</strong> ${w.chinglish}</div>
+          <button class="btn" type="button" data-reveal="${w.id}">Reveal Native Upgrade</button>
+          <div class="hidden-answer ${rating ? 'revealed' : ''}" id="ans_${w.id}">
+            <div class="native-box"><strong>Native:</strong> ${w.native}<div style="margin-top:8px;"><button class="btn" type="button" data-speak="${w.native.replace(/"/g, '&quot;')}">&#128266; Listen</button></div></div>
+            <p class="muted">${w.note}</p>
+            <div class="rating-row">
+              <button class="btn ${rating === 'got' ? 'active' : ''}" data-rate="${w.id}:got" type="button">Clean Hit (+100 XP)</button>
+              <button class="btn ${rating === 'shaky' ? 'active' : ''}" data-rate="${w.id}:shaky" type="button">Shaky (+40 XP)</button>
+              <button class="btn ${rating === 'forgot' ? 'active' : ''}" data-rate="${w.id}:forgot" type="button">Missed (-1 &#9829;)</button>
+            </div>
+          </div>`;
+        c.appendChild(card);
+      });
+
+      const s1Btn = document.getElementById("s1NextBtn");
+      const allCleared = cleared === WARMUPS.length;
+      if (allCleared) unlockStage(2);
+      document.getElementById("s1GateHint").textContent = allCleared
+        ? "All 4 Basecamp Gates cleared! 1,650m Trailhead Intel unlocked."
+        : `${cleared} / ${WARMUPS.length} gates cleared. Rate all 4 (or click Unlock All) to ascend.`;
+      s1Btn.disabled = !isStageOpen("m2");
+
+      c.querySelectorAll("[data-gtimer]").forEach(btn => btn.addEventListener("click", () => {
+        const id = btn.dataset.gtimer;
+        if (gateTimers[id]) clearInterval(gateTimers[id]);
+        let s = 12;
+        const lbl = document.getElementById("gt_" + id);
+        lbl.style.display = "block";
+        lbl.textContent = "Speak aloud now! 12s...";
+        gateTimers[id] = setInterval(() => {
+          s--;
+          if (s <= 0) {
+            clearInterval(gateTimers[id]);
+            lbl.textContent = "Time! Click Reveal to check your answer.";
+          } else {
+            lbl.textContent = `Speak aloud now! ${s}s...`;
+          }
+        }, 1000);
+      }));
+
+      c.querySelectorAll("[data-reveal]").forEach(b => b.addEventListener("click", () => document.getElementById("ans_" + b.dataset.reveal).classList.toggle("revealed")));
+      c.querySelectorAll("[data-speak]").forEach(b => b.addEventListener("click", () => speakText(b.dataset.speak)));
+      c.querySelectorAll("[data-rate]").forEach(b => b.addEventListener("click", () => {
+        const [id, val] = b.dataset.rate.split(":");
+        const prev = state.warmupRatings[id];
+        state.warmupRatings[id] = val;
+        store.syncWarmupRating(WARMUPS.find(x => x.id === id), val);
+        if (!prev) {
+          if (val === "got") awardXp(100, true);
+          else if (val === "shaky") awardXp(40, false);
+          else loseHeart();
+        }
+        saveState();
+        renderWarmups();
+      }));
+    }
+
+    document.getElementById("s1NextBtn").addEventListener("click", () => {
+      state.doneModules.m1 = true;
+      unlockStage(2);
+      activateTab("m2");
+    });
+
+    // STAGE 2: Fog-of-War Blind Listening
+    let transcriptRevealed = Boolean(state.blindDispelled), dialogueAbort = false;
+    function renderDialogue() {
+      const c = document.getElementById("dialogueContainer"); c.innerHTML = "";
+      DIALOGUE.forEach((line, idx) => {
+        const row = document.createElement("div"); row.className = "dialogue-line"; row.id = "dline_" + idx;
+        row.innerHTML = `
+          <div class="speaker-tag">${line.speaker}<br><span style="font-weight:400; font-size:0.7rem; color:var(--muted);">${line.accent === 'en-US' ? 'US' : 'UK'}</span></div>
+          <div class="dialogue-text ${transcriptRevealed ? '' : 'blurred'}" title="Click to toggle blur">${line.html}</div>
+          <button class="btn" type="button" data-play-line="${idx}" style="padding:5px 9px;">&#128266;</button>`;
+        row.querySelector(".dialogue-text").addEventListener("click", e => e.currentTarget.classList.toggle("blurred"));
+        row.querySelector("[data-play-line]").addEventListener("click", () => {
+          stopAudio(); row.classList.add("speaking");
+          window.OralAudio.speak({ clipId: "dlg_" + idx, text: line.text, lang: line.accent, gender: line.gender, onEnd: () => row.classList.remove("speaking") });
+        });
+        c.appendChild(row);
+      });
+      document.getElementById("toggleTranscriptBtn").textContent = transcriptRevealed ? "Restore Fog (Blind Mode)" : "Dispel Fog (Reveal Transcript)";
+    }
+
+    document.getElementById("toggleTranscriptBtn").addEventListener("click", e => {
+      transcriptRevealed = !transcriptRevealed;
+      if (transcriptRevealed && Object.keys(state.quizSolved).length < QUIZ.length) {
+        state.blindDispelled = true;
+        document.getElementById("blindBonusBadge").textContent = "Fog Dispelled Early (No Blind Bonus)";
+        document.getElementById("blindBonusBadge").className = "badge amber";
+        saveState();
+      }
+      e.currentTarget.textContent = transcriptRevealed ? "Restore Fog (Blind Mode)" : "Dispel Fog (Reveal Transcript)";
+      document.querySelectorAll(".dialogue-text").forEach(el => el.classList.toggle("blurred", !transcriptRevealed));
+    });
+    document.getElementById("stopAudioBtn").addEventListener("click", stopAudio);
+    document.getElementById("playDialogueBtn").addEventListener("click", () => {
+      window.OralAudio.playSequence(
+        DIALOGUE.map((d, idx) => ({ clipId: "dlg_" + idx, text: d.text, lang: d.accent, gender: d.gender })),
+        320,
+        (idx) => { const r = document.getElementById("dline_" + idx); if (r) r.classList.add("speaking"); },
+        (idx) => { const r = document.getElementById("dline_" + idx); if (r) r.classList.remove("speaking"); }
+      );
+    });
+
+    function renderQuiz() {
+      const c = document.getElementById("quizContainer"); c.innerHTML = "";
+      QUIZ.forEach((item, qi) => {
+        const solved = Boolean(state.quizSolved[qi]);
+        const d = document.createElement("div"); d.className = "quiz-q";
+        d.innerHTML = `<p style="font-weight:600; font-size:0.93rem;">${item.q}</p><div class="quiz-options">${item.opts.map((o, oi) => `<button class="quiz-opt ${solved && oi === item.ans ? 'correct' : ''}" type="button" data-q="${qi}" data-o="${oi}">${o}</button>`).join("")}</div><p class="muted" id="qexp_${qi}" style="margin-top:8px; ${solved ? '' : 'display:none;'}">${solved ? 'Intel Confirmed! ' + item.exp : ''}</p>`;
+        c.appendChild(d);
+      });
+
+      const allSolved = Object.keys(state.quizSolved).length >= QUIZ.length;
+      if (allSolved) unlockStage(3);
+      document.getElementById("s2NextBtn").disabled = !isStageOpen("m3");
+
+      c.querySelectorAll(".quiz-opt").forEach(btn => btn.addEventListener("click", () => {
+        const qi = Number(btn.dataset.q), oi = Number(btn.dataset.o), item = QUIZ[qi];
+        const siblings = c.querySelectorAll(`.quiz-opt[data-q="${qi}"]`);
+        siblings.forEach((s, idx) => { s.classList.remove("correct", "wrong"); if (idx === item.ans) s.classList.add("correct"); else if (idx === oi) s.classList.add("wrong"); });
+        const exp = document.getElementById("qexp_" + qi);
+        if (oi === item.ans) {
+          if (!state.quizSolved[qi]) {
+            state.quizSolved[qi] = true;
+            awardXp(60, true);
+            if (Object.keys(state.quizSolved).length === QUIZ.length && !state.blindDispelled && !state.blindBonusClaimed) {
+              state.blindBonusClaimed = true;
+              awardXp(150, false);
+              document.getElementById("blindBonusBadge").textContent = "Blind Intel Bonus Claimed (+150 XP)!";
+              document.getElementById("blindBonusBadge").className = "badge green";
+            }
+          }
+          exp.textContent = "Intel Confirmed! " + item.exp;
+        } else {
+          loseHeart();
+          exp.textContent = "Wrong call (-1 Heart). Listen again: " + item.exp;
+        }
+        exp.style.display = "block";
+        saveState();
+        if (Object.keys(state.quizSolved).length >= QUIZ.length) {
+          unlockStage(3);
+          document.getElementById("s2NextBtn").disabled = false;
+        }
+      }));
+    }
+    document.getElementById("s2NextBtn").addEventListener("click", () => { state.doneModules.m2 = true; unlockStage(3); activateTab("m3"); });
+
+    // STAGE 3: 3D Mountain Pass & Lighting Lab + Chunks + Chinglish Buster
+    let activeLightIdx = 1;
+    let vfOn = true;
+    let threeLightHook = null;
+
+    function setViewfinder(on) {
+      vfOn = on;
+      const grid = document.getElementById("viewfinderGrid");
+      const btn = document.getElementById("vfToggleBtn");
+      if (grid) grid.classList.toggle("on", vfOn);
+      if (btn) {
+        btn.classList.toggle("active", vfOn);
+        btn.textContent = "Rule of Thirds: " + (vfOn ? "ON" : "OFF");
+      }
+    }
+
+    document.getElementById("vfToggleBtn").addEventListener("click", () => setViewfinder(!vfOn));
+
+    function renderLightLab() {
+      const btns = document.getElementById("lightBtns");
+      btns.innerHTML = LIGHT_MODES.map((m, i) => `<button class="btn ${i === activeLightIdx ? 'active' : ''}" type="button" data-lmode="${i}">${m.label}</button>`).join("");
+      const m = LIGHT_MODES[activeLightIdx];
+      document.getElementById("threeHud").textContent = m.hud;
+      document.getElementById("threeContainer").style.background = m.skyCss;
+      document.getElementById("lightSpecs").innerHTML = `
+        <div class="light-spec-pill"><strong>Sun Angle</strong>${m.specs.sun}</div>
+        <div class="light-spec-pill"><strong>Shadows</strong>${m.specs.shadows}</div>
+        <div class="light-spec-pill"><strong>Visibility</strong>${m.specs.visibility}</div>
+      `;
+      document.getElementById("lightCues").innerHTML = m.cues.map(c => `<span class="badge ${m.key === 'golden' ? 'amber' : m.key === 'mist' ? 'purple' : ''}">${c}</span>`).join("");
+      document.getElementById("lightCopy").innerHTML = `<strong>${m.label} Scene:</strong><br />${m.highlightedHtml}`;
+      btns.querySelectorAll("[data-lmode]").forEach(b => b.addEventListener("click", () => {
+        activeLightIdx = Number(b.dataset.lmode);
+        setViewfinder(LIGHT_MODES[activeLightIdx].key === "golden");
+        renderLightLab();
+        if (threeLightHook) threeLightHook(activeLightIdx);
+      }));
+    }
+    document.getElementById("speakLightBtn").addEventListener("click", () => {
+      window.OralAudio.speak({ clipId: "extra_" + activeLightIdx, text: LIGHT_MODES[activeLightIdx].text, lang: "en-US", gender: "male" });
+    });
+
+    function initThreeMountain() {
+      const container = document.getElementById("threeContainer");
+      const status = document.getElementById("threeStatus");
+      const pinsLayer = document.getElementById("threePins");
+      if (window.__THREE_OFFLINE || typeof window.THREE === "undefined") {
+        status.textContent = "Offline 2D Mode: Switch Golden Hour / Harsh Noon / Rolling Mist presets on the right.";
+        return;
+      }
+      try {
+        const w = container.clientWidth || 560, h = container.clientHeight || 360;
+        const m0 = LIGHT_MODES[activeLightIdx];
+        container.style.background = m0.skyCss;
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(m0.fogColor, m0.fogDensity);
+        const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.insertBefore(renderer.domElement, container.firstChild);
+
+        const hemi = new THREE.HemisphereLight(m0.hemiSky, m0.hemiGround, m0.hemiIntensity);
+        scene.add(hemi);
+
+        const sun = new THREE.DirectionalLight(m0.sunColor, m0.sunIntensity);
+        sun.position.set(...m0.sunPos);
+        sun.castShadow = true;
+        sun.shadow.mapSize.width = 1024;
+        sun.shadow.mapSize.height = 1024;
+        sun.shadow.camera.near = 0.5;
+        sun.shadow.camera.far = 30;
+        sun.shadow.camera.left = -7;
+        sun.shadow.camera.right = 7;
+        sun.shadow.camera.top = 7;
+        sun.shadow.camera.bottom = -7;
+        sun.shadow.bias = -0.001;
+        scene.add(sun);
+
+        // Visible glowing Sun orb + soft halo
+        const sunOrb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.42, 24, 24),
+          new THREE.MeshBasicMaterial({ color: m0.orbColor })
+        );
+        const sunHalo = new THREE.Mesh(
+          new THREE.SphereGeometry(0.72, 24, 24),
+          new THREE.MeshBasicMaterial({ color: m0.orbColor, transparent: true, opacity: 0.25 })
+        );
+        sunOrb.add(sunHalo);
+        sunOrb.position.set(...m0.orbPos);
+        sunOrb.scale.setScalar(m0.orbScale);
+        sunOrb.visible = m0.orbVisible;
+        scene.add(sunOrb);
+
+        // Vertex-colored Alpine Terrain (Valley green -> Granite -> Snow-capped peaks)
+        function terrainHeight(x, z) {
+          const mainPeak = 2.55 * Math.exp(-((x - 1.9) * (x - 1.9) * 0.24 + (z + 0.8) * (z + 0.8) * 0.36));
+          const leftRidge = 1.65 * Math.exp(-((x + 2.5) * (x + 2.5) * 0.22 + (z + 1.1) * (z + 1.1) * 0.34));
+          const saddle = 0.95 * Math.exp(-(z * z * 0.35 + x * x * 0.08));
+          const detail = 0.16 * Math.sin(x * 1.9) * Math.cos(z * 1.7);
+          return Math.max(-0.15, mainPeak + leftRidge + saddle + detail);
+        }
+
+        const geo = new THREE.PlaneGeometry(11.5, 7.0, 56, 36);
+        geo.rotateX(-Math.PI / 2);
+        const pos = geo.attributes.position;
+        const colors = [];
+        const cValley = new THREE.Color(0x2b593c);
+        const cRock = new THREE.Color(0x6b7280);
+        const cSnow = new THREE.Color(0xf8fafc);
+        const tmpC = new THREE.Color();
+
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i), z = pos.getZ(i);
+          const y = terrainHeight(x, z);
+          pos.setY(i, y);
+          if (y < 0.75) {
+            tmpC.copy(cValley).lerp(cRock, Math.max(0, y / 0.75));
+          } else if (y < 1.68) {
+            tmpC.copy(cRock).lerp(cSnow, (y - 0.75) / 0.93 * 0.35);
+          } else {
+            tmpC.copy(cRock).lerp(cSnow, Math.min(1, 0.35 + (y - 1.68) * 1.2));
+          }
+          colors.push(tmpC.r, tmpC.g, tmpC.b);
+        }
+        geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+        geo.computeVertexNormals();
+
+        const terrain = new THREE.Mesh(
+          geo,
+          new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.04, flatShading: true })
+        );
+        terrain.receiveShadow = true;
+        terrain.castShadow = true;
+        scene.add(terrain);
+
+        // Turquoise Valley River curving toward the summit ("draws the eye")
+        const riverPts = [
+          new THREE.Vector3(-3.6, 0.04, 2.7),
+          new THREE.Vector3(-1.4, 0.06, 2.0),
+          new THREE.Vector3(0.4, 0.09, 1.35),
+          new THREE.Vector3(1.5, 0.16, 0.7)
+        ];
+        const riverCurve = new THREE.CatmullRomCurve3(riverPts);
+        const river = new THREE.Mesh(
+          new THREE.TubeGeometry(riverCurve, 40, 0.11, 8, false),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.2, metalness: 0.25 })
+        );
+        river.scale.y = 0.25;
+        river.receiveShadow = true;
+        scene.add(river);
+
+        // Zigzag Switchback Trail across 5 elevation checkpoints
+        const cpCoords = [
+          [-3.2, terrainHeight(-3.2, 1.3) + 0.05, 1.3],
+          [-1.5, terrainHeight(-1.5, 0.65) + 0.05, 0.65],
+          [-2.2, terrainHeight(-2.2, -0.25) + 0.05, -0.25],
+          [0.1, terrainHeight(0.1, -0.15) + 0.05, -0.15],
+          [1.9, terrainHeight(1.9, -0.8) + 0.08, -0.8]
+        ];
+        const trailCurve = new THREE.CatmullRomCurve3(cpCoords.map(c => new THREE.Vector3(...c)));
+        const trail = new THREE.Mesh(
+          new THREE.TubeGeometry(trailCurve, 64, 0.055, 8, false),
+          new THREE.MeshStandardMaterial({ color: 0xe2c799, roughness: 0.9 })
+        );
+        trail.receiveShadow = true;
+        scene.add(trail);
+
+        cpCoords.forEach((c, idx) => {
+          const post = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.045, 0.045, 0.28, 10),
+            new THREE.MeshStandardMaterial({ color: idx === 4 ? 0x4ade80 : 0xf1f5f9 })
+          );
+          post.position.set(c[0], c[1] + 0.14, c[2]);
+          post.castShadow = true;
+          scene.add(post);
+        });
+
+        // Wooden Mountain Hut near Stage 2
+        const hutGroup = new THREE.Group();
+        const hutBody = new THREE.Mesh(
+          new THREE.BoxGeometry(0.42, 0.28, 0.34),
+          new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.85 })
+        );
+        hutBody.castShadow = true; hutBody.receiveShadow = true;
+        const hutRoof = new THREE.Mesh(
+          new THREE.ConeGeometry(0.34, 0.24, 4),
+          new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 })
+        );
+        hutRoof.rotation.y = Math.PI / 4;
+        hutRoof.position.y = 0.26;
+        hutRoof.castShadow = true;
+        hutGroup.add(hutBody, hutRoof);
+        const hy = terrainHeight(-1.5, 0.95);
+        hutGroup.position.set(-1.5, hy + 0.14, 0.95);
+        scene.add(hutGroup);
+
+        // Low-poly Pine Trees casting clear directional shadows
+        const pineSpots = [
+          [-3.8, 1.8], [-3.0, 2.1], [-2.3, 1.65], [-0.8, 1.6], [-0.1, 1.9],
+          [0.9, 1.5], [2.4, 1.3], [3.2, 1.1], [-3.4, 0.3], [-0.9, 0.35],
+          [2.8, 0.3], [3.5, -0.3], [-4.1, 0.9], [0.6, 0.85]
+        ];
+        const treeMat = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.85, flatShading: true });
+        const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.9 });
+        pineSpots.forEach(([tx, tz], idx) => {
+          const ty = terrainHeight(tx, tz);
+          const sc = 0.8 + (idx % 3) * 0.18;
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(0.18 * sc, 0.56 * sc, 6), treeMat);
+          cone.position.set(tx, ty + 0.34 * sc, tz);
+          cone.castShadow = true; cone.receiveShadow = true;
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.16 * sc, 6), trunkMat);
+          trunk.position.set(tx, ty + 0.08 * sc, tz);
+          trunk.castShadow = true;
+          scene.add(cone, trunk);
+        });
+
+        // Glowing Climber Beacon
+        const climber = new THREE.Mesh(
+          new THREE.SphereGeometry(0.15, 16, 16),
+          new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+        );
+        scene.add(climber);
+
+        threeUpdateClimber = (stageIdx) => {
+          const c = cpCoords[Math.max(0, Math.min(4, stageIdx))];
+          climber.position.set(c[0], c[1] + 0.28, c[2]);
+        };
+        threeUpdateClimber(Math.min(5, state.unlockedStage) - 1);
+
+        // 18 Animated Mist Clouds for Rolling Mist mode
+        const mistGroup = new THREE.Group();
+        const mistMats = [];
+        const mistPuffs = [];
+        for (let i = 0; i < 18; i++) {
+          const mat = new THREE.MeshBasicMaterial({
+            color: 0xe2e8f0,
+            transparent: true,
+            opacity: m0.mistOpacity,
+            depthWrite: false
+          });
+          mistMats.push(mat);
+          const puff = new THREE.Mesh(new THREE.SphereGeometry(0.55 + (i % 3) * 0.24, 12, 10), mat);
+          puff.scale.set(1.9, 0.42, 1.2);
+          const bx = -4.5 + (i % 6) * 1.8;
+          const by = 0.9 + (i % 4) * 0.42;
+          const bz = -1.3 + Math.floor(i / 6) * 1.25;
+          puff.position.set(bx, by, bz);
+          mistPuffs.push({ mesh: puff, baseX: bx, speed: 0.25 + (i % 5) * 0.08 });
+          mistGroup.add(puff);
+        }
+        scene.add(mistGroup);
+
+        // Projected 3D -> 2D Vocabulary Pins (with HUD clearance + collision avoidance)
+        const staticPins = [
+          { text: "steep switchbacks", pos: new THREE.Vector3(-2.15, terrainHeight(-2.15, -0.15) + 0.25, -0.15), style: "" },
+          { text: "draws the eye", pos: new THREE.Vector3(-0.35, 0.22, 1.65), style: "" },
+          { text: "2,840m Summit", pos: new THREE.Vector3(2.1, terrainHeight(1.9, -0.8) + 0.15, -0.8), style: "warm" }
+        ];
+        const pinEls = [0, 1, 2, 3].map(() => {
+          const el = document.createElement("div");
+          el.className = "three-pin";
+          pinsLayer.appendChild(el);
+          return el;
+        });
+
+        function updatePins() {
+          const curW = container.clientWidth || w;
+          const curH = container.clientHeight || h;
+          const m = LIGHT_MODES[activeLightIdx];
+          const allPins = [
+            ...staticPins,
+            { text: m.dynamicPin.text, pos: new THREE.Vector3(...m.dynamicPin.pos), style: m.dynamicPin.style }
+          ];
+          const placed = [];
+          allPins.forEach((p, idx) => {
+            const v = p.pos.clone().project(camera);
+            const el = pinEls[idx];
+            if (v.z > 1) { el.style.display = "none"; return; }
+            el.style.display = "block";
+            el.textContent = p.text;
+            el.className = "three-pin" + (p.style ? " " + p.style : "");
+            const estW = Math.max(84, p.text.length * 7.2 + 20);
+            const estH = 26;
+            let px = Math.max(estW / 2 + 8, Math.min(curW - estW / 2 - 8, (v.x * 0.5 + 0.5) * curW));
+            let py = Math.max(68, Math.min(curH - 38, (-v.y * 0.5 + 0.5) * curH));
+            for (let pass = 0; pass < 3; pass++) {
+              for (const b of placed) {
+                if (Math.abs(px - b.px) < (estW + b.w) * 0.52 && Math.abs(py - b.py) < estH) {
+                  py = Math.min(curH - 38, b.py + estH + 4);
+                }
+              }
+            }
+            placed.push({ px, py, w: estW });
+            el.style.left = px + "px";
+            el.style.top = py + "px";
+          });
+        }
+
+        threeLightHook = (idx) => {
+          const m = LIGHT_MODES[idx];
+          sun.color.setHex(m.sunColor);
+          sun.intensity = m.sunIntensity;
+          sun.position.set(...m.sunPos);
+          hemi.color.setHex(m.hemiSky);
+          hemi.groundColor.setHex(m.hemiGround);
+          hemi.intensity = m.hemiIntensity;
+          sunOrb.position.set(...m.orbPos);
+          sunOrb.material.color.setHex(m.orbColor);
+          sunHalo.material.color.setHex(m.orbColor);
+          sunOrb.scale.setScalar(m.orbScale);
+          sunOrb.visible = m.orbVisible;
+          scene.fog.color.setHex(m.fogColor);
+          scene.fog.density = m.fogDensity;
+          mistMats.forEach(mat => { mat.opacity = m.mistOpacity; });
+        };
+
+        // Gentle Mouse Orbit Control
+        let yaw = 0.08, pitch = 0.36, dragging = false, lastX = 0, lastY = 0;
+        const dom = renderer.domElement;
+        dom.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+        window.addEventListener("pointerup", () => { dragging = false; });
+        window.addEventListener("pointermove", e => {
+          if (!dragging) return;
+          yaw -= (e.clientX - lastX) * 0.006;
+          pitch = Math.max(0.18, Math.min(0.85, pitch + (e.clientY - lastY) * 0.005));
+          lastX = e.clientX; lastY = e.clientY;
+        });
+
+        window.addEventListener("resize", () => {
+          const nw = container.clientWidth;
+          if (!nw) return;
+          camera.aspect = nw / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, h);
+        });
+
+        let t = 0;
+        function animate() {
+          requestAnimationFrame(animate);
+          t += 0.016;
+          const autoYaw = dragging ? yaw : yaw + Math.sin(t * 0.25) * 0.06;
+          const dist = 6.9;
+          camera.position.set(
+            Math.sin(autoYaw) * Math.cos(pitch) * dist,
+            Math.sin(pitch) * dist + 0.9,
+            Math.cos(autoYaw) * Math.cos(pitch) * dist
+          );
+          camera.lookAt(-0.1, 0.95, 0.1);
+          climber.scale.setScalar(1 + 0.14 * Math.sin(t * 4));
+          if (LIGHT_MODES[activeLightIdx].mistOpacity > 0) {
+            mistPuffs.forEach(p => {
+              p.mesh.position.x = ((p.baseX + t * p.speed + 5.5) % 11) - 5.5;
+            });
+          }
+          renderer.render(scene, camera);
+          updatePins();
+        }
+        animate();
+      } catch (err) {
+        status.textContent = "2D Mode: Switch Golden Hour / Harsh Noon / Rolling Mist presets on the right.";
+      }
+    }
+
+    const chunksCtrl = LessonCore.mountChunks(store, CHUNKS);
+    const renderChunks = () => chunksCtrl.render();
+    // 5-Round Rapid Chinglish Buster Arena
+    let bustTimer = null;
+    let bustLeft = 10;
+    function clearBustTimer() { if (bustTimer) { clearInterval(bustTimer); bustTimer = null; } }
+
+    function renderBusterArena() {
+      clearBustTimer();
+      const box = document.getElementById("busterArena");
+      const solvedCount = Object.keys(state.busterSolved).length;
+      if (solvedCount >= BUST_ROUNDS.length) unlockStage(4);
+      document.getElementById("s3NextBtn").disabled = !isStageOpen("m4");
+
+      const idx = Math.min(state.busterIdx || 0, BUST_ROUNDS.length - 1);
+      const r = BUST_ROUNDS[idx];
+      const alreadyDone = Boolean(state.busterSolved[idx]);
+
+      box.innerHTML = `
+        <div class="card-row" style="margin-bottom:10px;">
+          <div>
+            <h3 style="font-size:1.05rem;">Chinglish Buster Arena (${solvedCount} / ${BUST_ROUNDS.length} Cleared)</h3>
+            <p class="muted">Pick the native upgrade within 10s, then say the full upgraded sentence aloud!</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="badge purple" id="bustTimerBadge">10s Clock</span>
+            <button class="btn" id="bustStartClock" type="button">Start 10s</button>
+          </div>
+        </div>
+        <div class="chinglish-box"><strong>Flat B1:</strong> "${r.flat}"</div>
+        <div class="quiz-options" id="bustOpts">
+          ${r.opts.map((o, oi) => `<button class="quiz-opt ${alreadyDone && oi === r.ans ? 'correct' : ''}" type="button" data-bo="${oi}">${o}</button>`).join("")}
+        </div>
+        <div id="bustFeedback" style="margin-top:10px; ${alreadyDone ? '' : 'display:none;'}">
+          <div class="native-box"><strong>Upgraded:</strong> ${r.full} <button class="btn" id="bustHearBtn" type="button" style="margin-left:8px; padding:3px 9px;">&#128266; Hear</button></div>
+        </div>
+        <div class="card-row" style="margin-top:12px;">
+          <button class="btn" id="bustPrev" type="button" ${idx === 0 ? 'disabled' : ''}>&larr; Prev</button>
+          <button class="btn primary" id="bustNext" type="button">${idx === BUST_ROUNDS.length - 1 ? 'Replay Arena' : 'Next Round &rarr;'}</button>
+        </div>`;
+
+      document.getElementById("bustStartClock").addEventListener("click", () => {
+        clearBustTimer(); bustLeft = 10;
+        const badge = document.getElementById("bustTimerBadge");
+        badge.textContent = "10s left";
+        bustTimer = setInterval(() => {
+          bustLeft--;
+          badge.textContent = bustLeft > 0 ? `${bustLeft}s left` : "0s (No speed bonus)";
+          if (bustLeft <= 0) clearBustTimer();
+        }, 1000);
+      });
+
+      const hearBtn = document.getElementById("bustHearBtn");
+      if (hearBtn) hearBtn.addEventListener("click", () => speakText(r.full));
+
+      box.querySelectorAll("[data-bo]").forEach(btn => btn.addEventListener("click", () => {
+        const oi = Number(btn.dataset.bo);
+        clearBustTimer();
+        box.querySelectorAll("[data-bo]").forEach((b, k) => {
+          b.classList.remove("correct", "wrong");
+          if (k === r.ans) b.classList.add("correct");
+          else if (k === oi) b.classList.add("wrong");
+        });
+        document.getElementById("bustFeedback").style.display = "block";
+        if (oi === r.ans) {
+          if (!state.busterSolved[idx]) {
+            state.busterSolved[idx] = true;
+            awardXp(bustLeft > 0 ? 80 : 40, true);
+          }
+        } else {
+          loseHeart();
+        }
+        saveState();
+        if (Object.keys(state.busterSolved).length >= BUST_ROUNDS.length) {
+          unlockStage(4);
+          document.getElementById("s3NextBtn").disabled = false;
+        }
+      }));
+
+      document.getElementById("bustPrev").addEventListener("click", () => { state.busterIdx = Math.max(0, idx - 1); saveState(); renderBusterArena(); });
+      document.getElementById("bustNext").addEventListener("click", () => { state.busterIdx = (idx + 1) % BUST_ROUNDS.length; saveState(); renderBusterArena(); });
+    }
+    document.getElementById("s3NextBtn").addEventListener("click", () => { state.doneModules.m3 = true; unlockStage(4); activateTab("m4"); });
+
+    // STAGE 4: Golden Hour Sync (Shadowing)
+
+    function renderShadowing() {
+      const c = document.getElementById("shadowingContainer"); c.innerHTML = "";
+      const syncedCount = Object.keys(state.syncedSentences).length;
+      document.getElementById("syncProgressBadge").textContent = `Synced: ${syncedCount} / ${SHADOWING.length}`;
+      if (syncedCount >= 2) unlockStage(5);
+      document.getElementById("s4NextBtn").disabled = !isStageOpen("m5");
+
+      SHADOWING.forEach((item, idx) => {
+        const isSynced = Boolean(state.syncedSentences[item.id]);
+        const card = document.createElement("div"); card.className = "card";
+        card.innerHTML = `
+          <div class="card-row"><strong>Sentence ${idx + 1}</strong><span class="muted"><span class="stress">STRESS</span> &middot; <span class="link-arc">‿</span> link &middot; <span class="reduced">reduced</span> &middot; <span class="pitch">↗↘</span> pitch</span></div>
+          <div class="prosody-sentence">${item.markup}</div>
+          <p class="muted"><strong>Coach Note:</strong> ${item.tip}</p>
+          <div class="recorder-row">
+            <button class="btn primary" type="button" data-splay="${idx}">&#128266; Play Model</button>
+            <button class="btn" type="button" data-sloop="${idx}">&#128257; Loop 3x</button>
+            <button class="btn" type="button" id="recbtn_${item.id}">● Record Yourself</button>
+            <button class="btn ${isSynced ? 'active' : ''}" type="button" data-sync="${item.id}">${isSynced ? '✓ Synced (+60 XP)' : 'Sync Logged (+60 XP)'}</button>
+            <audio id="recaudio_${item.id}" controls style="display:none;"></audio>
+          </div>`;
+        card.querySelector("[data-splay]").addEventListener("click", () => speakText(item.plain));
+        card.querySelector("[data-sloop]").addEventListener("click", () => window.OralAudio.loopPhrase({ text: item.plain }, 3, 650));
+        card.querySelector("[data-sync]").addEventListener("click", () => {
+          if (!state.syncedSentences[item.id]) {
+            state.syncedSentences[item.id] = true;
+            awardXp(60, true);
+          }
+          saveState();
+          renderShadowing();
+        });
+        const rb = card.querySelector("#recbtn_" + item.id), ae = card.querySelector("#recaudio_" + item.id);
+        rb.addEventListener("click", () => mic.toggle(item.id, rb, u => { ae.src = u; ae.style.display = "inline-block"; }));
+        c.appendChild(card);
+      });
+    }
+    document.getElementById("s4NextBtn").addEventListener("click", () => { state.doneModules.m4 = true; unlockStage(5); activateTab("m5"); });
+
+    // STAGE 5: Summit Boss Fight (Boss Shield + IELTS)
+    let rpTier = 2, rpStep = 0, rpTimer = null, rpSampleRevealed = false, rpBossCoach = null;
+    function clearRpTimer() {
+      if (rpTimer) { clearInterval(rpTimer); rpTimer = null; }
+      if (rpBossCoach) { rpBossCoach.stop(); rpBossCoach = null; }
+    }
+
+    function updateBossShieldUi() {
+      const shield = Math.max(0, state.bossShield ?? 100);
+      document.getElementById("bossShieldBadge").textContent = shield === 0 ? "Boss Shield BROKEN!" : `Boss Shield: ${shield}%`;
+      document.getElementById("bossShieldBadge").className = shield === 0 ? "badge green" : "badge red";
+      document.getElementById("bossShieldFill").style.width = shield + "%";
+    }
+
+    function renderRolePlay() {
+      clearRpTimer();
+      updateBossShieldUi();
+      const stage = document.getElementById("roleplayStage"), turn = ROLEPLAY[rpStep];
+      rpSampleRevealed = false;
+      const turnChips = state.usedTurnChips[rpStep] || {};
+      const landedCount = turn.cues.filter(c => turnChips[c]).length;
+
+      stage.innerHTML = `
+        <div class="card-row" style="margin-bottom:12px;">
+          <span class="badge">Boss Turn ${rpStep + 1} / ${ROLEPLAY.length}</span>
+          <span class="muted">${rpTier === 2 ? "Trail Pace: Use cue chips below" : "Summit Hardcore: 10s blind response + mic!"}</span>
+        </div>
+        <div class="rp-bubble partner">
+          <div class="card-row" style="margin-bottom:6px;">
+            <strong>${turn.partnerName} (UK)</strong>
+            <button class="btn" id="rpPlayPartner" type="button" style="padding:4px 9px;">&#128266; Hear ${turn.partnerName}</button>
+          </div>
+          <p>${turn.partner}</p>
+        </div>
+        <div class="rp-bubble user">
+          <div class="card-row" style="margin-bottom:6px;">
+            <strong>Your Attack Turn</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${rpTier === 3 ? '<button class="btn primary" id="rpStartTimer" type="button" style="padding:4px 10px;">Start 10s Timer</button>' : ''}
+              <button class="btn" id="rpLiveBtn" type="button" style="padding:4px 10px;" title="Speak target chunks aloud to auto-charge Boss Shield strike">&#127908; Live Strike</button>
+              <button class="btn" id="rpMicBtn" type="button" style="padding:4px 10px;">● Record</button>
+            </div>
+          </div>
+          <p class="muted" style="margin-bottom:8px;"><strong>Intent:</strong> ${turn.intent}</p>
+          ${rpTier === 2 ? `<div style="margin-bottom:6px;">${turn.cues.map(c => `<span class="badge" style="margin-right:6px;">${c}</span>`).join("")}</div>` : ''}
+          ${rpTier === 3 ? '<div class="timer-bar-wrap"><div class="timer-bar-fill" id="rpBar"></div></div><div class="muted" id="rpCountdown">Click Start and respond immediately!</div>' : ''}
+          <div id="rpSpeechCoachMount" style="display:none;"></div>
+          <div style="margin-top:10px;">
+            <span class="muted" style="font-size:0.8rem;">Tap the chunks you actually spoke aloud to strike the Boss Shield:</span>
+            <div class="mission-chips">
+              ${turn.cues.map(c => `<button type="button" class="chip-toggle ${turnChips[c] ? 'used' : ''}" data-tchip="${c}">${turnChips[c] ? '✓ ' : '+ '}${c}</button>`).join("")}
+            </div>
+            <button class="btn primary" id="rpStrikeBtn" type="button" style="margin-top:6px;">
+              ${state.bossHitTurns[rpStep] ? '✓ Strike Landed' : (landedCount >= 2 ? '⚡ Fire CRITICAL HIT (-25% Shield, +150 XP)' : 'Strike Boss Shield (-20% Shield, +100 XP)')}
+            </button>
+          </div>
+          <div id="rpModelBox" style="margin-top:12px; display:none;">
+            <p style="font-weight:500;">${turn.model}</p>
+            <button class="btn" id="rpPlayModel" type="button" style="margin-top:8px; padding:4px 9px;">&#128266; Listen to Sample</button>
+          </div>
+          <button class="btn" id="rpToggleSample" type="button" style="margin-top:10px;">Show Sample Answer</button>
+          <div style="margin-top:8px;"><audio id="rpAudio" controls style="display:none;"></audio></div>
+        </div>
+        <div class="card-row" style="margin-top:14px;">
+          <button class="btn" id="rpPrev" type="button" ${rpStep === 0 ? 'disabled' : ''}>&larr; Previous</button>
+          <button class="btn primary" id="rpNext" type="button">${rpStep === ROLEPLAY.length - 1 ? 'Restart Encounter' : 'Next Turn &rarr;'}</button>
+        </div>`;
+
+      document.getElementById("rpPlayPartner").addEventListener("click", () => window.OralAudio.speak({ clipId: "rp_p_" + rpStep, text: turn.partner, lang: turn.partnerAccent, gender: turn.partnerGender }));
+      document.getElementById("rpPlayModel").addEventListener("click", () => speakText(turn.model));
+      document.getElementById("rpToggleSample").addEventListener("click", (e) => {
+        rpSampleRevealed = !rpSampleRevealed;
+        document.getElementById("rpModelBox").style.display = rpSampleRevealed ? "block" : "none";
+        e.currentTarget.textContent = rpSampleRevealed ? "Hide Sample Answer" : "Show Sample Answer";
+      });
+
+      stage.querySelectorAll("[data-tchip]").forEach(btn => btn.addEventListener("click", () => {
+        const ch = btn.dataset.tchip;
+        if (!state.usedTurnChips[rpStep]) state.usedTurnChips[rpStep] = {};
+        state.usedTurnChips[rpStep][ch] = !state.usedTurnChips[rpStep][ch];
+        saveState();
+        renderRolePlay();
+      }));
+
+      document.getElementById("rpStrikeBtn").addEventListener("click", () => {
+        if (state.bossHitTurns[rpStep]) return;
+        const cnt = turn.cues.filter(c => (state.usedTurnChips[rpStep] || {})[c]).length;
+        if (cnt === 0) {
+          alert("Tap at least 1 chunk chip above that you spoke aloud first!");
+          return;
+        }
+        state.bossHitTurns[rpStep] = true;
+        const dmg = cnt >= 2 ? 25 : 20;
+        state.bossShield = Math.max(0, (state.bossShield ?? 100) - dmg);
+        awardXp(cnt >= 2 ? 150 : 100, true);
+        if (state.bossShield <= 0) unlockStage(6);
+        saveState();
+        renderRolePlay();
+        renderScoreboard();
+      });
+
+      const st = document.getElementById("rpStartTimer");
+      if (st) st.addEventListener("click", () => {
+        clearRpTimer(); let ms = 10000; const bar = document.getElementById("rpBar"), lbl = document.getElementById("rpCountdown"); bar.style.width = "100%"; lbl.textContent = "Speak now! 10.0s remaining...";
+        rpTimer = setInterval(() => { ms -= 200; bar.style.width = Math.max(0, (ms / 10000) * 100) + "%"; if (ms <= 0) { clearRpTimer(); lbl.textContent = "Time's up! Tap the chunks you landed & strike!"; } else lbl.textContent = "Speak now! " + (ms / 1000).toFixed(1) + "s remaining..."; }, 200);
+      });
+
+      const mb = document.getElementById("rpMicBtn"), ae = document.getElementById("rpAudio");
+      mb.addEventListener("click", () => mic.toggle("rp_" + rpStep, mb, u => { ae.src = u; ae.style.display = "inline-block"; }));
+      const liveBtn = document.getElementById("rpLiveBtn"), liveMount = document.getElementById("rpSpeechCoachMount");
+      if (liveBtn && liveMount) {
+        liveBtn.addEventListener("click", () => {
+          liveMount.style.display = "block";
+          if (!rpBossCoach) {
+            rpBossCoach = LessonCore.mountSpeechCoachBox(liveMount, {
+              targetChunks: turn.cues,
+              showAllChips: false,
+              onChunkHit(ch) {
+                if (!state.usedTurnChips[rpStep]) state.usedTurnChips[rpStep] = {};
+                if (!state.usedTurnChips[rpStep][ch]) {
+                  state.usedTurnChips[rpStep][ch] = true;
+                  saveState();
+                  // Update chips & strike button in-place without interrupting active speech recognition
+                  stage.querySelectorAll("[data-tchip]").forEach(btn => {
+                    const used = Boolean((state.usedTurnChips[rpStep] || {})[btn.dataset.tchip]);
+                    btn.classList.toggle("used", used);
+                    btn.textContent = (used ? "✓ " : "+ ") + btn.dataset.tchip;
+                  });
+                  const cnt = turn.cues.filter(c => (state.usedTurnChips[rpStep] || {})[c]).length;
+                  const sBtn = document.getElementById("rpStrikeBtn");
+                  if (sBtn && !state.bossHitTurns[rpStep]) {
+                    sBtn.textContent = cnt >= 2 ? "⚡ Fire CRITICAL HIT (-25% Shield, +150 XP)" : "Strike Boss Shield (-20% Shield, +100 XP)";
+                  }
+                }
+              }
+            });
+          }
+          rpBossCoach.toggle(liveBtn);
+        });
+      }
+      document.getElementById("rpPrev").addEventListener("click", () => { if (rpStep > 0) { rpStep--; renderRolePlay(); } });
+      document.getElementById("rpNext").addEventListener("click", () => { rpStep = (rpStep + 1) % ROLEPLAY.length; renderRolePlay(); });
+    }
+    document.querySelectorAll("[data-tier]").forEach(btn => btn.addEventListener("click", () => { rpTier = Number(btn.dataset.tier); document.querySelectorAll("[data-tier]").forEach(b => b.classList.toggle("active", b === btn)); renderRolePlay(); }));
+
+    // IELTS Summit Monologue (via LessonCore)
+    const ieltsCtrl = LessonCore.mountIelts(store, AUDIT_ITEMS, {
+      speakingLabel: "Speaking Live (2-Minute Summit Flag)",
+      targetChunks: CHUNKS,
+      onSpeakComplete() {
+        if (!state.monologueClaimed) { state.monologueClaimed = true; awardXp(200, false); }
+        unlockStage(6);
+        saveState();
+        renderScoreboard();
+        document.getElementById("ieltsPhaseLabel").textContent = "Summit Flag Planted (+200 XP)! Review & Self-Audit.";
+      },
+      onAuditChange() { renderScoreboard(); }
+    });
+    const renderAudit = () => ieltsCtrl.renderAudit();
+    function renderScoreboard() {
+      const rank = computeRank(state.xp);
+      const isNewPb = state.xp > 0 && state.xp >= state.pbXp;
+      const box = document.getElementById("scoreboardBox");
+      box.innerHTML = `
+        <div class="card-row">
+          <div>
+            <span class="badge ${rank === 'S' ? 'green' : rank === 'A' ? 'amber' : ''}">Current Expedition Rank: ${rank}</span>
+            ${isNewPb ? '<span class="badge purple" style="margin-left:6px;">New Personal Best!</span>' : ''}
+            <h3 style="font-size:1.15rem; margin-top:6px;">Summit Telemetry: ${state.xp} XP &middot; ${state.hearts ?? 3}/3 Hearts</h3>
+            <p class="muted">Rank S &ge; 1,400 XP &middot; Rank A &ge; 900 XP &middot; Need more XP or Hearts? Complete the 20-minute Flashcard Recovery below!</p>
+          </div>
+          <button class="btn" id="retryQuestBtn" type="button">Reset Run (Keep PB)</button>
+        </div>`;
+      document.getElementById("retryQuestBtn").addEventListener("click", () => {
+        const keepPb = state.pbXp;
+        Object.assign(state, {
+          xp: 0, streak: 0, hearts: 3, pbXp: keepPb, unlockedStage: 1, doneModules: {},
+          warmupRatings: {}, blindBonusClaimed: false, blindDispelled: false, quizSolved: {},
+          busterIdx: 0, busterSolved: {}, syncedSentences: {}, bossShield: 100,
+          bossHitTurns: {}, usedTurnChips: {}, monologueClaimed: false
+        });
+        transcriptRevealed = false;
+        saveState();
+        refreshNavLocks();
+        renderWarmups(); renderDialogue(); renderQuiz(); renderBusterArena(); renderShadowing(); renderRolePlay();
+        activateTab("m1");
+      });
+    }
+
+    // PART B: Flashcard Recovery + Journal + Export
+    let fcFocusOnly = false, fcIndex = 0, fcFlipped = false;
+    function getDeck() { if (!fcFocusOnly) return CHUNKS; const f = CHUNKS.filter(c => state.bookmarks[c.id] || state.fcStatus[c.id] === "again"); return f.length ? f : CHUNKS; }
+    function renderFlashcard() {
+      const d = getDeck(); if (fcIndex >= d.length) fcIndex = 0;
+      const item = d[fcIndex], box = document.getElementById("flashcardBox"), st = state.fcStatus[item.id] || "";
+      box.innerHTML = `
+        <div class="card-row" style="margin-bottom:14px;"><span class="badge">Card ${fcIndex + 1} / ${d.length}</span>${st ? `<span class="badge ${st === 'mastered' ? 'green' : 'amber'}">${st === 'mastered' ? 'Mastered' : 'Review Again'}</span>` : '<span class="muted">Say it aloud first</span>'}</div>
+        <div class="flashcard-prompt">${item.zh}</div>
+        <p class="muted">Upgrade from: <s>${item.textbook}</s></p>
+        ${!fcFlipped ? `<div style="margin-top:16px;"><button class="btn primary" id="fcFlipBtn" type="button">Flip &amp; Check Answer</button></div>` : `
+          <div class="flashcard-answer">
+            <div style="font-size:1.3rem; font-weight:750; color:var(--accent); margin-bottom:6px;">${item.phrase}</div>
+            <p style="font-size:0.93rem; margin-bottom:12px;">"${item.examples[0]}"</p>
+            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+              <button class="btn" id="fcListenBtn" type="button">&#128266; Listen</button>
+              <button class="btn" id="fcAgainBtn" type="button">Review Again</button>
+              <button class="btn primary" id="fcMasterBtn" type="button">Mastered (+Heart Heal) &rarr;</button>
+            </div>
+          </div>`}`;
+      const f = document.getElementById("fcFlipBtn"); if (f) f.addEventListener("click", () => { fcFlipped = true; renderFlashcard(); });
+      const l = document.getElementById("fcListenBtn"); if (l) l.addEventListener("click", () => speakText(item.examples[0]));
+      const a = document.getElementById("fcAgainBtn"); if (a) a.addEventListener("click", () => { state.fcStatus[item.id] = "again"; store.syncChunkFlashcard(item.id, item.phrase, "again"); saveState(); fcFlipped = false; fcIndex = (fcIndex + 1) % d.length; renderFlashcard(); });
+      const m = document.getElementById("fcMasterBtn"); if (m) m.addEventListener("click", () => {
+        const wasAgain = state.fcStatus[item.id] === "again";
+        state.fcStatus[item.id] = "mastered"; store.syncChunkFlashcard(item.id, item.phrase, "mastered");
+        if (wasAgain && (state.hearts ?? 3) < 3) state.hearts = Math.min(3, (state.hearts ?? 3) + 1);
+        awardXp(25, false);
+        saveState(); fcFlipped = false; fcIndex = (fcIndex + 1) % d.length; renderFlashcard();
+      });
+    }
+    document.getElementById("fcFilterAll").addEventListener("click", e => { fcFocusOnly = false; fcIndex = 0; fcFlipped = false; e.currentTarget.classList.add("active"); document.getElementById("fcFilterFocus").classList.remove("active"); renderFlashcard(); });
+    document.getElementById("fcFilterFocus").addEventListener("click", e => { fcFocusOnly = true; fcIndex = 0; fcFlipped = false; e.currentTarget.classList.add("active"); document.getElementById("fcFilterAll").classList.remove("active"); renderFlashcard(); });
+
+    const journalCtrl = LessonCore.mountJournalAndMarkdown(store, {
+      buildMarkdown(s) {
+        const mastered = CHUNKS.filter(c => s.fcStatus[c.id] === "mastered").map(c => c.phrase);
+        const reviewList = CHUNKS.filter(c => s.bookmarks[c.id] || s.fcStatus[c.id] === "again").map(c => `${c.phrase} (${c.zh})`);
+        const auditCount = AUDIT_ITEMS.filter(a => s.audit[a.id]).length;
+        return [
+          `# Oral English Expedition Debrief — ${LESSON_DATE}`,
+          `**Topic:** Alpine Pass Expedition: Trail Talk, Weather Calls & Visual Storytelling`,
+          `**Rank:** ${computeRank(s.xp)} | **XP:** ${s.xp} (PB: ${s.pbXp}) | **Hearts:** ${s.hearts ?? 3}/3`,
+          `**IELTS 4-Pillar Self-Audit:** ${auditCount} / ${AUDIT_ITEMS.length}`,
+          ``,
+          `## Priority Chunks to Reuse Tomorrow`,
+          ...(reviewList.length ? reviewList.map(r => `- ${r}`) : ["- (Bookmark or mark chunks during review)"]),
+          ``,
+          `## Mastered Chunks (${mastered.length}/${CHUNKS.length})`,
+          mastered.length ? mastered.map(m => `- ${m}`).join("\n") : "- (Complete the Recovery Flashcards)",
+          ``,
+          `## My 3 Expedition Sentences`,
+          `1. ${s.journal.j1 || "(not written yet)"}`,
+          `2. ${s.journal.j2 || "(not written yet)"}`,
+          `3. ${s.journal.j3 || "(not written yet)"}`
+        ].join("\n");
+      }
+    });
+    const updateMarkdownPreview = () => journalCtrl.updatePreview();
+    // Init
+    refreshNavLocks();
+    renderWarmups(); renderDialogue(); renderQuiz(); renderLightLab(); renderChunks(); renderBusterArena();
+    renderShadowing(); renderRolePlay(); renderAudit(); renderScoreboard(); renderFlashcard();
+    updateMarkdownPreview(); renderHud(); activateTab("m1");
+  </script>
+</body>
+</html>
