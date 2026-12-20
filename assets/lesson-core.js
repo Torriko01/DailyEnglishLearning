@@ -8,11 +8,28 @@
  *   - Reusable composable module controllers (Standard 1-call bootstrap OR bespoke composition)
  */
 (function () {
-  const THEME_KEY = "oral_english_theme_v1";
-  const LEGACY_THEME_KEYS = ["oral_english_dashboard_theme_v1", "oral_english_lesson_theme"];
-  const COMPLETED_KEY = "oral_english_dashboard_completed_v1";
-  const PROGRESS_KEY = "oral_english_lesson_progress_v1";
-  const SRS_KEY = "oral_english_srs_v1";
+  function getProfile() {
+    const p = window.ORAL_STUDIO_PROFILE || (window.ORAL_STUDIO_DATA && window.ORAL_STUDIO_DATA.profile) || {};
+    return p && typeof p === "object" ? p : {};
+  }
+
+  function storagePrefix() {
+    const pid = String(getProfile().profileId || "").trim();
+    if (!pid || pid === "mason") return "oral_english_";
+    return "oral_english_" + pid + "_";
+  }
+
+  function keys() {
+    const pfx = storagePrefix();
+    return {
+      THEME_KEY: pfx + "theme_v1",
+      LEGACY_THEME_KEYS: ["oral_english_dashboard_theme_v1", "oral_english_lesson_theme"],
+      COMPLETED_KEY: pfx + "dashboard_completed_v1",
+      PROGRESS_KEY: pfx + "lesson_progress_v1",
+      SRS_KEY: pfx + "srs_v1"
+    };
+  }
+
   const STAGE_INTERVALS = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
 
   function loadJson(key, fallback) {
@@ -32,8 +49,9 @@
 
   function getTodayYmd() {
     try {
+      const tz = getProfile().timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
       return new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Shanghai",
+        ...(tz ? { timeZone: tz } : {}),
         year: "numeric",
         month: "2-digit",
         day: "2-digit"
@@ -55,6 +73,52 @@
 
   function escAttr(str) {
     return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  }
+
+  // Safe inline HTML sanitizer (for rich instructional markup from external JSONs / BYOK LLMs)
+  const SAFE_INLINE_TAGS = new Set(["EM", "STRONG", "MARK", "CODE", "SPAN", "S", "BR", "B", "I", "U"]);
+  function sanitizeInlineHtml(raw) {
+    const str = String(raw || "");
+    if (!str) return "";
+    if (typeof document === "undefined" || !document.createElement) {
+      return str
+        .replace(/<script[\s\S]*?<\/script>/gi, "")
+        .replace(/\son\w+\s*=\s*(?:(['"])[\s\S]*?\1|[^\s>]+)/gi, "")
+        .replace(/javascript\s*:/gi, "");
+    }
+    const tpl = document.createElement("template");
+    tpl.innerHTML = str;
+    const walk = (node) => {
+      const children = Array.from(node.childNodes || []);
+      for (const child of children) {
+        if (child.nodeType === 3) continue; // text node
+        if (child.nodeType !== 1) {
+          child.remove();
+          continue;
+        }
+        const tag = child.tagName ? child.tagName.toUpperCase() : "";
+        if (!SAFE_INLINE_TAGS.has(tag)) {
+          if (tag === "SCRIPT" || tag === "STYLE" || tag === "IFRAME" || tag === "OBJECT" || tag === "EMBED" || tag === "SVG") {
+            child.remove();
+          } else {
+            // Unwrap disallowed container tags while keeping safe inner text/children
+            walk(child);
+            const frag = document.createDocumentFragment();
+            while (child.firstChild) frag.appendChild(child.firstChild);
+            node.replaceChild(frag, child);
+          }
+          continue;
+        }
+        for (const attr of Array.from(child.attributes || [])) {
+          const aname = attr.name.toLowerCase();
+          if (aname === "class" && /^[a-z0-9_\-\s]+$/i.test(attr.value || "")) continue;
+          child.removeAttribute(attr.name);
+        }
+        walk(child);
+      }
+    };
+    walk(tpl.content);
+    return tpl.innerHTML;
   }
 
   function accentShort(code) {
@@ -480,8 +544,10 @@
     if (window.OralAudio) window.OralAudio.speak(text, overrideLang, onEnd);
   }
 
-  // Unified Theme Controller
+  // Unified Theme Controller (strictly isolated for non-Mason profiles)
   function initTheme(btnId, labels) {
+    const { THEME_KEY, LEGACY_THEME_KEYS } = keys();
+    const isLegacyMason = storagePrefix() === "oral_english_";
     const btn = document.getElementById(btnId || "themeBtn");
     const lightLbl = (labels && labels.light) || "Light";
     const darkLbl = (labels && labels.dark) || "Dark";
@@ -490,9 +556,11 @@
       try {
         const direct = localStorage.getItem(THEME_KEY);
         if (direct) return direct;
-        for (const k of LEGACY_THEME_KEYS) {
-          const v = localStorage.getItem(k);
-          if (v) return v;
+        if (isLegacyMason) {
+          for (const k of LEGACY_THEME_KEYS) {
+            const v = localStorage.getItem(k);
+            if (v) return v;
+          }
         }
       } catch {}
       return "dark";
@@ -503,7 +571,9 @@
       if (btn) btn.textContent = theme === "light" ? darkLbl : lightLbl;
       try {
         localStorage.setItem(THEME_KEY, theme);
-        LEGACY_THEME_KEYS.forEach(k => localStorage.setItem(k, theme));
+        if (isLegacyMason) {
+          LEGACY_THEME_KEYS.forEach(k => localStorage.setItem(k, theme));
+        }
       } catch {}
     }
 
@@ -516,9 +586,12 @@
     return { apply };
   }
 
-  // 40-min Active + 20-min Review Session Timer
+  // Profile-aware Active + Review Session Timer
   function initSessionTimer(opts) {
     const cfg = opts || {};
+    const profile = getProfile();
+    const activeMin = Number(cfg.activeMinutes || profile.activeMinutes || 40);
+    const reviewMin = Number(cfg.reviewMinutes || profile.reviewMinutes || 20);
     const toggleBtn = document.getElementById(cfg.toggleId || "sessionToggleBtn");
     const clockEl = document.getElementById(cfg.clockId || "sessionClock");
     const phaseEl = document.getElementById(cfg.phaseId || "sessionPhaseLabel");
@@ -526,8 +599,11 @@
 
     let running = false;
     let phase = "active";
-    let seconds = (cfg.activeMinutes || 40) * 60;
+    let seconds = Math.max(60, Math.round(activeMin * 60));
     let interval = null;
+
+    phaseEl.textContent = `${activeMin}m Active`;
+    clockEl.textContent = fmtClock(seconds);
 
     toggleBtn.addEventListener("click", () => {
       if (running) {
@@ -544,13 +620,13 @@
           clockEl.textContent = fmtClock(seconds);
         } else if (phase === "active") {
           phase = "review";
-          seconds = (cfg.reviewMinutes || 20) * 60;
-          phaseEl.textContent = "20m Review";
+          seconds = Math.max(60, Math.round(reviewMin * 60));
+          phaseEl.textContent = `${reviewMin}m Review`;
           clockEl.textContent = fmtClock(seconds);
         } else {
           clearInterval(interval);
           running = false;
-          phaseEl.textContent = "60m Complete!";
+          phaseEl.textContent = `${activeMin + reviewMin}m Complete!`;
           toggleBtn.textContent = "Done";
         }
       }, 1000);
@@ -560,13 +636,17 @@
       stop() {
         if (interval) clearInterval(interval);
         running = false;
-      }
+      },
+      getActiveMinutes: () => activeMin,
+      getReviewMinutes: () => reviewMin
     };
   }
 
   // Unified Persistent State + Real-time Dashboard Progress & Global SRS Sync
   function createStore(lessonDate, defaults, opts) {
-    const storageKey = "oral_english_" + lessonDate;
+    const pfx = storagePrefix();
+    const { COMPLETED_KEY, PROGRESS_KEY, SRS_KEY } = keys();
+    const storageKey = pfx + lessonDate;
     const cfg = opts || {};
     const saved = loadJson(storageKey, {});
     const state = Object.assign(
@@ -873,17 +953,17 @@
             <span class="badge ${badgeClass}">${badgePrefix} ${idx + 1}</span>
             ${rating ? `<span class="badge ${rating === "got" ? "green" : "amber"}">${rating}</span>` : ""}
           </div>
-          <p style="margin-top:10px; font-weight:600;">${w.zh}</p>
-          ${w.chinglish ? `<div class="chinglish-box"><strong>${flatLabel}</strong> ${w.chinglish}</div>` : ""}
+          <p style="margin-top:10px; font-weight:600;">${sanitizeInlineHtml(w.zh)}</p>
+          ${w.chinglish ? `<div class="chinglish-box"><strong>${flatLabel}</strong> ${sanitizeInlineHtml(w.chinglish)}</div>` : ""}
           <button class="btn" type="button" data-reveal="${w.id}">${revealLabel}</button>
           <div class="hidden-answer ${rating ? "revealed" : ""}" id="ans_${w.id}">
             <div class="native-box">
-              <strong>Native:</strong> ${w.native}
+              <strong>Native:</strong> ${sanitizeInlineHtml(w.native)}
               <div style="margin-top:8px;">
                 <button class="btn" type="button" data-speak="${escAttr(w.native)}">&#128266; Listen</button>
               </div>
             </div>
-            ${w.note ? `<p class="muted">${w.note}</p>` : ""}
+            ${w.note ? `<p class="muted">${sanitizeInlineHtml(w.note)}</p>` : ""}
             <div class="rating-row">
               ${ratings.map(r => `<button class="btn ${rating === r.key ? "active" : ""}" data-rate="${w.id}:${r.key}" type="button">${r.label}</button>`).join("")}
             </div>
@@ -935,7 +1015,7 @@
         row.id = "dline_" + idx;
         row.innerHTML = `
           <div class="speaker-tag">${line.speaker}<br><span style="font-weight:400; font-size:0.7rem; color:var(--muted);">${accentShort(line.accent)}</span></div>
-          <div class="dialogue-text ${revealed ? "" : "blurred"}" title="Click to toggle blur">${line.html || line.text}</div>
+          <div class="dialogue-text ${revealed ? "" : "blurred"}" title="Click to toggle blur">${sanitizeInlineHtml(line.html || line.text)}</div>
           <button class="btn" type="button" data-play-line="${idx}" style="padding:5px 9px;">&#128266;</button>`;
         row.querySelector(".dialogue-text").addEventListener("click", e => {
           const wasBlurred = e.currentTarget.classList.contains("blurred");
@@ -1102,8 +1182,8 @@
             <strong>Sentence ${idx + 1} ${badgeExtra}</strong>
             <span class="muted"><span class="stress">STRESS</span> &middot; <span class="link-arc">‿</span> link &middot; <span class="reduced">reduced</span> &middot; <span class="pitch">↗↘</span> pitch</span>
           </div>
-          <div class="prosody-sentence">${item.markup}</div>
-          <p class="muted"><strong>Coach Note:</strong> ${item.tip}</p>
+          <div class="prosody-sentence">${sanitizeInlineHtml(item.markup)}</div>
+          <p class="muted"><strong>Coach Note:</strong> ${sanitizeInlineHtml(item.tip)}</p>
           <div class="recorder-row">
             <button class="btn primary" type="button" data-splay="${idx}">&#128266; Play Model</button>
             <button class="btn" type="button" data-sloop="${idx}">&#128257; Loop 3x</button>
@@ -1738,6 +1818,9 @@
   }
 
   window.LessonCore = {
+    getProfile,
+    storagePrefix,
+    sanitizeInlineHtml,
     fmtClock,
     stopAudio,
     speakText,

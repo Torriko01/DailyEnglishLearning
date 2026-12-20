@@ -1,0 +1,350 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Oral English Studio Lesson Schema (oral_lesson_v1)",
+  "type": "object",
+  "required": [
+    "schema",
+    "date",
+    "day",
+    "weekday",
+    "track",
+    "title",
+    "summary",
+    "heroDescription",
+    "goals",
+    "warmups",
+    "listening",
+    "chunks",
+    "shadowing",
+    "roleplay",
+    "ielts",
+    "consolidation"
+  ],
+  "properties": {
+    "schema": { "const": "oral_lesson_v1" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "day": { "type": "integer", "minimum": 1 },
+    "weekday": { "type": "string", "minLength": 3 },
+    "track": { "type": "string", "minLength": 2 },
+    "title": { "type": "string", "minLength": 4 },
+    "summary": { "type": "string", "minLength": 10 },
+    "targetLevel": { "type": "string" },
+    "modeNote": { "type": "string" },
+    "heroDescription": { "type": "string" },
+    "goals": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["label", "text"],
+        "properties": {
+          "label": { "type": "string" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "warmupMeta": {
+      "type": "object",
+      "properties": {
+        "tabName": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "badge": { "type": "string" },
+        "badgeClass": { "type": "string" },
+        "badgePrefix": { "type": "string" },
+        "revealLabel": { "type": "string" },
+        "footerNote": { "type": "string" },
+        "ratings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "label"],
+            "properties": {
+              "key": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "warmups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "zh", "chinglish", "native", "note"],
+        "properties": {
+          "id": { "type": "string" },
+          "zh": { "type": "string" },
+          "chinglish": { "type": "string" },
+          "native": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "listening": {
+      "type": "object",
+      "required": ["dialogue", "quiz"],
+      "properties": {
+        "tabName": { "type": "string" },
+        "title": { "type": "string" },
+        "sceneHtml": { "type": "string" },
+        "playLabel": { "type": "string" },
+        "dialogue": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["speaker", "gender", "accent", "voice", "text", "html"],
+            "properties": {
+              "speaker": { "type": "string" },
+              "gender": { "enum": ["male", "female"] },
+              "accent": { "enum": ["en-US", "en-GB"] },
+              "voice": { "enum": ["us_male", "us_female", "uk_male", "uk_female"] },
+              "text": { "type": "string" },
+              "html": { "type": "string" }
+            }
+          }
+        },
+        "quiz": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["q", "opts", "ans", "exp"],
+            "properties": {
+              "q": { "type": "string" },
+              "opts": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+              "ans": { "type": "integer", "minimum": 0 },
+              "exp": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "chunksMeta": {
+      "type": "object",
+      "properties": {
+        "tabName": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" }
+      }
+    },
+    "chunks": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "phrase", "zh", "register", "textbook", "nuance", "examples"],
+        "properties": {
+          "id": { "type": "string" },
+          "phrase": { "type": "string" },
+          "zh": { "type": "string" },
+          "register": { "type": "string" },
+          "textbook": { "type": "string" },
+          "nuance": { "type": "string" },
+          "examples": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    },
+    "shadowingMeta": {
+      "type": "object",
+      "properties": {
+        "tabName": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" }
+      }
+    },
+    "shadowing": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "plain", "markup", "tip"],
+        "properties": {
+          "id": { "type": "string" },
+          "plain": { "type": "string" },
+          "markup": { "type": "string" },
+          "tip": { "type": "string" }
+        }
+      }
+    },
+    "roleplayMeta": {
+      "type": "object",
+      "properties": {
+        "tabName": { "type": "string" },
+        "title": { "type": "string" },
+        "scenarioHtml": { "type": "string" },
+        "timerSeconds": { "type": "integer", "minimum": 5, "maximum": 30 }
+      }
+    },
+    "roleplay": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["partnerName", "partnerGender", "partnerAccent", "partnerVoice", "partner", "intent", "cues", "model"],
+        "properties": {
+          "partnerName": { "type": "string" },
+          "partnerGender": { "enum": ["male", "female"] },
+          "partnerAccent": { "enum": ["en-US", "en-GB"] },
+          "partnerVoice": { "enum": ["us_male", "us_female", "uk_male", "uk_female"] },
+          "partner": { "type": "string" },
+          "intent": { "type": "string" },
+          "cues": { "type": "array", "items": { "type": "string" } },
+          "model": { "type": "string" }
+        }
+      }
+    },
+    "widgets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "module", "title"],
+        "properties": {
+          "type": { "enum": ["logic_stance_builder", "escalation_ladder"] },
+          "module": { "enum": ["m6"] },
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "defaultStance": { "type": "string" },
+          "stances": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["label", "steps"],
+              "properties": {
+                "label": { "type": "string" },
+                "steps": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "required": ["label", "text"],
+                    "properties": {
+                      "label": { "type": "string" },
+                      "text": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "modes": {
+            "type": "object",
+            "required": ["warm", "stiff"],
+            "properties": {
+              "warm": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "required": ["stage", "text"],
+                  "properties": {
+                    "stage": { "type": "string" },
+                    "text": { "type": "string" }
+                  }
+                }
+              },
+              "stiff": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "required": ["stage", "text"],
+                  "properties": {
+                    "stage": { "type": "string" },
+                    "text": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ielts": {
+      "type": "object",
+      "required": ["cuePrompt", "cueBullets", "arcSteps", "auditItems"],
+      "properties": {
+        "tabName": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "cueTitle": { "type": "string" },
+        "cueBadge": { "type": "string" },
+        "cuePrompt": { "type": "string" },
+        "cueBullets": { "type": "array", "items": { "type": "string" } },
+        "arcSteps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "desc"],
+            "properties": {
+              "title": { "type": "string" },
+              "desc": { "type": "string" }
+            }
+          }
+        },
+        "followUps": { "type": "array", "items": { "type": "string" } },
+        "followUpCards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["question"],
+            "properties": {
+              "question": { "type": "string" },
+              "cueHtml": { "type": "string" }
+            }
+          }
+        },
+        "auditItems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "consolidation": {
+      "type": "object",
+      "required": ["journalPrompts"],
+      "properties": {
+        "tabName": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "journalHeading": { "type": "string" },
+        "journalIntro": { "type": "string" },
+        "journalPrompts": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "placeholder"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "labelHtml": { "type": "string" },
+              "placeholder": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "extraClips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "voice"],
+        "properties": {
+          "text": { "type": "string" },
+          "voice": { "enum": ["us_male", "us_female", "uk_male", "uk_female"] }
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 {
+  "profile_id": "mason",
   "learner_name": "Mason",
+  "native_language": "zh-CN",
   "current_level": {
     "cefr_estimate": "B1+ to Low B2",
     "ielts_speaking_estimate": "5.5 - 6.0",
@@ -47,5 +49,14 @@
     "idiomatic_chunks_and_pragmatics": 0.25,
     "connected_speech_and_listening": 0.25,
     "logical_structuring_and_storytelling": 0.25
-  }
+  },
+  "weekly_rotation": [
+    { "day": "Monday", "track": "Global Living", "focus": "Global Living & Everyday Encounters (Cafes, transit, unexpected snags)" },
+    { "day": "Tuesday", "track": "Tech & Engineering", "focus": "Tech, Engineering & Clear Explaining (Rail firmware analogies, trade-offs)" },
+    { "day": "Wednesday", "track": "Social Connection", "focus": "Social Connection & Cross-Cultural Chat (Warm openers, empathy, banter)" },
+    { "day": "Thursday", "track": "Outdoors & Travel", "focus": "Outdoors, Travel & Visual Storytelling (Hiking, cycling, photography light)" },
+    { "day": "Friday", "track": "Cinema & Culture", "focus": "Cinema, Culture & Humanistic Worlds (Film pacing, local history & arts)" },
+    { "day": "Saturday", "track": "Deep Thinking", "focus": "Deep Thinking & Structured Expression (Nuanced debates & Part 2/3 logic)" },
+    { "day": "Sunday", "track": "Weekly Synthesis", "focus": "Weekly Synthesis & Boss Challenge (Multi-turn unscripted integration)" }
+  ]
 }

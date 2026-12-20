@@ -13,6 +13,8 @@ Usage:
 from __future__ import annotations
 
 import json
+import platform
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -112,20 +114,35 @@ def normalize_text(text: str) -> str:
     )
 
 
-def wav_to_m4a(wav_path: Path, m4a_path: Path) -> None:
-    subprocess.run(
-        [
-            "/usr/bin/afconvert",
-            "-f", "m4af",
-            "-d", "aac",
-            "-b", "64000",
-            str(wav_path),
-            str(m4a_path),
-        ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
+def encode_audio(wav_path: Path, out_dir: Path, cid: str) -> tuple[Path, str]:
+    """Encode WAV -> .m4a using macOS afconvert or cross-platform ffmpeg; fall back to .wav."""
+    m4a_path = out_dir / f"{cid}.m4a"
+    if m4a_path.exists() and m4a_path.stat().st_size >= 1000:
+        return m4a_path, m4a_path.name
+
+    if platform.system() == "Darwin" and Path("/usr/bin/afconvert").exists():
+        subprocess.run(
+            ["/usr/bin/afconvert", "-f", "m4af", "-d", "aac", "-b", "64000", str(wav_path), str(m4a_path)],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return m4a_path, m4a_path.name
+
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if ffmpeg_bin:
+        subprocess.run(
+            [ffmpeg_bin, "-y", "-i", str(wav_path), "-c:a", "aac", "-b:a", "64k", str(m4a_path)],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return m4a_path, m4a_path.name
+
+    # Pure offline cross-platform fallback if neither afconvert nor ffmpeg is installed
+    wav_out = out_dir / f"{cid}.wav"
+    shutil.copyfile(wav_path, wav_out)
+    return wav_out, wav_out.name
 
 
 def process_clips_file(kokoro: Kokoro, clips_json_path: Path) -> None:
@@ -144,15 +161,20 @@ def process_clips_file(kokoro: Kokoro, clips_json_path: Path) -> None:
             raw_text = " ".join(str(clip["text"]).strip().split())
             synth_text = normalize_text(raw_text)
             voice_name, lang = VOICE_MAP.get(clip.get("voice", "us_male"), ("am_michael", "en-us"))
-            out_m4a = out_dir / f"{cid}.m4a"
 
-            if not out_m4a.exists() or out_m4a.stat().st_size < 1000:
+            existing_m4a = out_dir / f"{cid}.m4a"
+            existing_wav = out_dir / f"{cid}.wav"
+            if existing_m4a.exists() and existing_m4a.stat().st_size >= 1000:
+                out_name = existing_m4a.name
+            elif existing_wav.exists() and existing_wav.stat().st_size >= 1000:
+                out_name = existing_wav.name
+            else:
                 samples, sr = kokoro.create(synth_text, voice=voice_name, speed=1.0, lang=lang)
                 sf.write(str(tmp_wav), samples, sr)
-                wav_to_m4a(tmp_wav, out_m4a)
+                _, out_name = encode_audio(tmp_wav, out_dir, cid)
                 generated += 1
 
-            rel = f"audio/{out_dir.name}/{cid}.m4a"
+            rel = f"audio/{out_dir.name}/{out_name}"
             manifest[cid] = rel
             by_text[raw_text] = rel
 

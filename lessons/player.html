@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oral English Studio — Lesson Player</title>
+  <link rel="stylesheet" href="../assets/lesson-core.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="../index.html">&larr; Dashboard</a>
+        <span class="badge" id="topDateBadge">Loading...</span>
+        <span class="badge amber" id="topTrackBadge">Daily Lesson</span>
+      </div>
+      <div class="topbar-controls">
+        <div class="session-timer" id="sessionTimerBox" title="Active Session + Consolidation">
+          <span id="sessionPhaseLabel">40m Active</span>
+          <strong id="sessionClock">40:00</strong>
+          <button class="btn" id="sessionToggleBtn" type="button" style="padding:3px 8px; font-size:0.78rem;">Start</button>
+        </div>
+        <select id="accentSelect" class="select" aria-label="Preferred Accent">
+          <option value="en-US">Accent: US (Primary)</option>
+          <option value="en-GB">Accent: UK (Mix)</option>
+        </select>
+        <select id="speedSelect" class="select" aria-label="Speech Speed">
+          <option value="0.82">Speed: 0.8x</option>
+          <option value="1.0" selected>Speed: 1.0x</option>
+          <option value="1.15">Speed: 1.15x</option>
+        </select>
+        <button id="themeBtn" class="btn" type="button">Light</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" id="lessonRoot">
+    <section class="hero" id="loadingCard">
+      <h1>Loading interactive lesson...</h1>
+      <p>Preparing studio audio, active-recall modules, and speaking drills.</p>
+    </section>
+  </main>
+
+  <script src="../plan/dashboard-data.js" onerror="window.ORAL_STUDIO_DATA=window.ORAL_STUDIO_DATA||{}"></script>
+  <script src="../assets/audio-engine.js"></script>
+  <script src="../assets/lesson-core.js"></script>
+  <script>
+    (function () {
+      const root = document.getElementById("lessonRoot");
+      const params = new URLSearchParams(window.location.search);
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function loadScript(src) {
+        return new Promise((resolve) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.onload = () => resolve(true);
+          s.onerror = () => resolve(false);
+          document.body.appendChild(s);
+        });
+      }
+
+      function resolveTargetDate() {
+        const q = params.get("date");
+        if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+        const data = window.ORAL_STUDIO_DATA || {};
+        const lessons = Array.isArray(data.lessons) ? data.lessons : [];
+        const jsonLessons = lessons
+          .filter(l => String(l.file || "").includes("player.html"))
+          .sort((a, b) => b.date.localeCompare(a.date));
+        if (jsonLessons.length) return jsonLessons[0].date;
+        return lessons.length ? lessons[lessons.length - 1].date : "";
+      }
+
+      function renderMissing(dateStr) {
+        LessonCore.initTheme();
+        document.getElementById("topDateBadge").textContent = dateStr || "Not Found";
+        root.innerHTML = `
+          <section class="hero">
+            <h1>Lesson Data Not Found${dateStr ? ` (${esc(dateStr)})` : ""}</h1>
+            <p style="margin-bottom:16px;">Could not load <code>lessons/data/${esc(dateStr || "YYYY-MM-DD")}.js</code> or <code>.json</code>. Make sure you ran <code>python3 scripts/build_dashboard_data.py</code> or picked a valid date from the dashboard.</p>
+            <a class="btn primary" href="../index.html" style="text-decoration:none;">&larr; Back to Dashboard</a>
+          </section>
+        `;
+      }
+
+      async function loadLessonPayload(dateStr) {
+        if (!dateStr) return null;
+        window.ORAL_LESSON_DATA = null;
+        // 1. Offline-safe compiled script bundle (works over file://)
+        await loadScript(`data/${dateStr}.js`);
+        if (window.ORAL_LESSON_DATA && window.ORAL_LESSON_DATA.date === dateStr) {
+          return window.ORAL_LESSON_DATA;
+        }
+        // 2. Fallback to fetch(data/<date>.json) over HTTP(S)
+        try {
+          const resp = await fetch(`data/${dateStr}.json`);
+          if (resp.ok) {
+            const json = await resp.json();
+            window.ORAL_LESSON_DATA = json;
+            return json;
+          }
+        } catch {}
+        return null;
+      }
+
+      function renderWidgetHtml(widget, wIdx) {
+        if (widget.type === "logic_stance_builder") {
+          const stances = widget.stances || {};
+          const keys = Object.keys(stances);
+          const defKey = widget.defaultStance && stances[widget.defaultStance] ? widget.defaultStance : keys[0];
+          return `
+            <div class="logic-builder" data-widget-idx="${wIdx}">
+              <div class="card-row">
+                <div>
+                  <h3 style="font-size:1rem;">${esc(widget.title)}</h3>
+                  <p class="muted">${esc(widget.subtitle || "")}</p>
+                </div>
+                <button class="btn" id="speakLogicBtn_${wIdx}" type="button">&#128266; Hear Logic Flow</button>
+              </div>
+              <div class="stance-tabs">
+                ${keys.map(k => `<button class="btn ${k === defKey ? "active" : ""}" data-stance="${esc(k)}" type="button">${esc(stances[k].label || k)}</button>`).join("")}
+              </div>
+              <div class="logic-steps" id="logicSteps_${wIdx}"></div>
+            </div>
+          `;
+        }
+        if (widget.type === "escalation_ladder") {
+          return `
+            <div class="ladder-wrap" data-widget-idx="${wIdx}">
+              <div class="card-row">
+                <div>
+                  <h3 style="font-size:1rem;">${esc(widget.title)}</h3>
+                  <p class="muted">${esc(widget.subtitle || "")}</p>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button class="btn active" id="ladderWarmBtn_${wIdx}" type="button">Warm Native Flow</button>
+                  <button class="btn" id="ladderStiffBtn_${wIdx}" type="button">Stiff Textbook Mode</button>
+                </div>
+              </div>
+              <div class="ladder-steps" id="ladderSteps_${wIdx}"></div>
+            </div>
+          `;
+        }
+        return "";
+      }
+
+      function mountWidgets(widgets, extraClips) {
+        (widgets || []).forEach((widget, wIdx) => {
+          if (widget.type === "logic_stance_builder") {
+            const stances = widget.stances || {};
+            const keys = Object.keys(stances);
+            let current = widget.defaultStance && stances[widget.defaultStance] ? widget.defaultStance : keys[0];
+            const box = document.querySelector(`[data-widget-idx="${wIdx}"]`);
+            const stepsEl = document.getElementById(`logicSteps_${wIdx}`);
+            const speakBtn = document.getElementById(`speakLogicBtn_${wIdx}`);
+
+            function renderSteps() {
+              const data = stances[current] || { steps: [] };
+              stepsEl.innerHTML = (data.steps || []).map(s => `
+                <div class="logic-tile">
+                  <strong>${esc(s.label)}</strong>
+                  <span>${esc(s.text)}</span>
+                </div>
+              `).join("");
+            }
+
+            if (box) {
+              box.querySelectorAll("[data-stance]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                  current = btn.dataset.stance;
+                  box.querySelectorAll("[data-stance]").forEach(b => b.classList.toggle("active", b === btn));
+                  renderSteps();
+                });
+              });
+            }
+            if (speakBtn) {
+              speakBtn.addEventListener("click", () => {
+                const full = ((stances[current] && stances[current].steps) || []).map(s => s.text).join(" ");
+                window.OralAudio.speak({ clipId: `logic_${current}`, text: full, lang: "en-US", gender: "male" });
+              });
+            }
+            renderSteps();
+          } else if (widget.type === "escalation_ladder") {
+            const modes = widget.modes || { warm: [], stiff: [] };
+            let mode = "warm";
+            const stepsEl = document.getElementById(`ladderSteps_${wIdx}`);
+            const warmBtn = document.getElementById(`ladderWarmBtn_${wIdx}`);
+            const stiffBtn = document.getElementById(`ladderStiffBtn_${wIdx}`);
+
+            function renderLadder() {
+              const items = modes[mode] || [];
+              stepsEl.innerHTML = items.map((item, idx) => `
+                <div class="ladder-card ${mode}">
+                  <div>
+                    <span class="badge ${mode === "warm" ? "green" : "amber"}" style="margin-bottom:6px;">${esc(item.stage)}</span>
+                    <p style="font-size:0.88rem;">${esc(item.text)}</p>
+                  </div>
+                  ${mode === "warm"
+                    ? `<button class="btn" type="button" data-ladder-idx="${idx}" style="align-self:flex-start; padding:4px 9px; font-size:0.8rem;">&#128266; Hear Warm Delivery</button>`
+                    : `<span class="muted" style="font-size:0.78rem;">Avoid: feels robotic or abrupt</span>`}
+                </div>
+              `).join("");
+
+              stepsEl.querySelectorAll("[data-ladder-idx]").forEach(b => {
+                b.addEventListener("click", () => {
+                  const i = Number(b.dataset.ladderIdx);
+                  const txt = modes.warm[i] ? modes.warm[i].text : "";
+                  window.OralAudio.speak({ clipId: `extra_${i}`, text: txt, lang: "en-US", gender: "male" });
+                });
+              });
+            }
+
+            if (warmBtn && stiffBtn) {
+              warmBtn.addEventListener("click", () => {
+                mode = "warm";
+                warmBtn.classList.add("active");
+                stiffBtn.classList.remove("active");
+                renderLadder();
+              });
+              stiffBtn.addEventListener("click", () => {
+                mode = "stiff";
+                stiffBtn.classList.add("active");
+                warmBtn.classList.remove("active");
+                renderLadder();
+              });
+            }
+            renderLadder();
+          }
+        });
+      }
+
+      function safeHtml(str) {
+        return LessonCore.sanitizeInlineHtml(str);
+      }
+
+      function renderLessonDom(lesson) {
+        const profile = LessonCore.getProfile();
+        const activeMin = Number(profile.activeMinutes || 40);
+        const reviewMin = Number(profile.reviewMinutes || 20);
+
+        document.title = `${lesson.date} · ${lesson.title}`;
+        document.getElementById("topDateBadge").textContent = `Day ${lesson.day} · ${lesson.date}`;
+        const shortDay = String(lesson.weekday || "").slice(0, 3);
+        document.getElementById("topTrackBadge").textContent = shortDay ? `${shortDay} · ${lesson.track}` : lesson.track;
+
+        document.getElementById("sessionPhaseLabel").textContent = `${activeMin}m Active`;
+        document.getElementById("sessionClock").textContent = LessonCore.fmtClock(activeMin * 60);
+
+        const wMeta = lesson.warmupMeta || {};
+        const lMeta = lesson.listening || {};
+        const cMeta = lesson.chunksMeta || {};
+        const sMeta = lesson.shadowingMeta || {};
+        const rMeta = lesson.roleplayMeta || {};
+        const iMeta = lesson.ielts || {};
+        const pMeta = lesson.consolidation || {};
+        const m6WidgetsHtml = (lesson.widgets || [])
+          .filter(w => !w.module || w.module === "m6")
+          .map((w, idx) => renderWidgetHtml(w, idx))
+          .join("");
+
+        const followUpCards = Array.isArray(iMeta.followUpCards) && iMeta.followUpCards.length
+          ? iMeta.followUpCards
+          : (iMeta.followUps || []).map(q => ({ question: q, cueHtml: "" }));
+
+        const journalPrompts = Array.isArray(pMeta.journalPrompts) && pMeta.journalPrompts.length
+          ? pMeta.journalPrompts
+          : [
+              { id: "j1", labelHtml: "1) Use one chunk from today to describe a real moment from your work or hobbies:", placeholder: "Write your own sentence here..." },
+              { id: "j2", labelHtml: "2) Use another chunk to react naturally in a conversation with a new friend:", placeholder: "Write your own sentence here..." },
+              { id: "j3", labelHtml: "3) Connect a third chunk to a travel, film, or future goal:", placeholder: "Write your own sentence here..." }
+            ];
+
+        root.innerHTML = `
+          <section class="hero">
+            <div class="hero-meta">
+              <span>Target Level: ${esc(lesson.targetLevel || "B1+ → B2 Fluency")}</span>
+              <span>&middot;</span>
+              <span>Audio Engine: Local Kokoro-82M Studio Neural</span>
+              ${lesson.modeNote ? `<span>&middot;</span><span>3D Note: ${esc(lesson.modeNote)}</span>` : ""}
+            </div>
+            <h1>${esc(lesson.title)}</h1>
+            <p>${safeHtml(lesson.heroDescription || esc(lesson.summary))}</p>
+            <div class="goal-strip">
+              ${(lesson.goals || []).map(g => `
+                <div class="goal-item">
+                  <strong>${esc(g.label)}</strong>
+                  ${safeHtml(g.text)}
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <nav class="module-nav" id="moduleNav" aria-label="Lesson Modules">
+            <button class="nav-tab active" data-tab="m1" type="button">
+              <span class="tab-num">1 &middot; 5 min</span>
+              <span class="tab-name">${esc(wMeta.tabName || "Warm-Up")}</span>
+            </button>
+            <button class="nav-tab" data-tab="m2" type="button">
+              <span class="tab-num">2 &middot; 7 min</span>
+              <span class="tab-name">${esc(lMeta.tabName || "Blind Listening")}</span>
+            </button>
+            <button class="nav-tab" data-tab="m3" type="button">
+              <span class="tab-num">3 &middot; 8 min</span>
+              <span class="tab-name">${esc(cMeta.tabName || "Native Chunk Lab")}</span>
+            </button>
+            <button class="nav-tab" data-tab="m4" type="button">
+              <span class="tab-num">4 &middot; 7 min</span>
+              <span class="tab-name">${esc(sMeta.tabName || "Shadowing Studio")}</span>
+            </button>
+            <button class="nav-tab" data-tab="m5" type="button">
+              <span class="tab-num">5 &middot; 7 min</span>
+              <span class="tab-name">${esc(rMeta.tabName || "Tiered Role-Play")}</span>
+            </button>
+            <button class="nav-tab" data-tab="m6" type="button">
+              <span class="tab-num">6 &middot; 6 min</span>
+              <span class="tab-name">${esc(iMeta.tabName || "IELTS Output")}</span>
+            </button>
+            <button class="nav-tab" data-tab="m7" type="button">
+              <span class="tab-num">Part B &middot; ${reviewMin} min</span>
+              <span class="tab-name">${esc(pMeta.tabName || "Review & Export")}</span>
+            </button>
+          </nav>
+
+          <!-- MODULE 1: WARM-UP -->
+          <section class="module-panel active" id="m1">
+            <div class="module-header">
+              <div>
+                <h2>${esc(wMeta.title || "Module 1: Active Recall Warm-Up")}</h2>
+                <p>${safeHtml(wMeta.subtitle || "Speak your natural answer out loud first, then reveal and listen.")}</p>
+              </div>
+              <span class="badge ${esc(wMeta.badgeClass || "green")}">${esc(wMeta.badge || "5 minutes")}</span>
+            </div>
+            <div class="upgrade-grid" id="warmupContainer"></div>
+            <div class="module-footer">
+              <span class="muted">${esc(wMeta.footerNote || "Rating items here keeps your Global SRS schedule accurate.")}</span>
+              <button class="btn primary" data-next="m2" type="button">Mark Done &rarr; ${esc(lMeta.tabName || "Blind Listening")}</button>
+            </div>
+          </section>
+
+          <!-- MODULE 2: BLIND LISTENING -->
+          <section class="module-panel" id="m2">
+            <div class="module-header">
+              <div>
+                <h2>${esc(lMeta.title || "Module 2: Context Immersion & Blind Listening")}</h2>
+                <p>${safeHtml(lMeta.sceneHtml || "")}</p>
+              </div>
+              <span class="badge">7 minutes</span>
+            </div>
+            <div class="dialogue-controls">
+              <button class="btn primary" id="playDialogueBtn" type="button">${esc(lMeta.playLabel || "▶ Play Full Dialogue")}</button>
+              <button class="btn" id="stopAudioBtn" type="button">&#9632; Stop Audio</button>
+              <button class="btn" id="toggleTranscriptBtn" type="button">Reveal Full Transcript</button>
+              <span class="muted">Click any blurred line to peek at only what you missed.</span>
+            </div>
+            <div id="dialogueContainer"></div>
+            <div class="quiz-block">
+              <h3 style="font-size:1rem; margin-bottom:10px;">Listening Comprehension Check</h3>
+              <div id="quizContainer"></div>
+            </div>
+            <div class="module-footer">
+              <button class="btn" data-goto="m1" type="button">&larr; Back</button>
+              <button class="btn primary" data-next="m3" type="button">Mark Done &rarr; ${esc(cMeta.tabName || "Native Chunk Lab")}</button>
+            </div>
+          </section>
+
+          <!-- MODULE 3: NATIVE CHUNK LAB -->
+          <section class="module-panel" id="m3">
+            <div class="module-header">
+              <div>
+                <h2>${esc(cMeta.title || `Module 3: Native Chunk Lab (${(lesson.chunks || []).length} Expressions)`)}</h2>
+                <p>${safeHtml(cMeta.subtitle || "Compare textbook English against what native speakers actually say.")}</p>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <button class="btn" id="recallToggleBtn" type="button">Active Recall Mode: OFF</button>
+                <span class="badge">8 minutes</span>
+              </div>
+            </div>
+            <div class="chunk-grid" id="chunkGrid"></div>
+            <div class="module-footer">
+              <button class="btn" data-goto="m2" type="button">&larr; Back</button>
+              <button class="btn primary" data-next="m4" type="button">Mark Done &rarr; ${esc(sMeta.tabName || "Shadowing Studio")}</button>
+            </div>
+          </section>
+
+          <!-- MODULE 4: SHADOWING STUDIO -->
+          <section class="module-panel" id="m4">
+            <div class="module-header">
+              <div>
+                <h2>${esc(sMeta.title || "Module 4: Connected Speech & Shadowing Studio")}</h2>
+                <p>${safeHtml(sMeta.subtitle || "Loop 3x, record yourself, and compare your rhythm directly against the model.")}</p>
+              </div>
+              <span class="badge">7 minutes</span>
+            </div>
+            <div id="micNotice" class="notice" style="display:none;"></div>
+            <div id="shadowingContainer"></div>
+            <div class="module-footer">
+              <button class="btn" data-goto="m3" type="button">&larr; Back</button>
+              <button class="btn primary" data-next="m5" type="button">Mark Done &rarr; ${esc(rMeta.tabName || "Tiered Role-Play")}</button>
+            </div>
+          </section>
+
+          <!-- MODULE 5: ROLE-PLAY -->
+          <section class="module-panel" id="m5">
+            <div class="module-header">
+              <div>
+                <h2>${esc(rMeta.title || "Module 5: 3-Tier Progressive Role-Play")}</h2>
+                <p>${safeHtml(rMeta.scenarioHtml || "")}</p>
+              </div>
+              <span class="badge">7 minutes</span>
+            </div>
+            <div class="tier-bar" role="group" aria-label="Role-Play Difficulty">
+              <button class="btn active" data-tier="1" type="button">Tier 1: Guided Model</button>
+              <button class="btn" data-tier="2" type="button">Tier 2: Chunk Cues Only</button>
+              <button class="btn" data-tier="3" type="button">Tier 3: ${Number(rMeta.timerSeconds || 10)}s Blind Pressure</button>
+            </div>
+            <div class="rp-stage" id="roleplayStage"></div>
+            <div class="module-footer">
+              <button class="btn" data-goto="m4" type="button">&larr; Back</button>
+              <button class="btn primary" data-next="m6" type="button">Mark Done &rarr; ${esc(iMeta.tabName || "IELTS Output")}</button>
+            </div>
+          </section>
+
+          <!-- MODULE 6: STRUCTURED OUTPUT + WIDGETS -->
+          <section class="module-panel" id="m6">
+            <div class="module-header">
+              <div>
+                <h2>${esc(iMeta.title || "Module 6: IELTS Part 2 & Part 3 Structured Output")}</h2>
+                <p>${safeHtml(iMeta.subtitle || "Use the 1-minute prep scratchpad, then record your 2-minute structured monologue.")}</p>
+              </div>
+              <span class="badge">6 minutes</span>
+            </div>
+
+            ${m6WidgetsHtml}
+
+            <div class="cue-card">
+              <div class="card-row" style="margin-bottom:6px;">
+                <strong>${esc(iMeta.cueTitle || "Part 2 Cue Card")}</strong>
+                <span class="badge green">${esc(iMeta.cueBadge || "2-Min Monologue")}</span>
+              </div>
+              <p style="font-size:1rem; font-weight:600;">${safeHtml(iMeta.cuePrompt || "")}</p>
+              <ul>
+                ${(iMeta.cueBullets || []).map(b => `<li>${safeHtml(b)}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-row">
+                <div>
+                  <div class="muted" id="ieltsPhaseLabel">Ready &middot; 1-Min Prep or 2-Min Speak</div>
+                  <div class="big-timer" id="ieltsClock">01:00</div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn" id="startPrepBtn" type="button">Start 1-Min Prep</button>
+                  <button class="btn primary" id="startSpeakBtn" type="button">Start 2-Min Speak + Record</button>
+                  <button class="btn" id="stopIeltsBtn" type="button">Stop</button>
+                </div>
+              </div>
+              <div class="arc-grid">
+                ${(iMeta.arcSteps || []).map((st, idx) => `
+                  <div class="arc-step" data-arc="${idx}">
+                    <strong>${esc(st.title)}</strong>
+                    ${safeHtml(st.desc)}
+                  </div>
+                `).join("")}
+              </div>
+              <textarea id="prepNotes" class="textarea" placeholder="Write bullet keywords ONLY during your 1-min prep..."></textarea>
+              <div id="ieltsPlaybackWrap" style="margin-top:10px; display:none;">
+                <audio id="ieltsAudio" controls style="max-width:100%;"></audio>
+              </div>
+            </div>
+
+            ${followUpCards.length ? `
+              <div class="card">
+                <h3 style="font-size:1rem; margin-bottom:10px;">Part 3 Follow-Up Questions (Speak for 30&ndash;45s each)</h3>
+                ${followUpCards.map((fq, idx) => `
+                  <div class="card" style="background:var(--surface); ${idx === followUpCards.length - 1 ? "margin-bottom:0;" : ""}">
+                    <p><strong>Q${idx + 1}:</strong> ${esc(fq.question)}</p>
+                    ${fq.cueHtml ? `<p class="muted" style="margin-top:4px;"><strong>PREP Cue:</strong> ${safeHtml(fq.cueHtml)}</p>` : ""}
+                    <button class="btn" style="margin-top:8px;" data-followup-q="${esc(fq.question)}" type="button">&#128266; Listen to Examiner</button>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            <div class="card">
+              <h3 style="font-size:1rem;">IELTS 4-Pillar Self-Audit</h3>
+              <div class="checklist" id="auditChecklist"></div>
+            </div>
+
+            <div class="module-footer">
+              <button class="btn" data-goto="m5" type="button">&larr; Back</button>
+              <button class="btn primary" data-next="m7" type="button">Finish ${activeMin}m Active &rarr; ${reviewMin}-Min Consolidation</button>
+            </div>
+          </section>
+
+          <!-- MODULE 7: PART B CONSOLIDATION -->
+          <section class="module-panel" id="m7">
+            <div class="module-header">
+              <div>
+                <h2>${esc(pMeta.title || `Part B: ${reviewMin}-Minute Consolidation & Review Hub`)}</h2>
+                <p>${pMeta.subtitle || "Active Flashcard Sprint → Personal Output Journal → Study Note Export."}</p>
+              </div>
+              <span class="badge green">${reviewMin} minutes</span>
+            </div>
+
+            <div class="card">
+              <div class="card-row" style="margin-bottom:12px;">
+                <div>
+                  <h3 style="font-size:1rem;">1. Active Flashcard Sprint</h3>
+                  <p class="muted">Say the full English expression out loud before flipping.</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn active" id="fcFilterAll" type="button">All (${(lesson.chunks || []).length})</button>
+                  <button class="btn" id="fcFilterFocus" type="button">Bookmarked / Shaky Only</button>
+                </div>
+              </div>
+              <div class="flashcard-box" id="flashcardBox"></div>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:1rem; margin-bottom:4px;">2. ${esc(pMeta.journalHeading || "Personalization Output Journal")}</h3>
+              ${pMeta.journalIntro ? `<p class="muted" style="margin-bottom:12px;">${safeHtml(pMeta.journalIntro)}</p>` : ""}
+              <div class="journal-grid">
+                ${journalPrompts.map(jp => `
+                  <div>
+                    <label class="muted" for="${esc(jp.id)}">${jp.labelHtml ? safeHtml(jp.labelHtml) : esc(jp.label || "")}</label>
+                    <textarea id="${esc(jp.id)}" class="textarea" placeholder="${esc(jp.placeholder || "Write your own sentence here...")}"></textarea>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-row" style="margin-bottom:10px;">
+                <div>
+                  <h3 style="font-size:1rem;">3. Export Tonight's Study Note</h3>
+                  <p class="muted">Save your mastered chunks, focus items, and personal sentences.</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn primary" id="copyMdBtn" type="button">Copy Markdown</button>
+                  <button class="btn" id="downloadMdBtn" type="button">Download .md</button>
+                </div>
+              </div>
+              <pre id="mdPreview" class="md-preview"></pre>
+            </div>
+
+            <div class="module-footer">
+              <button class="btn" data-goto="m6" type="button">&larr; Back to IELTS Drill</button>
+              <a class="btn" href="../index.html" style="text-decoration:none;">Return to Dashboard &rarr;</a>
+            </div>
+          </section>
+        `;
+
+        // Wire Part 3 follow-up examiner clips
+        root.querySelectorAll("[data-followup-q]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (window.speakText) window.speakText(btn.dataset.followupQ);
+          });
+        });
+
+        // Boot LessonCore standard modules
+        LessonCore.initStandard({
+          lessonDate: lesson.date,
+          topic: `${lesson.title} (${lesson.track})`,
+          warmups: lesson.warmups,
+          warmupOpts: {
+            badgePrefix: wMeta.badgePrefix || "SRS Recall",
+            badgeClass: wMeta.badgeClass !== undefined ? wMeta.badgeClass : "green",
+            revealLabel: wMeta.revealLabel || "Reveal Native Upgrade",
+            ratings: wMeta.ratings
+          },
+          dialogue: lMeta.dialogue,
+          quiz: lMeta.quiz,
+          chunks: lesson.chunks,
+          shadowing: lesson.shadowing,
+          roleplay: lesson.roleplay,
+          roleplayOpts: {
+            timerSeconds: Number(rMeta.timerSeconds || 10)
+          },
+          auditItems: iMeta.auditItems,
+          journalHeading: pMeta.journalHeading || "My 3 Personal Output Sentences"
+        });
+
+        mountWidgets(lesson.widgets, lesson.extraClips);
+      }
+
+      async function boot() {
+        const targetDate = resolveTargetDate();
+        const lesson = await loadLessonPayload(targetDate);
+        if (!lesson) {
+          renderMissing(targetDate);
+          return;
+        }
+        window.LESSON_AUDIO_MANIFEST = window.LESSON_AUDIO_MANIFEST || {};
+        await loadScript(`audio/${lesson.date}/manifest.js`);
+        if (window.OralAudio && typeof window.OralAudio.refreshVoices === "function") {
+          window.OralAudio.refreshVoices();
+        }
+        renderLessonDom(lesson);
+        // Re-sync Studio Neural badge after DOM mount
+        if (window.OralAudio && typeof window.OralAudio.refreshVoices === "function") {
+          window.OralAudio.refreshVoices();
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

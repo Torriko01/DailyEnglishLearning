@@ -77,8 +77,18 @@ def main() -> None:
         if inc:
             inc_ts = parse_iso(inc.get("lastReviewed") or inc.get("last_reviewed"))
             cur_ts = parse_iso(item.get("last_reviewed"))
-            if cur_ts and inc_ts and inc_ts < cur_ts:
+            inc_reviews = int(inc.get("reviews", 0))
+            is_stale = bool(cur_ts and (not inc_ts or inc_ts < cur_ts))
+            is_unreviewed_snapshot = (cur_ts is None and inc_ts is None and inc_reviews == 0)
+
+            if is_stale:
                 skipped_older += 1
+                # Still merge explicit bookmark flags safely without regressing stage/dates
+                if inc.get("bookmarked"):
+                    item["bookmarked"] = True
+            elif is_unreviewed_snapshot:
+                if "bookmarked" in inc and inc["bookmarked"]:
+                    item["bookmarked"] = True
             else:
                 rating = inc.get("lastRating", inc.get("last_rating"))
                 if rating not in VALID_RATINGS:
@@ -94,7 +104,7 @@ def main() -> None:
                 if "lapses" in inc:
                     item["lapses"] = max(int(item.get("lapses", 0)), int(inc["lapses"]))
                 if "reviews" in inc:
-                    item["reviews"] = max(int(item.get("reviews", 0)), int(inc["reviews"]))
+                    item["reviews"] = max(int(item.get("reviews", 0)), inc_reviews)
                 if "bookmarked" in inc:
                     item["bookmarked"] = bool(inc["bookmarked"])
                 updated_count += 1

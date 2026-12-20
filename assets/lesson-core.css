@@ -574,6 +574,63 @@ audio { height: 34px; max-width: 240px; }
   margin-top: 6px;
 }
 
+/* Declarative Widgets (JSON-Driven Logic Builder & Escalation Ladder) */
+.logic-builder {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.stance-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+.logic-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.logic-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 0.86rem;
+}
+.logic-tile strong {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+.ladder-wrap {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.ladder-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.ladder-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ladder-card.warm { border-color: var(--green); }
+.ladder-card.stiff { border-color: var(--red); }
+
 @media (max-width: 860px) {
   .three-shell { grid-template-columns: 1fr; }
 }

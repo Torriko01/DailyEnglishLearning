@@ -1,0 +1,557 @@
+{
+  "schema": "oral_lesson_v1",
+  "date": "2026-12-16",
+  "day": 5,
+  "weekday": "Wednesday",
+  "track": "Social Connection",
+  "title": "Turning Small Talk Into Real Friendship Across Cultures",
+  "summary": "Move beyond stiff textbook Q&A using a 4-stage Small-Talk Escalation Ladder, a Ljubljana café dialogue (UK+US), 10 social-connection chunks, and Tessa's 3-tier trailhead bakery role-play.",
+  "targetLevel": "B1+ → B2 Fluency",
+  "modeNote": "Pure 2D selected (warmth, tone & social flow focus)",
+  "heroDescription": "Your dream is traveling the world and making genuine friends everywhere you go. The secret isn't perfect grammar—it's knowing how to <strong>break the ice</strong> warmly, show active empathy, and offer a low-pressure next step without sounding like an interview.",
+  "goals": [
+    {
+      "label": "Listening Goal",
+      "text": "Catch natural warmth cues and casual invites in a US + UK café chat in Ljubljana."
+    },
+    {
+      "label": "Lexical Goal",
+      "text": "Master 10 social-connection chunks (<em>hit it off, no pressure at all, tag along, pick your brain</em>)."
+    },
+    {
+      "label": "Social Logic Goal",
+      "text": "Move smoothly along the 4-stage Escalation Ladder from opener &rarr; real friend plan."
+    }
+  ],
+  "warmupMeta": {
+    "tabName": "Day 4 SRS Recall",
+    "title": "",
+    "subtitle": "",
+    "badge": "5 minutes",
+    "badgePrefix": "Day 4 SRS",
+    "badgeClass": "green",
+    "revealLabel": "Reveal Native Transfer",
+    "footerNote": ""
+  },
+  "warmups": [
+    {
+      "id": "srs1",
+      "zh": "[Day 4 SRS 迁移] 简单来说，我想用一年时间慢慢骑行看世界，而不只是打卡拍照。",
+      "chinglish": "Simply speaking, I want to ride bike and see the world slowly.",
+      "native": "To put it simply, I'd love to spend a year biking across different cultures instead of rushing.",
+      "note": "Day 4's 'to put it simply / in plain English' makes life goals sound clear and grounded."
+    },
+    {
+      "id": "srs2",
+      "zh": "[Day 4 SRS 迁移] 你可以把旅途中的主动搭话想象成推开一扇半掩的门——对方随时可以礼貌关上，但经常会邀你进屋喝茶。",
+      "chinglish": "Talking to strangers is similar to opening a half-open door.",
+      "native": "Think of it like pushing a half-open door—people can politely decline, or welcome you right in.",
+      "note": "Day 4's 'think of it like...' turns social psychology into an instant mental image."
+    },
+    {
+      "id": "srs3",
+      "zh": "[Day 4 SRS 迁移] 那位老街摄影师表面上话不多，其实私底下对整座城的铁路历史了如指掌。",
+      "chinglish": "That photographer looks quiet, actually inside he knows all railway history.",
+      "native": "That street photographer seems quiet on the surface, but under the hood he knows every local rail line by heart.",
+      "note": "'Under the hood' playfully describes what someone carries beneath a quiet first impression."
+    },
+    {
+      "id": "srs4",
+      "zh": "[Day 4 SRS 迁移] 这个青旅公共区氛围超好，唯一的小问题是晚上太热闹了，想早睡得戴耳塞。",
+      "chinglish": "This hostel lounge is great, only problem is it's noisy at night.",
+      "native": "The hostel lounge has an amazing vibe—the catch is, it stays lively past midnight, so pack earplugs.",
+      "note": "Day 4's 'the catch is...' naturally introduces a practical caveat when sharing tips with friends."
+    }
+  ],
+  "listening": {
+    "tabName": "Blind Listening",
+    "title": "Module 2: Blind Listening — From Café Opener to Evening Plans",
+    "sceneHtml": "<strong>Scene:</strong> A riverside café in Ljubljana, Slovenia. Elena (UK) notices Marcus (US) wiping rain off his bike helmet and camera bag. Listen <strong>blind first</strong>.",
+    "playLabel": "▶ Play Full Dialogue (UK + US)",
+    "dialogue": [
+      {
+        "speaker": "Elena",
+        "gender": "female",
+        "accent": "en-GB",
+        "voice": "uk_female",
+        "text": "Rough morning out there, huh? That sudden downpour caught half the cyclists off guard.",
+        "html": "Rough morning out there, huh? That sudden downpour caught half the cyclists off guard."
+      },
+      {
+        "speaker": "Marcus",
+        "gender": "male",
+        "accent": "en-US",
+        "voice": "us_male",
+        "text": "Right? Nothing breaks the ice quite like getting soaked together! I'm Marcus, by the way. What brought you to Ljubljana?",
+        "html": "Right? Nothing <mark>breaks the ice</mark> quite like getting soaked together! I'm Marcus, by the way. <mark>What brought you to</mark> Ljubljana?"
+      },
+      {
+        "speaker": "Elena",
+        "gender": "female",
+        "accent": "en-GB",
+        "voice": "uk_female",
+        "text": "I'm Elena! Honestly, I wanted a slower base where I could hike in the morning and edit photos in the afternoon—no rush.",
+        "html": "I'm Elena! Honestly, I wanted a slower base where I could hike in the morning and edit photos in the afternoon—no rush."
+      },
+      {
+        "speaker": "Marcus",
+        "gender": "male",
+        "accent": "en-US",
+        "voice": "us_male",
+        "text": "Oh, I feel you on that completely. Once you get tired of rushing through big capitals, smaller cities feel like a breath of fresh air.",
+        "html": "Oh, <mark>I feel you on that</mark> completely. Once you get tired of rushing through big capitals, smaller cities feel like a breath of fresh air."
+      },
+      {
+        "speaker": "Elena",
+        "gender": "female",
+        "accent": "en-GB",
+        "voice": "uk_female",
+        "text": "Totally—looks like we're on the same wavelength! Hey, I'm actually thinking of grabbing a bite at the open-air market once the rain clears.",
+        "html": "Totally—looks like we're <mark>on the same wavelength</mark>! Hey, I'm actually thinking of <mark>grabbing a bite</mark> at the open-air market once the rain clears."
+      },
+      {
+        "speaker": "Marcus",
+        "gender": "male",
+        "accent": "en-US",
+        "voice": "us_male",
+        "text": "Ooh, mind if I tag along? I'd also love to pick your brain about good sunset viewpoints around the castle.",
+        "html": "Ooh, mind if I <mark>tag along</mark>? I'd also love to <mark>pick your brain</mark> about good sunset viewpoints around the castle."
+      },
+      {
+        "speaker": "Elena",
+        "gender": "female",
+        "accent": "en-GB",
+        "voice": "uk_female",
+        "text": "Of course! Or if you've got other plans later, no pressure at all—we could always grab a coffee tomorrow morning instead.",
+        "html": "Of course! Or if you've got other plans later, <mark>no pressure at all</mark>—we could always <mark>grab a coffee</mark> tomorrow morning instead."
+      },
+      {
+        "speaker": "Marcus",
+        "gender": "male",
+        "accent": "en-US",
+        "voice": "us_male",
+        "text": "No, today's wide open! Funny how easy it is to hit it off with people on the road—let's definitely keep in touch even after this week.",
+        "html": "No, today's wide open! Funny how easy it is to <mark>hit it off</mark> with people on the road—let's definitely <mark>keep in touch</mark> even after this week."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "1. How did Marcus start the conversation with Elena?",
+        "opts": [
+          "He asked where she bought her bicycle.",
+          "He joked warmly about the shared rain shower and asked what brought her to the city.",
+          "He offered to buy her lunch immediately."
+        ],
+        "ans": 1,
+        "exp": "Marcus echoed Elena's comment about the rain ('Nothing breaks the ice quite like getting soaked together!') and asked 'What brought you to Ljubljana?'"
+      },
+      {
+        "q": "2. Why did Elena suggest 'no pressure at all' after inviting Marcus to the market?",
+        "opts": [
+          "She wanted to give him a polite, comfortable way to decline if he was busy.",
+          "She changed her mind and didn't want company.",
+          "She was worried the market was already closed."
+        ],
+        "ans": 0,
+        "exp": "'No pressure at all' makes an invitation feel relaxed and respectful, never pushy."
+      },
+      {
+        "q": "3. What did Marcus want to ask Elena's advice about?",
+        "opts": [
+          "The best local train pass for Italy.",
+          "Good spots to shoot sunset views near the castle.",
+          "How to edit raw photos quickly."
+        ],
+        "ans": 1,
+        "exp": "Marcus says: 'I'd also love to pick your brain about good sunset viewpoints around the castle.'"
+      }
+    ]
+  },
+  "chunksMeta": {
+    "tabName": "Native Chunk Lab",
+    "title": "Module 3: Native Chunk Lab (10 Social Connection Expressions)",
+    "subtitle": "Replace stiff \"interrogation\" English with warm, low-pressure expressions that make strangers genuinely glad they met you."
+  },
+  "chunks": [
+    {
+      "id": "c1",
+      "phrase": "break the ice",
+      "zh": "打破僵局、自然开场破冰",
+      "register": "Universal / Warm",
+      "textbook": "start talking first so it's not awkward",
+      "nuance": "Comment on something shared right in front of both of you (weather, a long train delay, a cool camera) rather than asking personal questions cold.",
+      "examples": [
+        "Complimenting someone's bike or camera is the easiest way to break the ice.",
+        "Sharing trail snacks really helped break the ice with the other hikers."
+      ]
+    },
+    {
+      "id": "c2",
+      "phrase": "what brought you to...?",
+      "zh": "你是因为什么契机来到……的？",
+      "register": "Warm Conversational",
+      "textbook": "why did you come to this city?",
+      "nuance": "Sounds ten times warmer and more curious than 'Why are you here?'—never sounds like customs interrogation!",
+      "examples": [
+        "So what brought you to this tiny coastal town—work, or just wandering?",
+        "What brought you into documentary photography in the first place?"
+      ]
+    },
+    {
+      "id": "c3",
+      "phrase": "I hear you / I feel you on that",
+      "zh": "太理解你了 / 我懂你的感受",
+      "register": "Empathetic / Casual",
+      "textbook": "I understand and agree with your feeling",
+      "nuance": "Shows active listening before you add your own story—keeps conversation two-way instead of waiting for your turn to talk.",
+      "examples": [
+        "Oh, I feel you on that—packing up every single morning gets exhausting fast.",
+        "I hear you! Sometimes you just need a quiet day with zero itinerary."
+      ]
+    },
+    {
+      "id": "c4",
+      "phrase": "be on the same wavelength",
+      "zh": "频道一致、三观合拍、想到一块儿去了",
+      "register": "Warm / Expressive",
+      "textbook": "we think in the same way and match",
+      "nuance": "Lovely compliment when you realize a stranger shares your pace, humor, or values.",
+      "examples": [
+        "Ten minutes into talking about slow travel, we realized we were totally on the same wavelength.",
+        "It's rare to meet a teammate who's on the exact same wavelength about code quality."
+      ]
+    },
+    {
+      "id": "c5",
+      "phrase": "hit it off (right away)",
+      "zh": "一见如故、特别聊得来",
+      "register": "Conversational",
+      "textbook": "become good friends quickly when we first met",
+      "nuance": "Always describes mutual chemistry—never use it for just one person.",
+      "examples": [
+        "We met at a trailhead shelter during a storm and hit it off right away.",
+        "My cousin and my roommate hit it off immediately over old sci-fi movies."
+      ]
+    },
+    {
+      "id": "c6",
+      "phrase": "grab a bite / grab a coffee",
+      "zh": "顺便一起吃点东西 / 喝杯咖啡",
+      "register": "Casual / Low-Stakes",
+      "textbook": "go to a restaurant to have a meal together",
+      "nuance": "'Grab' keeps the invitation light, spontaneous, and zero-obligation.",
+      "examples": [
+        "A bunch of us are grabbing a bite at the night market later—wanna join?",
+        "Let's grab a quick coffee before your afternoon train!"
+      ]
+    },
+    {
+      "id": "c7",
+      "phrase": "tag along",
+      "zh": "顺道跟着一起去、蹭个伴",
+      "register": "Casual / Friendly",
+      "textbook": "go with you together to that place",
+      "nuance": "Humble, friendly way to ask to join someone's existing plan without imposing.",
+      "examples": [
+        "If you're cycling out to the lake tomorrow morning, mind if I tag along?",
+        "Feel free to tag along if you don't feel like eating dinner solo tonight."
+      ]
+    },
+    {
+      "id": "c8",
+      "phrase": "no pressure at all",
+      "zh": "完全没压力、看你方便就好",
+      "register": "Polite / Culturally Smart",
+      "textbook": "you don't have to say yes if you don't want",
+      "nuance": "Cross-cultural superpower! Gives people social breathing room, especially across UK/US/European politeness norms.",
+      "examples": [
+        "Here's my WhatsApp if you want to hike Friday—no pressure at all if you're wiped out!",
+        "Feel free to skip if you need an early night, no pressure at all."
+      ]
+    },
+    {
+      "id": "c9",
+      "phrase": "pick someone's brain",
+      "zh": "向某人请教经验、讨教内行门道",
+      "register": "Warm / Respectful",
+      "textbook": "ask you many questions to learn your advice",
+      "nuance": "Flatters the other person's expertise in a friendly, informal way—works for local travel tips AND tech!",
+      "examples": [
+        "Since you've lived here five years, I'd love to pick your brain about hidden cafés.",
+        "Can I pick your brain for five minutes about shooting street portraits in low light?"
+      ]
+    },
+    {
+      "id": "c10",
+      "phrase": "keep in touch / stay in the loop",
+      "zh": "保持联系 / 互通消息",
+      "register": "Warm / Closing",
+      "textbook": "continue to contact each other in the future",
+      "nuance": "Natural, genuine closer before exchanging socials or parting ways at a station.",
+      "examples": [
+        "Definitely keep in touch—let me know if you ever pass through my city!",
+        "Keep me in the loop if you end up organizing that weekend gravel ride."
+      ]
+    }
+  ],
+  "shadowingMeta": {
+    "tabName": "Shadowing Studio",
+    "title": "Module 4: Connected Speech & Warmth Shadowing Studio",
+    "subtitle": "In social English, warmth comes from gentle pitch rises and smooth linking—flat monotone makes polite invites sound suspicious. Loop 3x, record, and compare!"
+  },
+  "shadowing": [
+    {
+      "id": "s1",
+      "plain": "I'm Marcus, by the way—what brought you out to this corner of the world?",
+      "markup": "I'm <span class=\"stress\">MAR</span>cus, by<span class=\"reduced\"> the </span><span class=\"stress\">WAY</span><span class=\"pitch\">↗</span> — what <span class=\"stress\">BROUGHT</span><span class=\"link-arc\">‿</span>ya out <span class=\"reduced\">ta</span> <span class=\"stress\">THIS</span> corner<span class=\"reduced\"> of the </span><span class=\"stress\">WORLD</span><span class=\"pitch\">↗</span>?",
+      "tip": "Keep 'what brought ya' light and melodic. A gentle rise at the end invites a story instead of a one-word answer."
+    },
+    {
+      "id": "s2",
+      "plain": "Oh, I feel you on that completely—rushing through five cities burns you out fast.",
+      "markup": "<span class=\"stress\">OH</span><span class=\"pitch\">↗</span>, I <span class=\"stress\">FEEL</span><span class=\"link-arc\">‿</span>ya on <span class=\"stress\">THAT</span> com<span class=\"stress\">PLETE</span>ly<span class=\"pitch\">↘</span> — <span class=\"stress\">RUSH</span>ing through <span class=\"stress\">FIVE</span> cities <span class=\"stress\">BURNS</span><span class=\"link-arc\">‿</span>ya <span class=\"stress\">OUT</span> <span class=\"stress\">FAST</span><span class=\"pitch\">↘</span>.",
+      "tip": "Stress 'FEEL' and 'THAT' warmly to validate their experience before adding your own thought."
+    },
+    {
+      "id": "s3",
+      "plain": "Mind if I tag along? I'd love to pick your brain about the best sunset spots.",
+      "markup": "<span class=\"stress\">MIND</span><span class=\"link-arc\">‿</span>if<span class=\"link-arc\">‿</span>I <span class=\"stress\">TAG</span><span class=\"link-arc\">‿</span>a<span class=\"stress\">LONG</span><span class=\"pitch\">↗</span>? I'd <span class=\"stress\">LOVE</span> <span class=\"reduced\">ta</span> <span class=\"stress\">PICK</span> yer <span class=\"stress\">BRAIN</span> about<span class=\"reduced\"> the </span><span class=\"stress\">BEST</span> <span class=\"stress\">SUN</span>set spots<span class=\"pitch\">↘</span>.",
+      "tip": "Link 'Mind‿if‿I' smoothly ('min-di-fai'). Saying 'pick yer brain' with a smile in your voice makes people eager to help."
+    },
+    {
+      "id": "s4",
+      "plain": "No pressure at all—just let me know if you feel like grabbing a coffee tomorrow.",
+      "markup": "<span class=\"stress\">NO</span> <span class=\"stress\">PRES</span>sure at<span class=\"link-arc\">‿</span><span class=\"stress\">ALL</span><span class=\"pitch\">↗</span> — just <span class=\"reduced\">lem-me</span> <span class=\"stress\">KNOW</span> if<span class=\"link-arc\">‿</span>ya <span class=\"stress\">FEEL</span> like <span class=\"stress\">GRAB</span>bin' a <span class=\"stress\">COF</span>fee to<span class=\"stress\">MOR</span>row<span class=\"pitch\">↘</span>.",
+      "tip": "'let me' naturally blends into 'lem-me' in casual American English, keeping the invitation effortless."
+    }
+  ],
+  "roleplayMeta": {
+    "tabName": "Tiered Role-Play",
+    "title": "Module 5: 3-Tier Progressive Role-Play (Trailhead Bakery Chat)",
+    "scenarioHtml": "<strong>Scenario:</strong> You just finished a misty morning hike and stopped at a mountain bakery. A friendly local cyclist, <strong>Tessa (US)</strong>, notices your camera and strikes up a conversation.",
+    "timerSeconds": 10
+  },
+  "roleplay": [
+    {
+      "partnerName": "Tessa",
+      "partnerGender": "female",
+      "partnerAccent": "en-US",
+      "partnerVoice": "us_female",
+      "partner": "Whoa, you made it up to the bakery before the morning fog cleared too! Is that a full-frame camera? You must've gotten some unreal shots up on the ridge.",
+      "intent": "Respond warmly to her opener, break the ice, and ask what brought her to the trail.",
+      "cues": [
+        "break the ice",
+        "what brought you to"
+      ],
+      "model": "Ha, catching the mist before everyone wakes up is the best part! Thanks—yeah, morning light like this is hard to beat. I'm Mason, by the way. What brought you out to this trail so early?"
+    },
+    {
+      "partnerName": "Tessa",
+      "partnerGender": "female",
+      "partnerAccent": "en-US",
+      "partnerVoice": "us_female",
+      "partner": "I'm Tessa! Honestly, I live about twenty minutes away, and whenever work gets chaotic, biking up here before nine keeps me sane.",
+      "intent": "Show genuine empathy and connect over needing outdoor escapes from intense tech work.",
+      "cues": [
+        "I hear you / I feel you on that",
+        "on the same wavelength"
+      ],
+      "model": "Oh, I feel you on that completely! As a software engineer, getting outside away from screens keeps me sane too—sounds like we're totally on the same wavelength."
+    },
+    {
+      "partnerName": "Tessa",
+      "partnerGender": "female",
+      "partnerAccent": "en-US",
+      "partnerVoice": "us_female",
+      "partner": "Haha, totally! Are you just passing through for the weekend, or staying around here a few days?",
+      "intent": "Share your slow-travel plan and ask to learn her local insider spots.",
+      "cues": [
+        "pick your brain",
+        "off the beaten path (Day 2 SRS!)"
+      ],
+      "model": "I'm actually staying until Friday so I don't rush. Since you're a local, could I pick your brain for a second? Are there any quiet cycling roads around here that are a bit off the beaten path?"
+    },
+    {
+      "partnerName": "Tessa",
+      "partnerGender": "female",
+      "partnerAccent": "en-US",
+      "partnerVoice": "us_female",
+      "partner": "Oh, tons! In fact, I'm riding the old riverside loop tomorrow morning with two friends—super chill pace, coffee stop halfway.",
+      "intent": "Express excitement and ask lightly to join, keeping it low-pressure.",
+      "cues": [
+        "tag along",
+        "grab a coffee",
+        "no pressure at all"
+      ],
+      "model": "Whoa, that sounds incredible! If there's room for one more, mind if I tag along just to grab a coffee and check out the route? Totally no pressure at all if it's a closed crew though!"
+    },
+    {
+      "partnerName": "Tessa",
+      "partnerGender": "female",
+      "partnerAccent": "en-US",
+      "partnerVoice": "us_female",
+      "partner": "Are you kidding? The more the merrier! Let's swap contacts so I can text you the meetup spot.",
+      "intent": "Close warmly, celebrate hitting it off, and keep the connection open.",
+      "cues": [
+        "hit it off",
+        "keep in touch / stay in the loop"
+      ],
+      "model": "Awesome, thank you! Funny how easy it is to hit it off with fellow riders over morning pastries—definitely keep me in the loop for tomorrow, and let's keep in touch!"
+    }
+  ],
+  "widgets": [
+    {
+      "type": "escalation_ladder",
+      "module": "m6",
+      "title": "Interactive Small-Talk Escalation Ladder",
+      "subtitle": "Toggle between flat interview mode and natural friend-making flow.",
+      "modes": {
+        "warm": [
+          {
+            "stage": "1. Shared Opener",
+            "text": "Nothing breaks the ice quite like getting caught in the same mountain fog!"
+          },
+          {
+            "stage": "2. Curious Follow-Up",
+            "text": "I'm Mason, by the way—what brought you out to this neighborhood?"
+          },
+          {
+            "stage": "3. Empathetic Echo",
+            "text": "Oh, I feel you on that! Sounds like we're totally on the same wavelength."
+          },
+          {
+            "stage": "4. Low-Pressure Invite",
+            "text": "I'm grabbing a bite down the street later—feel free to tag along, no pressure at all!"
+          }
+        ],
+        "stiff": [
+          {
+            "stage": "1. Abrupt Opener",
+            "text": "Hello. What is your name and where are you from?"
+          },
+          {
+            "stage": "2. Interrogation Q",
+            "text": "Why did you come to this city? How many days will you stay?"
+          },
+          {
+            "stage": "3. Dead-End Reply",
+            "text": "I see. That is very interesting. Good for you."
+          },
+          {
+            "stage": "4. Heavy Invite",
+            "text": "Do you want to have dinner with me tonight? Please give me your phone number."
+          }
+        ]
+      }
+    }
+  ],
+  "ielts": {
+    "tabName": "Ladder & IELTS Drill",
+    "title": "Module 6: Escalation Ladder & IELTS Part 2/3 Storytelling",
+    "subtitle": "First compare stiff textbook questions against the 4-stage <strong>Warm Native Escalation Ladder</strong>, then record your 2-minute Part 2 story.",
+    "cueTitle": "Part 2 Cue Card",
+    "cueBadge": "2-Min Monologue",
+    "cuePrompt": "Describe a time you unexpectedly connected with a stranger or new acquaintance (while traveling, hiking, cycling, or at an event).",
+    "cueBullets": [
+      "Where you were and what helped <em>break the ice</em>",
+      "What shared interest put you <em>on the same wavelength</em>",
+      "Whether you <em>grabbed a bite</em> or <em>tagged along</em> on something together",
+      "Why you still <em>keep in touch</em> or remember that connection"
+    ],
+    "arcSteps": [
+      {
+        "title": "0:00–0:25 · Setting",
+        "desc": "<br />Where you met &amp; what <em>broke the ice</em>."
+      },
+      {
+        "title": "0:25–0:60 · Spark",
+        "desc": "<br />How you <em>hit it off</em> &amp; were <em>on the same wavelength</em>."
+      },
+      {
+        "title": "1:00–1:35 · Shared Moment",
+        "desc": "<br />How you <em>grabbed a bite</em> or <em>tagged along</em>."
+      },
+      {
+        "title": "1:35–2:00 · Lasting Bond",
+        "desc": "<br />How you <em>keep in touch</em> &amp; what stayed with you."
+      }
+    ],
+    "followUps": [
+      "Why do people sometimes find it easier to open up to strangers while traveling than to acquaintances back home?",
+      "How do cultural norms around small talk differ between countries, and how can travelers adapt respectfully?"
+    ],
+    "auditItems": [
+      {
+        "id": "a1",
+        "label": "Warmth & Empathy: Reacted to what my partner said ('I feel you on that') before asking my next question."
+      },
+      {
+        "id": "a2",
+        "label": "Lexical Resource: Used at least 3 social chunks naturally (e.g., break the ice, what brought you to, no pressure at all)."
+      },
+      {
+        "id": "a3",
+        "label": "Storytelling Flow: Connected opener -> shared spark -> activity -> lasting impression smoothly in 2 minutes."
+      },
+      {
+        "id": "a4",
+        "label": "Friendly Intonation: Kept rising, open pitch on questions and invitations instead of flat monotone."
+      }
+    ],
+    "followUpCards": [
+      {
+        "question": "Why do people sometimes find it easier to open up to strangers while traveling than to acquaintances back home?",
+        "cueHtml": "<strong>Scaffold:</strong> Shared novelty helps <em>break the ice</em> &rarr; <em>no pressure</em> of fixed social roles &rarr; easier to test if you're <em>on the same wavelength</em>."
+      },
+      {
+        "question": "How do cultural norms around small talk differ between countries, and how can travelers adapt respectfully?",
+        "cueHtml": "<strong>Scaffold:</strong> In some places chatting in line is warm; in others it feels intrusive &rarr; <em>it comes down to</em> reading body language and offering low-pressure exits (<em>no pressure at all</em>)."
+      }
+    ]
+  },
+  "consolidation": {
+    "tabName": "Review & Export",
+    "title": "Part B: 20-Minute Consolidation & Review Hub (20:40–21:00)",
+    "subtitle": "8 min Flashcard Sprint &rarr; 7 min Personal Output Journal &rarr; 5 min Markdown Study Note Export.",
+    "journalHeading": "My 3 Social Scripts",
+    "journalIntro": "Practice 3 realistic social lines you can genuinely use on your future world travels.",
+    "journalPrompts": [
+      {
+        "id": "j1",
+        "labelHtml": "1) A natural ice-breaker + follow-up you could say to a fellow cyclist or photographer abroad (use <code>break the ice</code> or <code>what brought you to</code>):",
+        "placeholder": "Write your own sentence here...",
+        "label": "1) A natural ice-breaker + follow-up you could say to a fellow cyclist or photographer abroad (use break the ice or what brought you to):"
+      },
+      {
+        "id": "j2",
+        "labelHtml": "2) Ask a local for insider hiking or street-photo tips (use <code>pick your brain</code> or <code>on the same wavelength</code>):",
+        "placeholder": "Write your own sentence here...",
+        "label": "2) Ask a local for insider hiking or street-photo tips (use pick your brain or on the same wavelength):"
+      },
+      {
+        "id": "j3",
+        "labelHtml": "3) Invite a new friend to join a meal or keep in touch with zero awkwardness (use <code>no pressure at all</code>, <code>tag along</code>, or <code>grab a bite</code>):",
+        "placeholder": "Write your own sentence here...",
+        "label": "3) Invite a new friend to join a meal or keep in touch with zero awkwardness (use no pressure at all, tag along, or grab a bite):"
+      }
+    ]
+  },
+  "extraClips": [
+    {
+      "text": "Nothing breaks the ice quite like getting caught in the same mountain fog!",
+      "voice": "us_male"
+    },
+    {
+      "text": "I'm Mason, by the way—what brought you out to this neighborhood?",
+      "voice": "us_male"
+    },
+    {
+      "text": "Oh, I feel you on that! Sounds like we're totally on the same wavelength.",
+      "voice": "us_male"
+    },
+    {
+      "text": "I'm grabbing a bite down the street later—feel free to tag along, no pressure at all!",
+      "voice": "us_male"
+    }
+  ]
+}

@@ -57,15 +57,20 @@
     return score;
   }
 
-  function refreshVoices() {
+  function loadVoices() {
     if (!("speechSynthesis" in window)) return [];
     voices = (window.speechSynthesis.getVoices() || []).filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+    return voices;
+  }
+
+  function refreshVoices() {
+    loadVoices();
     updateQualityBadge();
     return voices;
   }
 
   function getBestVoice(targetLang, speakerVariant, gender) {
-    if (!voices.length) refreshVoices();
+    if (!voices.length) loadVoices();
     const lang = targetLang || getSelectedAccent();
 
     // User manual override for this accent (only when no explicit gender mismatch)

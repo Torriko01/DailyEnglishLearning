@@ -1,0 +1,61 @@
+{
+  "profile_id": "default",
+  "learner_name": "Learner",
+  "native_language": "zh-CN",
+  "current_level": {
+    "cefr_estimate": "B1+ to Low B2",
+    "ielts_speaking_estimate": "5.5 - 6.5",
+    "self_assessment": "Can handle everyday topics with reading comprehension, but pauses when expressing nuanced ideas or telling vivid stories smoothly."
+  },
+  "ultimate_goal": "Speak fluently, naturally, and confidently with native and international speakers in daily life, travel, and work.",
+  "daily_schedule": {
+    "delivery_time": "20:00",
+    "timezone": "UTC",
+    "total_study_minutes": 60,
+    "interactive_lesson_minutes": 40,
+    "consolidation_review_minutes": 20
+  },
+  "accent_preference": {
+    "primary": "General American (en-US)",
+    "exposure_mix": [
+      "en-US",
+      "en-GB"
+    ],
+    "notes": "Prioritize General American for active production while mixing UK English in listening dialogues."
+  },
+  "background_and_interests": {
+    "profession": "Software Engineer / Knowledge Worker",
+    "hobbies": [
+      "Travel & Local Food",
+      "Movies & Books",
+      "Fitness & Outdoors",
+      "Technology & Design"
+    ],
+    "aspirations": [
+      "Make international friends effortlessly",
+      "Present complex ideas clearly in English",
+      "Travel independently and enjoy local culture"
+    ]
+  },
+  "deliverable_preferences": {
+    "filename_format": "YYYY-MM-DD.json",
+    "lessons_dir": "lessons/data",
+    "threejs_policy": "Selective and topic-driven; bespoke HTML only when 3D adds real spatial memory value.",
+    "interaction_principle": "Every interactive element directly boosts listening comprehension, active recall, or spoken fluency."
+  },
+  "pedagogical_focus_weights": {
+    "fluency_and_anti_hesitation": 0.25,
+    "idiomatic_chunks_and_pragmatics": 0.25,
+    "connected_speech_and_listening": 0.25,
+    "logical_structuring_and_storytelling": 0.25
+  },
+  "weekly_rotation": [
+    { "day": "Monday", "track": "Everyday Living", "focus": "Cafes, transit, errands, and handling minor surprises smoothly" },
+    { "day": "Tuesday", "track": "Work & Explaining", "focus": "Explaining technical or work concepts clearly using analogies" },
+    { "day": "Wednesday", "track": "Social Connection", "focus": "Turning small talk into warm cross-cultural conversations" },
+    { "day": "Thursday", "track": "Travel & Outdoors", "focus": "Visual storytelling, trips, hobbies, and vivid sensory details" },
+    { "day": "Friday", "track": "Culture & Media", "focus": "Discussing films, books, food, and cultural nuances beyond 'good/bad'" },
+    { "day": "Saturday", "track": "Deep Thinking", "focus": "Weighing trade-offs and structuring 2-minute persuasive opinions" },
+    { "day": "Sunday", "track": "Weekly Synthesis", "focus": "Unscripted multi-turn role-play combining the week's chunks" }
+  ]
+}

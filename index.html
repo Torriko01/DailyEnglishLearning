@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oral English Studio — Mason's Daily Fluency & SRS Hub</title>
+  <title>Oral English Studio — Daily Fluency &amp; SRS Hub</title>
   <style>
     :root {
       --bg: #0f141b;
@@ -657,8 +657,8 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>Oral English Studio</h1>
-        <p>Mason's Daily Fluency &amp; Global SRS Hub &middot; 20:00 Beijing Time &middot; 40m Practice + 20m Review</p>
+        <h1 id="brandTitle">Oral English Studio</h1>
+        <p id="brandSubtitle">Personalized Daily Fluency &amp; Global SRS Hub</p>
       </div>
       <div class="header-actions">
         <button id="syncLessonsBtn" class="btn" type="button" title="Import ratings &amp; bookmarks from individual lesson pages">Sync Lesson Ratings</button>
@@ -709,14 +709,14 @@
       <div id="srsBannerMount"></div>
       <div id="catchupStripMount"></div>
 
-      <section class="routine-bar" aria-label="Daily 60-Minute Protocol">
+      <section class="routine-bar" aria-label="Daily Protocol">
         <div class="routine-block">
-          <h4>40 min &middot; Active Interactive Session (20:00&ndash;20:40)</h4>
-          <p>SRS Warm-up (5m) &rarr; Blind Listening &amp; Context (7m) &rarr; Native Chunk Lab (8m) &rarr; Shadowing &amp; Mic Compare (7m) &rarr; Tiered Role-Play (7m) &rarr; IELTS Structured Output (6m)</p>
+          <h4 id="routineActiveTitle">Active Interactive Session (40 min)</h4>
+          <p>SRS Warm-up &rarr; Blind Listening &amp; Context &rarr; Native Chunk Lab &rarr; Shadowing &amp; Mic Compare &rarr; Tiered Role-Play &rarr; IELTS Structured Output</p>
         </div>
         <div class="routine-block">
-          <h4>20 min &middot; Consolidation &amp; Global SRS (20:40&ndash;21:00)</h4>
-          <p>Clear Today's Global SRS Queue (8m) &rarr; 3 Personal Output Sentences (7m) &rarr; Export Study Note / Coach Sync (5m)</p>
+          <h4 id="routineReviewTitle">Consolidation &amp; Global SRS (20 min)</h4>
+          <p>Clear Today's Global SRS Queue &rarr; 3 Personal Output Sentences &rarr; Export Study Note / Coach Sync</p>
         </div>
       </section>
 
@@ -726,16 +726,9 @@
       </div>
 
       <div class="controls">
-        <input id="searchInput" class="search-input" type="search" placeholder="Search by topic, chunk, or date (e.g., 2026-12-17, hiking, rail)..." />
+        <input id="searchInput" class="search-input" type="search" placeholder="Search by topic, chunk, or date (e.g., 2026-12-17, travel, culture)..." />
         <select id="trackFilter" class="filter-select" aria-label="Filter by topic track">
           <option value="all">All Theme Tracks</option>
-          <option value="Global Living">Mon &middot; Global Living</option>
-          <option value="Tech & Engineering">Tue &middot; Tech &amp; Engineering</option>
-          <option value="Social Connection">Wed &middot; Social Connection</option>
-          <option value="Outdoors & Travel">Thu &middot; Outdoors &amp; Travel</option>
-          <option value="Cinema & Culture">Fri &middot; Cinema &amp; Culture</option>
-          <option value="Deep Thinking">Sat &middot; Deep Thinking</option>
-          <option value="Weekly Synthesis">Sun &middot; Weekly Synthesis</option>
         </select>
       </div>
 
@@ -744,15 +737,7 @@
       <div class="section-title">
         <span>7-Day Topic Rotation</span>
       </div>
-      <section class="rotation-grid" aria-label="Weekly Rotation">
-        <div class="day-card priority"><strong>Monday &middot; Priority Catch-Up</strong><span>Global Living &amp; Everyday Encounters</span></div>
-        <div class="day-card"><strong>Tuesday</strong><span>Tech, Engineering &amp; Clear Explaining</span></div>
-        <div class="day-card"><strong>Wednesday</strong><span>Social Connection &amp; Cross-Cultural Chat</span></div>
-        <div class="day-card"><strong>Thursday</strong><span>Outdoors, Travel &amp; Visual Storytelling</span></div>
-        <div class="day-card"><strong>Friday</strong><span>Cinema, Culture &amp; Humanistic Worlds</span></div>
-        <div class="day-card"><strong>Saturday</strong><span>Deep Thinking &amp; Structured Expression</span></div>
-        <div class="day-card"><strong>Sunday</strong><span>Weekly Synthesis &amp; Boss Challenge</span></div>
-      </section>
+      <section class="rotation-grid" id="rotationGrid" aria-label="Weekly Rotation"></section>
     </section>
 
     <!-- VIEW 2: GLOBAL SRS REVIEW HUB -->
@@ -839,6 +824,15 @@
   <script>
     (function () {
       const DATA = window.ORAL_STUDIO_DATA || {
+        profile: {
+          profileId: "default",
+          learnerName: "Learner",
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+          deliveryTime: "20:00",
+          activeMinutes: 40,
+          reviewMinutes: 20,
+          weeklyRotation: []
+        },
         currentPhase: "Phase 1 · B1+ → B2",
         totalLessons: 0,
         totalChunks: 0,
@@ -848,11 +842,25 @@
         srsBank: []
       };
 
-      const COMPLETED_KEY = "oral_english_dashboard_completed_v1";
-      const PROGRESS_KEY = "oral_english_lesson_progress_v1";
-      const THEME_KEY = "oral_english_theme_v1";
+      const PROFILE = Object.assign({
+        profileId: "default",
+        learnerName: "Learner",
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+        deliveryTime: "20:00",
+        activeMinutes: 40,
+        reviewMinutes: 20,
+        weeklyRotation: []
+      }, DATA.profile || {});
+
+      const STORAGE_PREFIX = (!PROFILE.profileId || PROFILE.profileId === "mason")
+        ? "oral_english_"
+        : `oral_english_${PROFILE.profileId}_`;
+
+      const COMPLETED_KEY = STORAGE_PREFIX + "dashboard_completed_v1";
+      const PROGRESS_KEY = STORAGE_PREFIX + "lesson_progress_v1";
+      const THEME_KEY = STORAGE_PREFIX + "theme_v1";
       const LEGACY_THEME_KEYS = ["oral_english_dashboard_theme_v1", "oral_english_lesson_theme"];
-      const SRS_KEY = "oral_english_srs_v1";
+      const SRS_KEY = STORAGE_PREFIX + "srs_v1";
 
       // Stage -> interval in days when rated "Got it!"
       const STAGE_INTERVALS = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
@@ -870,8 +878,9 @@
 
       function getTodayYmd() {
         try {
+          const tz = PROFILE.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
           return new Intl.DateTimeFormat("en-CA", {
-            timeZone: "Asia/Shanghai",
+            ...(tz ? { timeZone: tz } : {}),
             year: "numeric",
             month: "2-digit",
             day: "2-digit"
@@ -992,7 +1001,7 @@
         let lessonsAutoMarked = 0;
 
         DATA.lessons.forEach(lesson => {
-          const lessonState = loadJson("oral_english_" + lesson.date, null);
+          const lessonState = loadJson(STORAGE_PREFIX + lesson.date, null);
           if (!lessonState || typeof lessonState !== "object") return;
 
           // Check module completion (>= 5 modules done auto-marks completed unless explicitly toggled off)
@@ -1048,7 +1057,7 @@
       function getLessonProgressInfo(lessonDate) {
         const progMap = loadJson(PROGRESS_KEY, {});
         const pRec = progMap[lessonDate];
-        const ls = loadJson("oral_english_" + lessonDate, null);
+        const ls = loadJson(STORAGE_PREFIX + lessonDate, null);
         const doneMods = pRec && typeof pRec.doneCount === "number"
           ? pRec.doneCount
           : (ls && ls.doneModules && typeof ls.doneModules === "object"
@@ -1255,14 +1264,17 @@
         renderAll();
       }
 
-      // Theme (unified with assets/lesson-core.js)
+      // Theme (unified with assets/lesson-core.js; legacy fallback only for Mason profile)
+      const IS_LEGACY_MASON = STORAGE_PREFIX === "oral_english_";
       function readSavedTheme() {
         try {
           const t = localStorage.getItem(THEME_KEY);
           if (t) return t;
-          for (const k of LEGACY_THEME_KEYS) {
-            const v = localStorage.getItem(k);
-            if (v) return v;
+          if (IS_LEGACY_MASON) {
+            for (const k of LEGACY_THEME_KEYS) {
+              const v = localStorage.getItem(k);
+              if (v) return v;
+            }
           }
         } catch {}
         return "dark";
@@ -1272,7 +1284,9 @@
         document.getElementById("themeToggle").textContent = theme === "light" ? "Dark Mode" : "Light Mode";
         try {
           localStorage.setItem(THEME_KEY, theme);
-          LEGACY_THEME_KEYS.forEach(k => localStorage.setItem(k, theme));
+          if (IS_LEGACY_MASON) {
+            LEGACY_THEME_KEYS.forEach(k => localStorage.setItem(k, theme));
+          }
         } catch {}
       }
       applyTheme(readSavedTheme());
@@ -1307,7 +1321,49 @@
         switchTab("srs");
       }
 
+      function renderProfileChrome() {
+        const name = PROFILE.learnerName || "Learner";
+        const tz = PROFILE.timezone || "Local";
+        const deliv = PROFILE.deliveryTime || "20:00";
+        const aMin = Number(PROFILE.activeMinutes || 40);
+        const rMin = Number(PROFILE.reviewMinutes || 20);
+        document.title = `Oral English Studio — ${name}'s Daily Fluency & SRS Hub`;
+        document.getElementById("brandSubtitle").textContent =
+          `${name}'s Daily Fluency & Global SRS Hub · ${deliv} (${tz}) · ${aMin}m Practice + ${rMin}m Review`;
+        document.getElementById("routineActiveTitle").textContent = `${aMin} min · Active Interactive Session`;
+        document.getElementById("routineReviewTitle").textContent = `${rMin} min · Consolidation & Global SRS`;
+
+        const trackSel = document.getElementById("trackFilter");
+        const currentTrackVal = trackSel.value || "all";
+        const rot = Array.isArray(PROFILE.weeklyRotation) ? PROFILE.weeklyRotation : [];
+        const catchupSet = new Set((DATA.pendingCatchupTracks || []).map(c => c.track));
+
+        if (rot.length) {
+          trackSel.innerHTML = `<option value="all">All Theme Tracks</option>` + rot.map(r => {
+            const short = String(r.day || "").slice(0, 3);
+            return `<option value="${escHtml(r.track)}">${short ? escHtml(short) + " · " : ""}${escHtml(r.track)}</option>`;
+          }).join("");
+          trackSel.value = currentTrackVal;
+
+          document.getElementById("rotationGrid").innerHTML = rot.map(r => {
+            const isPri = catchupSet.has(r.track);
+            return `
+              <div class="day-card ${isPri ? "priority" : ""}">
+                <strong>${escHtml(r.day)}${isPri ? " · Priority Catch-Up" : ""}</strong>
+                <span>${escHtml(r.focus)}</span>
+              </div>
+            `;
+          }).join("");
+        } else {
+          // Fallback: derive track options from delivered lessons
+          const tracks = [...new Set(DATA.lessons.map(l => l.track).filter(Boolean))];
+          trackSel.innerHTML = `<option value="all">All Theme Tracks</option>` +
+            tracks.map(t => `<option value="${escHtml(t)}">${escHtml(t)}</option>`).join("");
+          trackSel.value = currentTrackVal;
+        }
+      }
       function renderStatsAndChrome() {
+        renderProfileChrome();
         const bank = getEnrichedBank();
         const dueList = bank.filter(x => x.isDue);
         const upcomingList = bank.filter(x => x.isDue || x.isUpcoming);
@@ -1433,7 +1489,7 @@
           catchupMount.innerHTML = `
             <div class="catchup-strip">
               <span><strong>Schedule Note:</strong> <strong>${escHtml(c.track)}</strong> (missed ${escHtml(c.missed_date)}) is queued as the priority catch-up for your next new daily lesson.</span>
-              <span class="pill">Daily 20:00 BJT Active</span>
+              <span class="pill">Daily ${escHtml(PROFILE.deliveryTime || "20:00")} Active</span>
             </div>
           `;
         } else {
@@ -1512,7 +1568,7 @@
             map[d] = next;
             saveJson(COMPLETED_KEY, map);
             // Mirror manual override back into lesson state so LessonCore respects it bidirectionally
-            const lKey = "oral_english_" + d;
+            const lKey = STORAGE_PREFIX + d;
             const ls = loadJson(lKey, null);
             if (ls && typeof ls === "object") {
               ls.manualCompleted = next;
@@ -1747,8 +1803,9 @@
 
         return {
           schema: "oral_english_feedback_v1",
+          profileId: PROFILE.profileId || "default",
           exportedAt: new Date().toISOString(),
-          todayBeijing: getTodayYmd(),
+          todayLocal: getTodayYmd(),
           completedLessons,
           reviewSessions: store.reviewSessions || 0,
           streakDays: store.streakDays || 0,
@@ -1789,7 +1846,7 @@
           chunks: reviewedChunks
         };
         return [
-          `# Oral English Coach Sync (${payload.todayBeijing})`,
+          `# Oral English Coach Sync (${payload.todayLocal})`,
           `- Completed Lessons: ${payload.completedLessons.length}/${DATA.lessons.length} (${payload.completedLessons.join(", ") || "none"})`,
           `- SRS Bank: ${payload.summary.totalChunks} total | ${payload.summary.dueNow} due | ${payload.summary.stage3Plus} Stage 3+ | ${payload.summary.weakCount} weak/starred`,
           `- Streak: ${payload.streakDays} day(s) | Review Sessions: ${payload.reviewSessions}`,
@@ -2018,7 +2075,7 @@
       window.addEventListener("storage", (e) => {
         if (!e.key) return;
         if (e.key === THEME_KEY) applyTheme(readSavedTheme());
-        if (e.key.startsWith("oral_english_")) {
+        if (e.key.startsWith(STORAGE_PREFIX)) {
           syncFromLessonStorage(true);
           renderAll();
         }
